@@ -53,15 +53,21 @@
   --panel-peek-height: 60px;
 }
 #bake-reminder.is-docked, .timer-panel.is-docked {
+  width: var(--panel-peek-width);
   height: var(--panel-peek-height);
   min-height: var(--panel-peek-height);
-  transform: translateX(calc(50vw + 50% - var(--panel-peek-width)));
+  margin-left: auto;
+  margin-right: 0;
+  padding: 0;
+  border-radius: 18px 0 0 18px;
+  border-right-width: 0;
 }
 #bake-reminder.is-docked [role=status] { display: none; }
 #bake-reminder-peek {
   position: absolute;
-  inset: 0 auto 0 0;
-  width: var(--panel-peek-width);
+  inset: 0;
+  width: 100%;
+  border-radius: inherit;
   padding: 4px calc(4px + var(--panel-edge-inset)) 4px 4px;
   border: 0;
   background: transparent;
@@ -125,8 +131,9 @@ main#app { padding-bottom: max(100px, calc(var(--bottom-dock-height, 0px) + 16px
 .timer-clock { flex: 1; font-variant-numeric: tabular-nums; }
 .timer-peek {
   position: absolute;
-  inset: 0 auto 0 0;
-  width: var(--panel-peek-width);
+  inset: 0;
+  width: 100%;
+  border-radius: inherit;
   padding: 4px calc(4px + var(--panel-edge-inset)) 4px 4px;
   border: 0;
   background: transparent;
@@ -138,6 +145,37 @@ main#app { padding-bottom: max(100px, calc(var(--bottom-dock-height, 0px) + 16px
 .timer-panel.is-docked .timer-clock { visibility: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .timer-panel { transition: none; }
+}
+#bake-reminder { --banner-accent: var(--phase-color, #b18aff); }
+.timer-panel { --banner-accent: var(--timer-color, #b18aff); }
+#bake-reminder-peek, .timer-peek {
+  color: var(--banner-accent);
+  color: color-mix(in srgb, var(--banner-accent) 70%, #fff);
+}
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  #bake-reminder, .timer-panel {
+    background: linear-gradient(145deg, #ffffff24, #ffffff00 48%), rgb(30 24 38 / 80%);
+    background: linear-gradient(145deg, #ffffff24, #ffffff00 48%),
+      color-mix(in srgb, var(--banner-accent) 15%, rgb(30 24 38 / 80%));
+    border-color: color-mix(in srgb, var(--banner-accent) 62%, #ffffff38);
+    box-shadow: inset 0 1px 0 #ffffff38, inset 0 -1px 0 #ffffff12, 0 5px 20px #0006;
+    -webkit-backdrop-filter: blur(14px) saturate(145%);
+    backdrop-filter: blur(14px) saturate(145%);
+  }
+  #bake-reminder.is-docked, .timer-panel.is-docked {
+    background: linear-gradient(140deg, #ffffff35, #ffffff08 52%, #ffffff00),
+      rgb(30 24 38 / 55%);
+    background: linear-gradient(140deg, #ffffff35, #ffffff08 52%, #ffffff00),
+      color-mix(in srgb, var(--banner-accent) 13%, rgb(30 24 38 / 55%));
+    border-color: color-mix(in srgb, var(--banner-accent) 45%, #ffffff38);
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  #bake-reminder, #bake-reminder.is-docked, .timer-panel, .timer-panel.is-docked {
+    background: var(--surface);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
 }
 .bake-conflict { border-left: 3px solid #f691ac; }
 .bake-conflict ul { margin-bottom: 0; padding-left: 20px; }
