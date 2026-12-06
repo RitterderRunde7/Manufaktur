@@ -834,6 +834,9 @@ function openSavedRecipe(index) {
 }
 
 function removeSavedRecipe(index) {
+  const entry = savedRecipes[index];
+  if (!entry) return;
+  bakePlanner.removePlansForEntry(entry);
   savedRecipes.splice(index, 1);
   persistSavedRecipes();
   playActionSound('remove');
@@ -1340,7 +1343,36 @@ function createBakePlanner() {
     'Berliner Pfannkuchen (3h45m)': [['Vorteig ansetzen',''],['Vorteig gehen lassen','60min','22 °C'],['Hauptteig kneten',''],['Stockgare','60min','22 °C'],['Teiglinge formen',''],['Stückgare','30min'],['Frittieren','', '160 °C · bis zu 2 Minuten pro Seite und Runde']]
   };
   let storageMessage = '';
-  const token = entry => JSON.stringify(entry);
+  function token({name, settings}) {
+    const orderedSettings = settings && Object.fromEntries(Object.keys(settings).sort().map(key => [key, settings[key]]));
+    return JSON.stringify({name, settings: orderedSettings ?? null});
+  }
+
+  function planToken(plan) {
+    try {
+      return token(JSON.parse(plan.fingerprint));
+    } catch {
+      return null;
+    }
+  }
+
+  function removePlans(predicate) {
+    let removed = false;
+    for (let i = plans.length - 1; i >= 0; i--) {
+      if (!predicate(plans[i])) continue;
+      plans.splice(i, 1);
+      removed = true;
+    }
+    if (removed) persist();
+  }
+
+  function removePlansForEntry(entry) {
+    const fingerprint = token(entry);
+    removePlans(plan => planToken(plan) === fingerprint);
+  }
+
+  const savedTokens = new Set(savedRecipes.map(token));
+  removePlans(plan => !savedTokens.has(planToken(plan)));
   const localInput = value => {
     const date = new Date(value);
     return new Date(date.getTime() - date.getTimezoneOffset() * minute).toISOString().slice(0,16);
@@ -1507,7 +1539,10 @@ function createBakePlanner() {
       const recipe = data.find(d => d.name === entry.name);
       if (!recipe || (!recipe.ing.length && !recipe.steps.length)) return [];
       const fingerprint = token(entry);
-      return [{entry,index,recipe,plan:plans.find(p => p.fingerprint === fingerprint)}];
+      const legacyFingerprint = JSON.stringify(entry);
+      const plan = plans.find(p => p.fingerprint === legacyFingerprint) ??
+        plans.find(p => planToken(p) === fingerprint);
+      return [{entry,index,recipe,plan}];
     });
   }
 
@@ -1880,9 +1915,8 @@ function createBakePlanner() {
       app.querySelectorAll(selector).forEach(element => element.addEventListener(event,() => handler(element)));
     };
     add('[data-bake-remove]','click',element => {
-      plans.splice(plans.indexOf(active[Number(element.dataset.bakeRemove)].plan),1);
+      removePlansForEntry(active[Number(element.dataset.bakeRemove)].entry);
       playActionSound('planRemove');
-      persist();
       render();
     });
     add('[data-bake-shift]','click',element => {
@@ -1974,7 +2008,7 @@ function createBakePlanner() {
       document.querySelector(`[data-bake-done="${group}"][data-phase="${phase}"]`)?.focus({preventScroll:true});
     });
   }
-  return {render, refreshReminder, hintCollapsedReminder, extendPlanTimer};
+  return {render, refreshReminder, hintCollapsedReminder, extendPlanTimer, removePlansForEntry};
 }
 const bakePlanner = createBakePlanner();
 if (globalThis.ResizeObserver) {
