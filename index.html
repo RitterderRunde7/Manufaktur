@@ -1112,6 +1112,7 @@ function bigaMinutes(temperature=bigaTemp){let f=(32-temperature)/10;return [960
     return d.steps.map(step => step[0] === 'Backen' ? [step[0],cakeBakeTime(d,size,pan),step[2] + ' Richtwert pro Backrunde.'] : step);
   }
   if(d.name!=="Pizza Biga (24h)")return d.steps;let m=bigaMinutes(temperature);return d.steps.map((s,i)=>i<4?[s[0],String(Math.round(m[i]*100)/100)+"min",i===1?"":temperature+"°C"]:s)}function bigaPanel(){let m=bigaMinutes(),end=new Date(bigaTarget),start=new Date(end.getTime()-m.reduce((a,b)=>a+b,0)*60000),ready=new Date(start.getTime()+m[0]*60000);let date=x=>isNaN(x.getTime())?"–":x.toLocaleString("de-DE",{weekday:"short",day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});let duration=x=>{let sec=Math.round(x*60);return Math.floor(sec/3600)+" h "+Math.floor(sec%3600/60)+" min"+(sec%60?" "+sec%60+" s":"")};return `<div class="panel" style="background:#f8f3e9"><label>Aktuelle Raumtemperatur<select class="yeast-select" onchange="bigaTemp=+this.value;render()">${Array.from({length:15},(_,i)=>17+i).map(t=>`<option value="${t}" ${t===bigaTemp?"selected":""}>${t} °C</option>`).join("")}</select></label><label>Wunschtermin/Uhrzeit<input type="datetime-local" value="${esc(bigaTarget)}" onchange="bigaTarget=this.value;render()"></label><p><strong>Startzeit:</strong> ${date(start)}<br><strong>Vorteig fertig:</strong> ${date(ready)}</p><p>Vorteig: ${duration(m[0])}<br>Knetzeit: ${duration(m[1])}<br>Stockgare: ${duration(m[2])}<br>Stückgare: ${duration(m[3])}</p></div>`} function toggle(i, done) {
+  const wasChecked = checks.has(i);
   if (done) checks.add(i);
   else checks.delete(i);
   document.querySelector('#progress').value = checks.size;
@@ -1119,7 +1120,8 @@ function bigaMinutes(temperature=bigaTemp){let f=(32-temperature)/10;return [960
     openSavedEntry.checks = [...checks];
     persistSavedRecipes();
   }
-  playActionSound(done ? 'recipeStepCheck' : 'undo');
+  const completed = done && !wasChecked && data[idx].steps.every((_, step) => checks.has(step));
+  playActionSound(done ? (completed ? 'complete' : 'recipeStepCheck') : 'undo');
 }
 function startFrom(duration) {
   const match = duration.match(/^\s*(\d+(?:[.,]\d+)?)\s*(?:[-–]\s*(\d+(?:[.,]\d+)?)\s*)?(min|h|std)\.?\s*$/i);
