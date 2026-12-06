@@ -95,30 +95,40 @@
   4.1% { transform: translateY(-3px); }
 }
 @media (prefers-reduced-motion: no-preference) {
-  #bake-reminder.is-minimized:not(.is-tab-hint) {
+  #bake-reminder.is-minimized:not(.is-tab-hint, .is-start-hint) {
     animation: reminder-slide-down 180ms ease-out, reminder-minimized-hint 10s ease-in-out 180ms 3;
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  #bake-reminder.is-minimized.is-tab-hint {
+  #bake-reminder.is-minimized:is(.is-tab-hint, .is-start-hint) {
     --reminder-underlay: 60px;
     clip-path: inset(0 0 var(--reminder-underlay) 0);
-    animation: reminder-tab-lift 10s ease-in-out 10s 2;
   }
-  #bake-reminder.is-minimized.is-tab-hint [role=status] {
+  #bake-reminder.is-minimized.is-tab-hint { animation: reminder-tab-lift 10s ease-in-out 10s 2; }
+  #bake-reminder.is-minimized.is-start-hint { animation: reminder-start-lift 20.8s ease-in-out; }
+  #bake-reminder.is-minimized:is(.is-tab-hint, .is-start-hint) [role=status] {
     display: grid;
     position: absolute;
     inset: 39px 12px auto;
     gap: 1px;
     padding: 0;
   }
-  #bake-reminder.is-minimized.is-tab-hint #bake-reminder-status { display: none; }
-  #bake-reminder.is-minimized.is-tab-hint #bake-reminder-step { order: -1; }
+  #bake-reminder.is-minimized:is(.is-tab-hint, .is-start-hint) #bake-reminder-status { display: none; }
+  #bake-reminder.is-minimized:is(.is-tab-hint, .is-start-hint) #bake-reminder-step { order: -1; }
   #bake-reminder.is-docked.is-tab-hint { animation: reminder-tab-docked-lift 10s ease-in-out 10s 2; }
 }
 @keyframes reminder-tab-lift {
   0%, 9%, 100% { transform: translateY(0); clip-path: inset(0 0 60px 0); }
   4%, 5% { transform: translateY(-42px); clip-path: inset(0 0 18px 0); }
+}
+@keyframes reminder-start-lift {
+  0%, 4.3%, 48.08%, 50.72%, 96.15%, 100% {
+    transform: translateY(0);
+    clip-path: inset(0 0 60px 0);
+  }
+  1.6%, 2.4% { transform: translateY(-42px); clip-path: inset(0 0 18px 0); }
+  49.23%, 97.31% { transform: translateY(-7px); clip-path: inset(0 0 53px 0); }
+  50.05%, 98.12% { transform: translateY(-3px); clip-path: inset(0 0 57px 0); }
 }
 @keyframes reminder-tab-docked-lift {
   0%, 9%, 100% { transform: translateY(0); }
@@ -1577,12 +1587,14 @@ function createBakePlanner() {
     dockedFromMinimized = false;
     dismissedDue = null;
     reminder.classList.toggle('is-tab-hint', false);
+    reminder.classList.toggle('is-start-hint', false);
     reminderSwipe.reset();
   }
 
   function hintCollapsedReminder() {
     if (!reminderMinimized && !reminderDocked) return;
     reminder.classList.toggle('is-tab-hint', false);
+    reminder.classList.toggle('is-start-hint', false);
     // Restart the two hints when the tab is tapped again.
     void reminder.offsetWidth;
     reminder.classList.toggle('is-tab-hint', true);
@@ -1594,6 +1606,7 @@ function createBakePlanner() {
     const dueAt = stepActionTime(row);
     dismissedDue = dueAt <= Date.now() ? {plan: item.plan, id: row.id, dueAt} : null;
     reminder.classList.toggle('is-tab-hint', false);
+    reminder.classList.toggle('is-start-hint', false);
     dockedFromMinimized = !minimized && reminderMinimized;
     reminderMinimized = minimized;
     reminderDocked = !minimized;
@@ -1679,9 +1692,10 @@ function createBakePlanner() {
 
   function startPlan(item, group) {
     const {plan, recipe, entry} = item;
-    if (executionAnchor(plan, phases(recipe, entry, plan))) return;
+    if (executionAnchor(plan, phases(recipe, entry, plan))) return false;
     plan.startedAt = Date.now();
     refreshPlanCountdown(item, group, schedule(item, group), true);
+    return true;
   }
 
   function setStepDone(item, row, done) {
@@ -1763,9 +1777,14 @@ function createBakePlanner() {
     if (!due) reminderTimer = setTimeout(updateReminder, Math.min(first - now, 2147483647));
   }
 
-  function showNext(items, row) {
+  function showNext(items, row, keepCollapsed = false) {
     syncPlanTimers(items);
     nextReminder = row ? {row, item: items[row.group]} : null;
+    if (keepCollapsed && (reminderMinimized || reminderDocked)) {
+      // A step made due by the timeline controls is already visible there.
+      const dueAt = row && stepActionTime(row);
+      dismissedDue = row && dueAt <= Date.now() ? {plan: nextReminder.item.plan, id: row.id, dueAt} : null;
+    }
     updateReminder();
   }
 
@@ -1795,12 +1814,12 @@ function createBakePlanner() {
     if (document.visibilityState === 'visible') refreshReminder();
   });
 
-  function drawTimeline(items) {
+  function drawTimeline(items, keepCollapsed = false) {
     const rows = timelineRows(items);
     const conflicts = ovenConflicts(rows,items);
     const open = rows.filter(row => !row.checked);
     const next = nextOpenStep(open);
-    showNext(items, next);
+    showNext(items, next, keepCollapsed);
     const missing = open.some(row => !row.range);
     let previousDay = '';
     const shownStarts = new Set();
@@ -1884,7 +1903,7 @@ function createBakePlanner() {
     </article>`;
   }
 
-  function render() {
+  function render({keepReminderCollapsed = false} = {}) {
     const expanded = [...app.querySelectorAll('.bake-settings[open]')].map(el => el.dataset.group);
     const options = matches();
     const available = options.filter(item => !item.plan);
@@ -1900,7 +1919,7 @@ function createBakePlanner() {
       const details = app.querySelector(`.bake-settings[data-group="${group}"]`);
       if (details) details.open = true;
     });
-    let rows = drawTimeline(active);
+    let rows = drawTimeline(active, keepReminderCollapsed);
     app.querySelector('[data-bake-add]')?.addEventListener('submit', event => {
       event.preventDefault();
       const entry = savedRecipes[Number(new FormData(event.currentTarget).get('recipe'))];
@@ -1910,6 +1929,8 @@ function createBakePlanner() {
       playActionSound('planAdd');
       persist();
       render();
+      collapseReminder(true);
+      reminder.classList.toggle('is-start-hint', !reminder.hidden && reminderMinimized);
     });
     const add = (selector,event,handler) => {
       app.querySelectorAll(selector).forEach(element => element.addEventListener(event,() => handler(element)));
@@ -1991,9 +2012,9 @@ function createBakePlanner() {
       const start = event.target.closest('[data-bake-start]');
       if (!start) return;
       const group = Number(start.dataset.bakeStart);
-      startPlan(active[group], group);
+      if (!startPlan(active[group], group)) return;
       persist();
-      render();
+      render({keepReminderCollapsed: true});
       document.querySelector(`[data-bake-done="${group}"]:not(:checked)`)?.focus({preventScroll:true});
     });
     output.addEventListener('change',event => {
@@ -2004,7 +2025,7 @@ function createBakePlanner() {
       if (!row) return;
       setStepDone(active[group], row, event.target.checked);
       persist();
-      render();
+      render({keepReminderCollapsed: true});
       document.querySelector(`[data-bake-done="${group}"][data-phase="${phase}"]`)?.focus({preventScroll:true});
     });
   }
