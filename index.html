@@ -1523,18 +1523,23 @@ function createBakePlanner() {
   let nextReminder;
   let reminderMinimized = false;
   let reminderDocked = false;
+  let dockedFromMinimized = false;
   let dismissedDue = null;
   const reminderSwipe = listenForPanelSwipe(reminder, [reminderPeek, reminderTab],
     () => !reminder.hidden, direction => {
       if (direction === 'up' && (reminderMinimized || reminderDocked)) openReminder();
-      else if (direction === 'left' && reminderDocked) openReminder();
+      else if (direction === 'left' && reminderDocked) {
+        if (dockedFromMinimized) collapseReminder(true);
+        else openReminder();
+      }
       else if (direction === 'down' && !reminderMinimized) collapseReminder(true);
-      else if (direction === 'right' && !reminderMinimized && !reminderDocked) collapseReminder(false);
+      else if (direction === 'right' && !reminderDocked) collapseReminder(false);
     }, true);
 
   function restoreReminder() {
     reminderMinimized = false;
     reminderDocked = false;
+    dockedFromMinimized = false;
     dismissedDue = null;
     reminder.classList.toggle('is-tab-hint', false);
     reminderSwipe.reset();
@@ -1554,6 +1559,7 @@ function createBakePlanner() {
     const dueAt = stepActionTime(row);
     dismissedDue = dueAt <= Date.now() ? {plan: item.plan, id: row.id, dueAt} : null;
     reminder.classList.toggle('is-tab-hint', false);
+    dockedFromMinimized = !minimized && reminderMinimized;
     reminderMinimized = minimized;
     reminderDocked = !minimized;
     updateReminder();
@@ -1569,7 +1575,9 @@ function createBakePlanner() {
   reminderPeek.addEventListener('click', () => {
     if (reminderDocked) openReminder();
   });
-  reminderTab.addEventListener('click', openReminder);
+  reminderTab.addEventListener('click', () => {
+    if (reminderMinimized) openReminder();
+  });
 
   function timelineRows(items) {
     return items.flatMap((item,group) => schedule(item,group))
