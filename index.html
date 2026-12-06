@@ -1017,10 +1017,10 @@ const timerTemplate = document.querySelector('#timer-template');
 const timers = [];
 const timerLimit = 5;
 
-function makeTimer(deadline, {title = '', color = '', plan = null, offset = 0} = {}) {
+function makeTimer(deadline, {title = '', color = '', plan = null, nextTitle = ''} = {}) {
   const panel = timerTemplate.content.firstElementChild.cloneNode(true);
   const timer = {
-    deadline, title, color, plan, offset, finished: deadline <= Date.now(), docked: Boolean(plan), panel,
+    deadline, title, color, plan, nextTitle, finished: deadline <= Date.now(), docked: Boolean(plan), panel,
     titleNode: panel.querySelector('.timer-task'),
     clock: panel.querySelector('.timer-clock'),
     status: panel.querySelector('.timer-status'),
@@ -1098,7 +1098,9 @@ function paintTimer(timer, now = Date.now()) {
   if (timer.stop.textContent !== (timer.finished ? 'OK' : 'Stopp')) {
     timer.stop.textContent = timer.finished ? 'OK' : 'Stopp';
   }
-  if (timer.finished && !timer.status.textContent) timer.status.textContent = 'Zeit abgelaufen!';
+  if (timer.finished && !timer.status.textContent) {
+    timer.status.textContent = timer.nextTitle ? `Jetzt dran: ${timer.nextTitle}` : 'Zeit abgelaufen!';
+  }
   if (!timer.finished) timer.clock.textContent = time;
   timer.peek.textContent = timer.finished ? (timer.plan ? 'Jetzt dran' : 'Abgelaufen') : time;
   timer.peek.setAttribute('aria-label', [timer.title, timer.peek.textContent, 'Timer öffnen'].filter(Boolean).join(' · '));
@@ -1191,29 +1193,69 @@ function createBakePlanner() {
     return expanded;
   }
 
+  function executionAnchor(plan, steps) {
+    return steps.reduce((latest, step) =>
+      Math.max(latest, plan.done[step.id]?.completedAt ?? 0), 0);
+  }
+
   function schedule(item, group) {
     const {recipe, entry, plan} = item;
-    let latestEnd = new Date(plan.target).getTime(), earliestEnd = latestEnd;
+    const steps = phases(recipe, entry, plan).map(phase => ({
+      ...phase,
+      range: plan.durations[phase.id] === undefined
+        ? phase.range
+        : [plan.durations[phase.id], plan.durations[phase.id]]
+    }));
+    const anchor = executionAnchor(plan, steps);
+    const target = new Date(plan.target).getTime();
+    let earliest = anchor || target;
+    let latest = earliest;
     const rows = [];
-    for (const phase of phases(recipe,entry,plan).reverse()) {
-      const manual = plan.durations[phase.id];
-      const range = manual !== undefined ? [manual,manual] : phase.range;
-      const [min,max] = range || [0,0];
-      const latest = latestEnd - min * minute;
-      const earliest = earliestEnd - max * minute;
-      rows.push({...phase, range, latest, earliest, end:latestEnd, earliestEnd, group});
-      const preheat = plan.preheat ?? (/Backstein|Pizzastein/i.test(phase.note) ? 45 : 20);
-      if (phase.oven && preheat > 0) rows.push({
-        ...phase, id:'heat-' + phase.id, name:'Ofen vorheizen', range:[preheat,preheat],
-        latest:latest - preheat * minute, earliest:earliest - preheat * minute,
-        end:latest, earliestEnd:earliest, group
-      });
-      latestEnd = latest;
-      earliestEnd = earliest;
+
+    for (const phase of anchor ? steps : [...steps].reverse()) {
+      const [min, max] = phase.range || [0, 0];
+      const preheat = phase.oven ? plan.preheat ?? (/Backstein|Pizzastein/i.test(phase.note) ? 45 : 20) : 0;
+      const heatId = 'heat-' + phase.id;
+      const checked = plan.done[phase.id];
+      if (anchor && checked) {
+        rows.push({...phase, group, ...checked, checked: true});
+        if (preheat && plan.done[heatId]) {
+          rows.push({...phase, id: heatId, name: 'Ofen vorheizen', range: [preheat, preheat],
+            group, ...plan.done[heatId], checked: true});
+        }
+        continue;
+      }
+
+      const heatFinished = preheat ? plan.done[heatId]?.completedAt : 0;
+      const readyAt = Math.max(anchor, heatFinished || 0);
+      if (anchor && preheat) {
+        const heatReadyAt = plan.done[heatId] ? readyAt : anchor + preheat * minute;
+        earliest = Math.max(earliest, heatReadyAt);
+        latest = Math.max(latest, heatReadyAt);
+      } else if (!anchor) {
+        earliest -= max * minute;
+        latest -= min * minute;
+      }
+
+      const row = {...phase, group, earliest, latest, inProgress: Boolean(anchor && earliest === readyAt && min > 0),
+        earliestEnd: earliest + (anchor ? min : max) * minute,
+        end: latest + (anchor ? max : min) * minute};
+      rows.push(row);
+      if (preheat) {
+        rows.push({...phase, id: heatId, name: 'Ofen vorheizen', range: [preheat, preheat], group,
+          earliest: earliest - preheat * minute, latest: latest - preheat * minute,
+          earliestEnd: earliest, end: latest, inProgress: Boolean(anchor && earliest - preheat * minute === anchor)});
+      }
+      if (anchor) {
+        earliest = row.earliestEnd;
+        latest = row.end;
+      }
     }
-    return rows.reverse().map(row => {
+
+    if (!anchor) rows.reverse();
+    return rows.map(row => {
       const checked = plan.done[row.id];
-      return checked ? {...row, ...checked, checked:true} : row;
+      return checked ? {...row, ...checked, checked: true} : row;
     });
   }
 
@@ -1291,11 +1333,18 @@ function createBakePlanner() {
 
   function timelineRows(items) {
     return items.flatMap((item,group) => schedule(item,group))
-      .sort((a,b) => a.latest - b.latest || a.earliest - b.earliest);
+      .sort((a,b) => (a.completedAt || a.latest) - (b.completedAt || b.latest) || a.earliest - b.earliest);
   }
 
-  function timerForNextStep(item, row) {
-    return {title: row.name, color: colors[row.group % colors.length], plan: item.plan};
+  function planCountdown(item, group, rows) {
+    const next = nextOpenStep(rows);
+    if (!next) return null;
+    const anchor = executionAnchor(item.plan, rows.filter(row => !row.id.startsWith('heat-')));
+    if (!anchor) return null;
+    return {
+      deadline: stepActionTime(next), title: next.name, color: colors[group % colors.length], plan: item.plan,
+      nextTitle: next.inProgress ? nextOpenStep(rows.filter(row => row !== next))?.name || '' : next.name
+    };
   }
 
   function syncPlanTimers(items) {
@@ -1305,9 +1354,10 @@ function createBakePlanner() {
       if (group < 0) {
         removeTimer(timer);
       } else if (!timer.finished) {
-        const next = nextOpenStep(schedule(items[group], group));
-        if (!next) removeTimer(timer);
-        else Object.assign(timer, timerForNextStep(items[group], next), {deadline: next.earliest + timer.offset});
+        const item = items[group];
+        const countdown = planCountdown(item, group, schedule(item, group));
+        if (!countdown) removeTimer(timer);
+        else Object.assign(timer, countdown);
       }
     }
     tick();
@@ -1317,19 +1367,17 @@ function createBakePlanner() {
     const {plan} = item;
     if (done) {
       const {latest, earliest, end, earliestEnd} = row;
-      plan.done[row.id] = {latest, earliest, end, earliestEnd};
+      plan.done[row.id] = {latest, earliest, end, earliestEnd, completedAt: Date.now()};
     } else delete plan.done[row.id];
 
-    const next = nextOpenStep(schedule(item, row.group));
+    const rows = schedule(item, row.group);
+    const next = nextOpenStep(rows);
     playActionSound(done ? (next ? 'timelineCheck' : 'complete') : 'undo');
     const previous = timers.find(timer => timer.plan === plan);
     if (previous) removeTimer(previous);
-    if ((done || previous) && next && Object.keys(plan.done).length && hasTimerRoom()) {
-      const now = Date.now();
-      // If the scheduled handover has passed, run the planned interval from this check-off.
-      const offset = next.earliest <= now && done ? Math.max(0, now - row.earliest) : 0;
-      const deadline = next.earliest + offset;
-      makeTimer(deadline, {...timerForNextStep(item, next), offset});
+    const countdown = planCountdown(item, row.group, rows);
+    if ((done || previous) && countdown && hasTimerRoom()) {
+      makeTimer(countdown.deadline, countdown);
     }
   }
 
@@ -1347,10 +1395,13 @@ function createBakePlanner() {
 
     const {row, item} = nextReminder;
     const now = Date.now();
-    const due = row.earliest <= now;
-    const time = timeRange(row.earliest, row.latest);
-    const date = new Date(row.latest).toDateString() === new Date(now).toDateString()
-      ? '' : calendar.format(row.latest) + ' · ';
+    const runningPhase = row.inProgress;
+    const first = stepActionTime(row);
+    const last = runningPhase ? row.end : row.latest;
+    const due = first <= now;
+    const time = timeRange(first, last);
+    const date = new Date(last).toDateString() === new Date(now).toDateString()
+      ? '' : calendar.format(last) + ' · ';
     reminder.style.setProperty('--phase-color', colors[row.group % colors.length]);
     reminder.classList.toggle('is-due', due);
     const status = due ? 'Jetzt dran' : 'Als Nächstes';
@@ -1358,9 +1409,9 @@ function createBakePlanner() {
     reminderPeek.textContent = status;
     reminderPeek.setAttribute('aria-label', status + ' · Hinweis öffnen');
     reminderRecipe.textContent = date + time + ' Uhr · ' + item.recipe.name;
-    reminderStep.textContent = row.name;
+    reminderStep.textContent = runningPhase ? row.name + ' abschließen' : row.name;
     reminderDone.textContent = due ? 'Als erledigt abhaken' : 'Vorab abhaken';
-    if (!due) reminderTimer = setTimeout(updateReminder, Math.min(row.earliest - now, 2147483647));
+    if (!due) reminderTimer = setTimeout(updateReminder, Math.min(first - now, 2147483647));
   }
 
   function showNext(items, row) {
@@ -1369,9 +1420,13 @@ function createBakePlanner() {
     updateReminder();
   }
 
+  function stepActionTime(row) {
+    return row.inProgress ? row.earliestEnd : row.earliest;
+  }
+
   function nextOpenStep(rows) {
     return rows.reduce((next, row) =>
-      !row.checked && (!next || row.earliest < next.earliest) ? row : next, null);
+      !row.checked && (!next || stepActionTime(row) < stepActionTime(next)) ? row : next, null);
   }
 
   function refreshReminder() {
@@ -1401,13 +1456,13 @@ function createBakePlanner() {
     let previousDay = '';
     const rendered = rows.map(row => {
       const {recipe,entry} = items[row.group];
-      const day = calendar.format(row.latest);
+      const day = calendar.format(row.completedAt || row.latest);
       const heading = day !== previousDay ? `<li class="bake-day">${esc(day)}</li>` : '';
       previousDay = day;
       const duration = row.range ? row.range.map(durationText).filter((value,i,all) => i === 0 || value !== all[0]).join(' bis ')
         : 'Dauer offen';
       return heading + `<li class="bake-event${row.checked ? ' done' : ''}${row === next ? ' next' : ''}" style="--phase-color:${colors[row.group % colors.length]}">
-        <time>${esc(timeRange(row.earliest,row.latest))}</time>
+        <time>${esc(row.completedAt ? 'Erledigt ' + clock.format(row.completedAt) : timeRange(row.earliest,row.latest))}</time>
         <label class="bake-event-card">
           <span>
             <strong class="bake-recipe-name">${esc(recipe.name)}</strong>
@@ -1432,12 +1487,20 @@ function createBakePlanner() {
     const {recipe,entry,plan} = item;
     const steps = phases(recipe,entry,plan);
     const hasOven = steps.some(step => step.oven);
+    const anchor = executionAnchor(plan, steps);
+    const open = anchor ? schedule(item, group).filter(row => !row.checked && !row.id.startsWith('heat-')) : [];
+    const finish = open.length ? Math.max(...open.map(row => row.earliestEnd)) : 0;
+    const latestFinish = open.length ? Math.max(...open.map(row => row.end)) : 0;
+    const finishText = finish && (new Date(finish).toDateString() === new Date(latestFinish).toDateString()
+      ? calendar.format(finish) + ' · ' + timeRange(finish, latestFinish)
+      : timeRange(finish, latestFinish));
     return `<article class="panel bake-plan-card" style="--phase-color:${colors[group % colors.length]}">
       <div class="recipe-heading"><h3>${esc(recipe.name)}</h3><button type="button" data-bake-remove="${group}" aria-label="${esc(recipe.name)} aus dem Backplan entfernen">×</button></div>
       <small>${esc(savedSummary(recipe,entry.settings))}</small>
-      <label>Fertig am<input type="datetime-local" data-bake-target="${group}" value="${esc(plan.target)}"></label>
-      <div class="bake-shift"><label>Offene Schritte verschieben (Minuten)<input type="number" min="-10080" max="10080" step="1" value="20"></label>
-      <button type="button" data-bake-shift="${group}">Verschieben</button></div>
+      <label>${anchor ? 'Gewünschte Fertigzeit' : 'Fertig am'}<input type="datetime-local" data-bake-target="${group}" value="${esc(plan.target)}"></label>
+      ${anchor ? `<p>${finish ? 'Voraussichtlich fertig ' + esc(finishText) : 'Fertig ' + esc(calendar.format(anchor) + ' · ' + clock.format(anchor))} Uhr</p>`
+        : `<div class="bake-shift"><label>Offene Schritte verschieben (Minuten)<input type="number" min="-10080" max="10080" step="1" value="20"></label>
+      <button type="button" data-bake-shift="${group}">Verschieben</button></div>`}
       ${recipe.name === 'Brötchen (9h & 16h)' ? `<label>Stockgare<select class="yeast-select" data-bake-cold="${group}">
         <option value="0">9 h bei Raumtemperatur</option><option value="1" ${plan.cold ? 'selected' : ''}>16 h im Kühlschrank</option></select></label>` : ''}
       <details class="bake-settings" data-group="${group}"><summary>Zeiten anpassen</summary>
