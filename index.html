@@ -1235,12 +1235,16 @@ const timerOverlay = document.querySelector('#timer-overlay');
 const timerTemplate = document.querySelector('#timer-template');
 const timers = [];
 const timerLimit = 5;
+const timersStorageKey = 'johnTimers';
 const timerExtensionMinutes = 10;
 
-function makeTimer(deadline, {title = '', color = '', plan = null, nextTitle = '', phaseId = '', adjustment = 'duration'} = {}) {
+function makeTimer(deadline, {
+  title = '', color = '', plan = null, nextTitle = '', phaseId = '', adjustment = 'duration',
+  restored = false, docked = true, finished = false
+} = {}) {
   const panel = timerTemplate.content.firstElementChild.cloneNode(true);
   const timer = {
-    deadline, title, color, plan, nextTitle, phaseId, adjustment, finished: deadline <= Date.now(), docked: true, panel,
+    deadline, title, color, plan, nextTitle, phaseId, adjustment, finished: finished || deadline <= Date.now(), docked, panel,
     titleNode: panel.querySelector('.timer-task'),
     clock: panel.querySelector('.timer-clock'),
     status: panel.querySelector('.timer-status'),
@@ -1254,6 +1258,7 @@ function makeTimer(deadline, {title = '', color = '', plan = null, nextTitle = '
       timer.docked = true;
       panel.classList.toggle('show-swipe-hint', false);
       paintTimer(timer);
+      saveTimers();
     } else openTimer(timer);
   });
   timer.peek.addEventListener('click', () => {
@@ -1272,7 +1277,10 @@ function makeTimer(deadline, {title = '', color = '', plan = null, nextTitle = '
   timerOverlay.append(panel);
   paintTimer(timer);
   revealTimer(timer);
-  if (!timer.finished) playTimerSound('timerStart');
+  if (!restored) {
+    saveTimers();
+    if (!timer.finished) playTimerSound('timerStart');
+  }
   return timer;
 }
 
@@ -1286,6 +1294,7 @@ function extendTimer(timer) {
   } else {
     timer.deadline += timerExtensionMinutes * 60000;
     paintTimer(timer);
+    saveTimers();
   }
 }
 
@@ -1296,6 +1305,7 @@ function openTimer(timer) {
   paintTimer(timer);
   timer.panel.classList.toggle('show-swipe-hint', wasDocked && !timer.finished);
   revealTimer(timer);
+  saveTimers();
 }
 
 function revealTimer(timer) {
@@ -1311,6 +1321,44 @@ function removeTimer(timer) {
   timer.swipe.dispose();
   timer.panel.remove();
   timers.splice(timers.indexOf(timer), 1);
+  saveTimers();
+}
+
+function saveTimers() {
+  const snapshot = timers.map(({deadline, title, nextTitle, plan, finished, docked}) =>
+    ({deadline, title, nextTitle, fingerprint: plan?.fingerprint ?? null, finished, docked}));
+  try {
+    localStorage.setItem(timersStorageKey, JSON.stringify(snapshot));
+  } catch {
+    // Timers still run for the current visit if storage is unavailable.
+  }
+}
+
+function restoreTimers() {
+  const now = Date.now();
+  const countdowns = bakePlanner.storedPlanCountdowns();
+  // Older versions only saved the backplan, so recover its pending countdown once.
+  const snapshot = readStoredArray(timersStorageKey) ?? countdowns
+    .filter(countdown => countdown.deadline > now)
+    .slice(0, timerLimit)
+    .map(countdown => ({deadline: countdown.deadline, fingerprint: countdown.plan.fingerprint, docked: true}));
+  for (const entry of snapshot) {
+    if (!entry || !Number.isFinite(entry.deadline) || entry.deadline <= 0) continue;
+    const countdown = entry.fingerprint
+      ? countdowns.find(candidate => candidate.plan.fingerprint === entry.fingerprint)
+      : null;
+    if (entry.fingerprint && !countdown) continue;
+    const wasFinished = entry.finished === true;
+    const deadline = wasFinished ? entry.deadline : countdown?.deadline ?? entry.deadline;
+    makeTimer(deadline, {
+      ...countdown,
+      ...(wasFinished ? {title: entry.title, nextTitle: entry.nextTitle} : {}),
+      restored: true,
+      finished: wasFinished,
+      docked: entry.docked === true && (wasFinished || deadline > Date.now())
+    });
+  }
+  saveTimers();
 }
 
 function hasTimerRoom() {
@@ -1696,7 +1744,14 @@ function createBakePlanner() {
     else refreshReminder();
   }
 
+  function storedPlanCountdowns() {
+    return matches().filter(item => item.plan)
+      .map((item, group) => planCountdown(item, group, schedule(item, group)))
+      .filter(Boolean);
+  }
+
   function syncPlanTimers(items) {
+    let changed = false;
     for (const timer of [...timers]) {
       if (!timer.plan) continue;
       const group = items.findIndex(item => item.plan === timer.plan);
@@ -1706,9 +1761,13 @@ function createBakePlanner() {
         const item = items[group];
         const countdown = planCountdown(item, group, schedule(item, group));
         if (!countdown) removeTimer(timer);
-        else Object.assign(timer, countdown);
+        else if (Object.keys(countdown).some(key => timer[key] !== countdown[key])) {
+          Object.assign(timer, countdown);
+          changed = true;
+        }
       }
     }
+    if (changed) saveTimers();
     tick();
   }
 
@@ -2060,7 +2119,7 @@ function createBakePlanner() {
       document.querySelector(`[data-bake-done="${group}"][data-phase="${phase}"]`)?.focus({preventScroll:true});
     });
   }
-  return {render, refreshReminder, hintCollapsedReminder, extendPlanTimer, removePlansForEntry};
+  return {render, refreshReminder, hintCollapsedReminder, extendPlanTimer, removePlansForEntry, storedPlanCountdowns};
 }
 const bakePlanner = createBakePlanner();
 if (globalThis.ResizeObserver) {
@@ -2139,4 +2198,5 @@ app.addEventListener('change', event => {
   }
 });
 
+restoreTimers();
 setInterval(tick,500);home();</script></html>
