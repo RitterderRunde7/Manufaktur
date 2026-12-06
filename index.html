@@ -95,9 +95,34 @@
   4.1% { transform: translateY(-3px); }
 }
 @media (prefers-reduced-motion: no-preference) {
-  #bake-reminder.is-minimized {
+  #bake-reminder.is-minimized:not(.is-tab-hint) {
     animation: reminder-slide-down 180ms ease-out, reminder-minimized-hint 10s ease-in-out 180ms 3;
   }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #bake-reminder.is-minimized.is-tab-hint {
+    --reminder-underlay: 60px;
+    clip-path: inset(0 0 var(--reminder-underlay) 0);
+    animation: reminder-tab-lift 10s ease-in-out 10s 2;
+  }
+  #bake-reminder.is-minimized.is-tab-hint [role=status] {
+    display: grid;
+    position: absolute;
+    inset: 39px 12px auto;
+    gap: 1px;
+    padding: 0;
+  }
+  #bake-reminder.is-minimized.is-tab-hint #bake-reminder-status { display: none; }
+  #bake-reminder.is-minimized.is-tab-hint #bake-reminder-step { order: -1; }
+  #bake-reminder.is-docked.is-tab-hint { animation: reminder-tab-docked-lift 10s ease-in-out 10s 2; }
+}
+@keyframes reminder-tab-lift {
+  0%, 9%, 100% { transform: translateY(0); clip-path: inset(0 0 60px 0); }
+  4%, 5% { transform: translateY(-42px); clip-path: inset(0 0 18px 0); }
+}
+@keyframes reminder-tab-docked-lift {
+  0%, 9%, 100% { transform: translateY(0); }
+  4%, 5% { transform: translateY(-34px); }
 }
 #bake-reminder [role=status] { padding-right: 28px; }
 :root {
@@ -711,7 +736,7 @@ function setCakeWeight(value) {
   amounts();
 }
 
-let cat='Alle',q='',idx=-1,qty=1,weight=1,bigaTemp=22,bigaTarget='',yeast='fresh',hydration='Original Rezept',oilChoice='Original Rezept',checks=new Set();const app=document.querySelector('#app');const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const fmt=n=>n.toLocaleString('de-DE',{maximumFractionDigits:2});const art=c=>({'Pizza':'🍕','Brot & Brötchen':'🥖','Süßes':'🧁','Küche':'🍜','Wissen':'📖'}[c]);const paths={Alle:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',Pizza:'M3 21 8 3Q19 4 21 15Z M8 3Q19 4 21 15 M11 9h.1 M14 14h.1',Brot:'M3 17C0 10 8 5 12 6c5-3 12 2 10 8-1 5-15 7-19 3Z M7 9l3 4m3-6 3 4',Wissen:'M5 4h14v16H5z M8 8h8m-8 4h8',Süßes:'M4 10h16l-3 11H7Z M4 10C1 4 9 2 12 5c4-4 11 0 8 5',Küche:'M3 12h18c0 6-4 9-9 9s-9-3-9-9Z M8 3v5m4-6v6m4-5v5',Einkaufsliste:'M3 9h18l-2 11H5z M7 9l4-6m6 6-4-6M9 12v5m6-5v5',Backplan:'M3 5h18v16H3z M7 2v6m10-6v6M3 10h18',Tipps:'M9 18h6m-5 3h4M8 15C1 7 7 2 12 2s11 5 4 13l-1 3H9Z',Kuchen:'M3 19h18v2H3z M5 19v-8l13-5 1 5v8 M5 15h14 M5 11h14',Merkliste:'M6 3h12v18l-6-4-6 4Z',Rezepte:'M3 10 12 2l9 8v11h-7v-7h-4v7H3Z',Uhr:'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Z M12 6v6l4 2'};function ico(k){return '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="'+(paths[k]||paths.Brot)+'"/></svg>'}let mode='Rezepte';function go(m){if(m==='Backplan')bakePlanner.restoreReminder();mode=m;cat=m==='Tipps'?'Wissen':'Alle';q='';home();window.scrollTo(0,0)}function navUI(){document.querySelector('#bottomnav').innerHTML=['Rezepte','Einkaufsliste','Backplan','Tipps','Merkliste'].map(m=>'<button class="'+(mode===m?'active':'')+'" onclick="go(\''+m+'\')">'+ico(m)+m+'</button>').join('')}const savedRecipesKey = 'johnSavedRecipes';
+let cat='Alle',q='',idx=-1,qty=1,weight=1,bigaTemp=22,bigaTarget='',yeast='fresh',hydration='Original Rezept',oilChoice='Original Rezept',checks=new Set();const app=document.querySelector('#app');const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const fmt=n=>n.toLocaleString('de-DE',{maximumFractionDigits:2});const art=c=>({'Pizza':'🍕','Brot & Brötchen':'🥖','Süßes':'🧁','Küche':'🍜','Wissen':'📖'}[c]);const paths={Alle:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',Pizza:'M3 21 8 3Q19 4 21 15Z M8 3Q19 4 21 15 M11 9h.1 M14 14h.1',Brot:'M3 17C0 10 8 5 12 6c5-3 12 2 10 8-1 5-15 7-19 3Z M7 9l3 4m3-6 3 4',Wissen:'M5 4h14v16H5z M8 8h8m-8 4h8',Süßes:'M4 10h16l-3 11H7Z M4 10C1 4 9 2 12 5c4-4 11 0 8 5',Küche:'M3 12h18c0 6-4 9-9 9s-9-3-9-9Z M8 3v5m4-6v6m4-5v5',Einkaufsliste:'M3 9h18l-2 11H5z M7 9l4-6m6 6-4-6M9 12v5m6-5v5',Backplan:'M3 5h18v16H3z M7 2v6m10-6v6M3 10h18',Tipps:'M9 18h6m-5 3h4M8 15C1 7 7 2 12 2s11 5 4 13l-1 3H9Z',Kuchen:'M3 19h18v2H3z M5 19v-8l13-5 1 5v8 M5 15h14 M5 11h14',Merkliste:'M6 3h12v18l-6-4-6 4Z',Rezepte:'M3 10 12 2l9 8v11h-7v-7h-4v7H3Z',Uhr:'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Z M12 6v6l4 2'};function ico(k){return '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="'+(paths[k]||paths.Brot)+'"/></svg>'}let mode='Rezepte';function go(m){if(m==='Backplan')bakePlanner.hintCollapsedReminder();mode=m;cat=m==='Tipps'?'Wissen':'Alle';q='';home();window.scrollTo(0,0)}function navUI(){document.querySelector('#bottomnav').innerHTML=['Rezepte','Einkaufsliste','Backplan','Tipps','Merkliste'].map(m=>'<button class="'+(mode===m?'active':'')+'" onclick="go(\''+m+'\')">'+ico(m)+m+'</button>').join('')}const savedRecipesKey = 'johnSavedRecipes';
 let savedRecipes = readSavedRecipes();
 let openSavedEntry = null;
 
@@ -1511,7 +1536,16 @@ function createBakePlanner() {
     reminderMinimized = false;
     reminderDocked = false;
     dismissedDue = null;
+    reminder.classList.toggle('is-tab-hint', false);
     reminderSwipe.reset();
+  }
+
+  function hintCollapsedReminder() {
+    if (!reminderMinimized && !reminderDocked) return;
+    reminder.classList.toggle('is-tab-hint', false);
+    // Restart the two hints when the tab is tapped again.
+    void reminder.offsetWidth;
+    reminder.classList.toggle('is-tab-hint', true);
   }
 
   function collapseReminder(minimized) {
@@ -1519,6 +1553,7 @@ function createBakePlanner() {
     const {row, item} = nextReminder;
     const dueAt = stepActionTime(row);
     dismissedDue = dueAt <= Date.now() ? {plan: item.plan, id: row.id, dueAt} : null;
+    reminder.classList.toggle('is-tab-hint', false);
     reminderMinimized = minimized;
     reminderDocked = !minimized;
     updateReminder();
@@ -1931,7 +1966,7 @@ function createBakePlanner() {
       document.querySelector(`[data-bake-done="${group}"][data-phase="${phase}"]`)?.focus({preventScroll:true});
     });
   }
-  return {render, refreshReminder, restoreReminder, extendPlanTimer};
+  return {render, refreshReminder, hintCollapsedReminder, extendPlanTimer};
 }
 const bakePlanner = createBakePlanner();
 if (globalThis.ResizeObserver) {
