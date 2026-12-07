@@ -581,10 +581,7 @@ button.baking-help-button:hover, button.baking-help-button:focus-visible { color
 
 .shopping-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; }
 .shopping-heading button { padding:8px 12px; }
-.shopping-pantry { min-inline-size:0; }
-.shopping-pantry legend { padding:0 6px; color:var(--ink); }
-.shopping-pantry label { display:inline-flex; align-items:center; gap:5px; user-select:none; padding:6px; }
-.shopping-pantry input,.shopping-buy input { accent-color:var(--purple); }
+.shopping-buy input { accent-color:var(--purple); }
 .shopping-purchases { padding-inline:clamp(10px,4vw,20px); }
 .shopping-purchases h3 { margin-top:0; }
 .shopping-purchase-heading { flex-wrap:wrap; margin-bottom:8px; }
@@ -2323,10 +2320,6 @@ function shoppingRow(name, amount, note = '') {
   return `<div class="row shopping-row"><span>${esc(name)}${note ? `<br><small>${esc(note)}</small>` : ''}</span><strong>${esc(amount)}</strong></div>`;
 }
 
-const shoppingPantry = ['Zucker', 'Rapsöl', 'Olivenöl', 'Salz', 'Pfeffer'];
-const shoppingPantryKey = 'johnShoppingPantryHidden';
-const shoppingPantryHidden = new Set(readStoredArray(shoppingPantryKey) || []);
-
 const shoppingPackSizes = new Map([
   ...['Weizenmehl Type 405', 'Weizenmehl Type 550', 'Weizenmehl Tipo 00', 'Weizenvollkornmehl', 'Roggenmehl Type 1150', 'Zucker'].map(name => [name, [1000, 'g', 'Packung', 'Packungen']]),
   ['Eier Größe M', [10, 'Stück', 'Karton', 'Kartons']],
@@ -2446,11 +2439,6 @@ function shoppingPack(total) {
   return {count: (amount ? '' : 'mind. ') + number.toLocaleString('de-DE') + ' ' + (number === 1 ? singular : plural), size: 'à ' + displaySize + (extra ? ' ' + extra : '')};
 }
 
-function shoppingPantryProduct(name) {
-  if (name === 'Grobes Meersalz') return 'Salz';
-  return name;
-}
-
 function shoppingCheckKey(total) {
   const quantities = [...total.quantities].sort().map(([unit, value]) => [unit, Number(value.toPrecision(14))]);
   return JSON.stringify([total.name, quantities, [...total.notes].sort()]);
@@ -2476,7 +2464,7 @@ function reconcileShoppingChecks(purchases, migrateLegacy = false) {
 
 function shoppingVisibleTotals(totals) {
   return [...totals.values()]
-    .filter(total => shoppingNeed(total) && !shoppingPantryHidden.has(shoppingPantryProduct(total.name)))
+    .filter(total => shoppingNeed(total))
     .sort((a, b) => a.name.localeCompare(b.name, 'de'));
 }
 
@@ -2521,7 +2509,7 @@ function collectShoppingNeeds() {
       const purchase = shoppingPurchaseIngredient(item, ingredient, recipe);
       if (!purchase || (typeof purchase.value === 'number' && purchase.value <= 0)) return [];
       addShoppingTotal(purchases, purchase);
-      return [{item, product: shoppingPantryProduct(purchase.name)}];
+      return [item];
     });
     return {entry, recipe, rows};
   }).filter(Boolean);
@@ -2533,17 +2521,13 @@ function renderShoppingList() {
   reconcileShoppingChecks(purchases);
   const recipeDetails = recipes.map(({entry, recipe, rows}) => `<details class="panel shopping-recipe">
     <summary><strong>${esc(recipe.name)}</strong><small>${esc(savedSummary(recipe, entry.settings, value => shoppingWholeAmount(value).toLocaleString('de-DE')))}</small></summary>
-    ${rows.map(({item, product}) => `<div data-shopping-product="${esc(product)}" ${shoppingPantryHidden.has(product) ? 'hidden' : ''}>${shoppingRow(item.name, shoppingAmount(item.value, item.unit), item.note)}</div>`).join('')}
+    ${rows.map(item => shoppingRow(item.name, shoppingAmount(item.value, item.unit), item.note)).join('')}
   </details>`).join('');
 
   const appleMobile = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
     (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  app.innerHTML = `<div class="shopping-heading"><h2>Einkaufsliste</h2>${purchases.size ? '<button type="button" aria-expanded="false" aria-controls="shopping-pantry" data-pantry-button>Vorrätige Artikel</button>' : ''}</div>
+  app.innerHTML = `<h2>Einkaufsliste</h2>
     ${purchases.size ? `
-      <fieldset id="shopping-pantry" class="panel shopping-pantry" hidden>
-        <legend>Habe ich zu Hause</legend>
-        ${shoppingPantry.map(item => `<label><input type="checkbox" role="switch" data-pantry-item="${esc(item)}" ${shoppingPantryHidden.has(item) ? 'checked' : ''}> ${esc(item)}</label>`).join('')}
-      </fieldset>
       <section class="panel shopping-purchases">
         <div class="shopping-heading shopping-purchase-heading"><h3>Gesamtbedarf</h3>
           ${appleMobile ? '<button type="button" data-shopping-reminders>An Erinnerungen senden</button>' : ''}
@@ -2558,12 +2542,6 @@ function renderShoppingList() {
       <button onclick="go('Merkliste')">Zur Merkliste</button>`}`;
   if (!purchases.size) return;
 
-  const pantry = app.querySelector('#shopping-pantry');
-  const pantryButton = app.querySelector('[data-pantry-button]');
-  pantryButton.addEventListener('click', () => {
-    pantry.hidden = !pantry.hidden;
-    pantryButton.setAttribute('aria-expanded', String(!pantry.hidden));
-  });
   const shoppingBody = app.querySelector('.shopping-buy tbody');
   const reminders = app.querySelector('[data-shopping-reminders]');
   const updateRemindersButton = () => {
@@ -2574,18 +2552,6 @@ function renderShoppingList() {
     if (url) window.location.href = url;
   });
   updateRemindersButton();
-  pantry.addEventListener('change', event => {
-    const item = event.target.dataset.pantryItem;
-    if (!shoppingPantry.includes(item)) return;
-    if (event.target.checked) shoppingPantryHidden.add(item);
-    else shoppingPantryHidden.delete(item);
-    try { localStorage.setItem(shoppingPantryKey, JSON.stringify([...shoppingPantryHidden])); } catch {}
-    shoppingBody.innerHTML = purchaseRows(purchases);
-    updateRemindersButton();
-    app.querySelectorAll('[data-shopping-product]').forEach(row => {
-      row.hidden = shoppingPantryHidden.has(row.dataset.shoppingProduct);
-    });
-  });
   shoppingBody.addEventListener('change', event => {
     const key = event.target.dataset.shoppingCheck;
     if (key === undefined) return;
