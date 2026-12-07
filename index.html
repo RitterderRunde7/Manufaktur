@@ -466,18 +466,20 @@ button.baking-help-button:hover, button.baking-help-button:focus-visible { color
 .wissen-section-note { color:#decce4; font-size:.88rem; margin-top:8px !important; }
 
 /* Pack shots and technical comparison in the knowledge section. */
-.flour-table-scroll { overflow-x:auto; }
+.flour-table-scroll { display:none; }
 .flour-table { table-layout:auto; }
-.flour-spec-cards { display:none; }
-@media (max-width:640px) {
-  .flour-table-scroll { display:none; }
-  .flour-spec-cards { display:grid; gap:9px; }
-  .flour-spec-card { margin:0; }
-  .flour-spec-card small { color:#decce4; }
-  .flour-spec-card dl { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; margin:9px 0 0; }
-  .flour-spec-card dl div { min-width:0; padding:6px 9px; border-radius:8px; background:#403346; }
-  .flour-spec-card dt { color:#decce4; font-size:.78rem; }
-  .flour-spec-card dd { margin:0; color:var(--asg-gold); font-variant-numeric:tabular-nums; font-weight:750; }
+.flour-spec-cards { display:grid; gap:12px; }
+.flour-spec-card { margin:0; }
+.flour-spec-card small { color:#decce4; }
+.flour-spec-card dl { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin:10px 0 0; }
+.flour-spec-card dl div { min-width:0; padding:7px 10px; border-radius:8px; background:#403346; }
+.flour-spec-card dt { color:#decce4; font-size:.82rem; }
+.flour-spec-card dd { margin:0; color:var(--asg-gold); font-variant-numeric:tabular-nums; font-size:1rem; font-weight:750; }
+@media (min-width:910px) and (hover:hover) and (pointer:fine) {
+  .flour-table-scroll { display:block; overflow-x:auto; }
+  .flour-spec-cards { display:none; }
+  .flour-table { min-width:600px; }
+  .flour-table :is(th,td) { padding-inline:12px; }
 }
 .flour-table th:first-child { width:31%; }
 .flour-table th:last-child { width:22%; }
