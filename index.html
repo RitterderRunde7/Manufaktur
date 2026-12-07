@@ -467,7 +467,18 @@ button.baking-help-button:hover, button.baking-help-button:focus-visible { color
 
 /* Pack shots and technical comparison in the knowledge section. */
 .flour-table-scroll { overflow-x:auto; }
-.flour-table { min-width:335px; }
+.flour-table { table-layout:auto; }
+.flour-spec-cards { display:none; }
+@media (max-width:640px) {
+  .flour-table-scroll { display:none; }
+  .flour-spec-cards { display:grid; gap:9px; }
+  .flour-spec-card { margin:0; }
+  .flour-spec-card small { color:#decce4; }
+  .flour-spec-card dl { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; margin:9px 0 0; }
+  .flour-spec-card dl div { min-width:0; padding:6px 9px; border-radius:8px; background:#403346; }
+  .flour-spec-card dt { color:#decce4; font-size:.78rem; }
+  .flour-spec-card dd { margin:0; color:var(--asg-gold); font-variant-numeric:tabular-nums; font-weight:750; }
+}
 .flour-table th:first-child { width:31%; }
 .flour-table th:last-child { width:22%; }
 .flour-table td:first-child strong, .flour-table td:first-child small { display:block; }
@@ -511,13 +522,18 @@ button.baking-help-button:hover, button.baking-help-button:focus-visible { color
 .crumb-loaf { position:relative; width:min(100%,130px); aspect-ratio:1.65; box-sizing:border-box; margin:8px auto; border:3px solid #995732; border-radius:50% 49% 16% 17% / 74% 69% 25% 25%; background:radial-gradient(ellipse at 38% 30%,#fbe4b7,#e2ad77); box-shadow:inset 0 0 0 2px #c58654; overflow:hidden; }
 .crumb-pore { position:absolute; border-radius:49% 46% 52% 41%; transform:translate(-50%,-50%) rotate(var(--pore-angle)); background:linear-gradient(145deg,#8b4e35,#bc885a 70%); box-shadow:0 0 0 1px #ffe2af80; }
 
-.flour-hydration { display:grid; gap:9px; margin:14px 0; }
-.hydration-measure { display:grid; gap:4px; }
-.hydration-measure strong { font-size:.88rem; }
-.hydration-blocks { display:grid; grid-template-columns:repeat(10,minmax(0,1fr)); gap:4px; }
-.hydration-block { min-height:25px; border:1px solid #d6a86f; border-radius:4px; background:#eac898; }
-.hydration-block.is-water { background:#87c8ec; border-color:#a6d9f4; }
-.hydration-block.is-empty { background:transparent; border:1px dashed #817187; }
+.hydration-pizza-layout { display:flex; flex-wrap:wrap; align-items:center; gap:14px 22px; margin:14px 0; }
+.hydration-pizza {
+  display:block; flex:none; width:clamp(125px,40vw,178px); aspect-ratio:1; border-radius:50%;
+  border:7px solid #bb7949; box-shadow:inset 0 0 0 3px #f7d8a1,0 3px 8px #0005;
+  background:
+    repeating-conic-gradient(from -18deg,#342734 0deg 1.7deg,transparent 1.7deg 36deg),
+    conic-gradient(from -18deg,#86c8eb 0% 60%,#f0c894 60% 100%);
+}
+.hydration-pizza-key { display:grid; gap:9px; flex:1 1 124px; }
+.hydration-pizza-key span { display:block; font-size:.9rem; }
+.hydration-pizza-key strong { display:block; }
+.hydration-pizza-key .hydration-water { color:#b9e8fc; }
 .hydration-equation { font-weight:700; color:var(--asg-gold); }
 
 .bake-event-card small { display: block; margin-top: 4px; overflow-wrap: anywhere; }
@@ -1960,6 +1976,13 @@ function flourGuideMarkup() {
           </tr>`).join('')}</tbody>
         </table>
       </div>
+      <div class="flour-spec-cards" aria-label="Technische Werte der Mehlsorten">
+        ${flourCatalog.map(({name,brand,kind,protein,w,pl}) => `<article class="asg-card flour-spec-card">
+          <h4>${esc(name)}</h4><small>${esc(brand)}</small>
+          <dl><div><dt>Tipo</dt><dd>${esc(kind)}</dd></div><div><dt>Eiweiß</dt><dd>${esc(protein)}</dd></div>
+          <div><dt>W-Wert</dt><dd>${esc(w)}</dd></div><div><dt>P/L</dt><dd>${esc(pl)}</dd></div></dl>
+        </article>`).join('')}
+      </div>
     </section>
 
     <section class="asg-section">
@@ -1993,15 +2016,12 @@ function flourGuideMarkup() {
       </div>
       <figure class="wissen-figure">
         <h4>Hydration · Wasser im Verhältnis zum Mehl</h4>
-        <p>Das Mehl ist die Basis und zählt als 100 %. Jedes Kästchen steht für 100 g.</p>
-        <div class="flour-hydration" aria-hidden="true">
-          <div class="hydration-measure">
-            <strong>1.000 g Mehl · 10 von 10 Kästchen</strong>
-            <div class="hydration-blocks">${'<span class="hydration-block"></span>'.repeat(10)}</div>
-          </div>
-          <div class="hydration-measure">
-            <strong>600 g Wasser · 6 von 10 Kästchen</strong>
-            <div class="hydration-blocks">${'<span class="hydration-block is-water"></span>'.repeat(6)}${'<span class="hydration-block is-empty"></span>'.repeat(4)}</div>
+        <p>Stell dir 1.000 g Mehl als ganze Pizza vor. Sie ist der Maßstab und hat zehn gleich große Stücke à 100 g.</p>
+        <div class="hydration-pizza-layout">
+          <div class="hydration-pizza" aria-hidden="true"></div>
+          <div class="hydration-pizza-key">
+            <span><strong>10 Stücke = 100 %</strong>Die ganze Pizza steht für 1.000 g Mehl.</span>
+            <span class="hydration-water"><strong>6 blaue Stücke = 60 %</strong>So groß sind 600 g Wasser im Vergleich zum Mehl.</span>
           </div>
         </div>
         <p class="hydration-equation">600 g Wasser ÷ 1.000 g Mehl × 100 = 60 % Hydration</p>
