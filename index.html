@@ -578,6 +578,26 @@ button.baking-help-button:hover, button.baking-help-button:focus-visible { color
   background: transparent;
   touch-action: manipulation;
 }
+
+.shopping-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.shopping-heading button { padding:8px 12px; }
+.shopping-pantry { min-inline-size:0; }
+.shopping-pantry legend { padding:0 6px; color:var(--ink); }
+.shopping-pantry label { display:inline-flex; align-items:center; gap:5px; user-select:none; padding:6px; }
+.shopping-pantry input,.shopping-buy input { accent-color:var(--purple); }
+.shopping-purchases { padding-inline:clamp(10px,4vw,20px); }
+.shopping-purchases h3 { margin-top:0; }
+.shopping-buy { border-collapse:collapse; width:100%; table-layout:fixed; font-size:clamp(12px,3.55vw,16px); }
+.shopping-buy th,.shopping-buy td { text-align:left; vertical-align:top; border-bottom:1px solid var(--border); padding:10px 6px; overflow-wrap:anywhere; }
+.shopping-buy th:first-child { width:43%; }
+.shopping-buy th:nth-child(2) { width:31%; }
+.shopping-buy th:last-child,.shopping-buy td:last-child { text-align:right; }
+.shopping-buy th { color:#dec7fa; }
+.shopping-buy td small { display:block; line-height:1.35; color:var(--muted); }
+.shopping-pack-note { margin-bottom:0; font-size:.8rem; }
+.shopping-buy-item { display:flex; align-items:flex-start; gap:6px; cursor:pointer; }
+.shopping-buy-item input { flex:0 0 auto; margin:3px 0 0; width:16px; height:16px; }
+.shopping-buy-item:has(input:checked) span { color:var(--muted); text-decoration:line-through; }
 </style><header><div><button id="recipe-sound-toggle" type="button" aria-label="Seitenton durch fünf schnelle Tipps umschalten" aria-pressed="false"><svg class="chef-mark" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 30v10h24V30c11-4 9-19-2-19C30 1 18 1 14 11 3 11 1 26 12 30Z"/><path d="M12 34h24M19 23v6m10-6v6"/></svg></button><small>DEIN PERSÖNLICHES BACKSTUDIO</small><h1>Pizza, Brot &amp; mehr</h1><p class="signature">by John</p></div></header><main id="app"></main>
 <div id="timer-overlay"></div>
 <dialog id="baking-help-dialog" aria-labelledby="baking-help-title">
@@ -1188,6 +1208,7 @@ function saveRecipe() {
   });
   if (!savedRecipes.some(saved => identity(saved) === identity(entry))) {
     savedRecipes.unshift(entry);
+    reconcileShoppingChecks(collectShoppingNeeds().purchases);
   }
   document.querySelector('#saveFeedback').textContent = persistSavedRecipes()
     ? 'In der Merkliste gespeichert.'
@@ -1256,6 +1277,7 @@ function removeSavedRecipe(index) {
   if (!entry) return;
   bakePlanner.removePlansForEntry(entry);
   savedRecipes.splice(index, 1);
+  reconcileShoppingChecks(collectShoppingNeeds().purchases);
   persistSavedRecipes();
   playActionSound('remove');
   renderSavedRecipes();
@@ -2297,62 +2319,243 @@ function shoppingRow(name, amount, note = '') {
   return `<div class="row shopping-row"><span>${esc(name)}${note ? `<br><small>${esc(note)}</small>` : ''}</span><strong>${esc(amount)}</strong></div>`;
 }
 
-function shoppingTotalRow(name, amount) {
-  const key = JSON.stringify([name, amount]);
-  return `<label class="row shopping-row">
-    <input type="checkbox" data-shopping-check="${esc(key)}" ${shoppingChecks.has(key) ? 'checked' : ''}>
-    <span class="shopping-item-name">${esc(name)}</span><strong>${esc(amount)}</strong>
-  </label>`;
+const shoppingPantry = ['Zucker', 'Rapsöl', 'Olivenöl', 'Salz', 'Pfeffer'];
+const shoppingPantryKey = 'johnShoppingPantryHidden';
+const shoppingPantryHidden = new Set(readStoredArray(shoppingPantryKey) || []);
+
+const shoppingPackSizes = new Map([
+  ...['Weizenmehl Type 405', 'Weizenmehl Type 550', 'Weizenmehl Tipo 00', 'Weizenvollkornmehl', 'Roggenmehl Type 1150', 'Zucker'].map(name => [name, [1000, 'g', 'Packung', 'Packungen']]),
+  ['Eier Größe M', [10, 'Stück', 'Karton', 'Kartons']],
+  ['Salz', [500, 'g', 'Packung', 'Packungen']],
+  ['Grobes Meersalz', [500, 'g', 'Packung', 'Packungen']],
+  ['Pfeffer', [41, 'g', 'Dose', 'Dosen']],
+  ['Rapsöl', [1000, 'ml', 'Flasche', 'Flaschen']],
+  ['Olivenöl', [500, 'ml', 'Flasche', 'Flaschen']],
+  ['Frische Hefe', [42, 'g', 'Würfel', 'Würfel']],
+  ['Trockenhefe', [7, 'g', 'Beutel', 'Beutel']],
+  ['Backpulver', [16, 'g', 'Beutel', 'Beutel']],
+  ['Vanillezucker', [8, 'g', 'Beutel', 'Beutel']],
+  ['Vanillepuddingpulver', [37, 'g', 'Beutel', 'Beutel']],
+  ['Klarer Tortenguss', [12, 'g', 'Beutel', 'Beutel']],
+  ['Sahnesteif', [8, 'g', 'Beutel', 'Beutel']],
+  ['Backfeste Schokolade', [75, 'g', 'Packung', 'Packungen']],
+  ['Butter', [250, 'g', 'Packung', 'Packungen']],
+  ['Milch', [1000, 'ml', 'Packung', 'Packungen']],
+  ['Buttermilch', [500, 'ml', 'Becher', 'Becher']],
+  ['Mineralwasser', [1000, 'ml', 'Flasche', 'Flaschen']],
+  ['Schlagsahne', [200, 'ml', 'Becher', 'Becher']],
+  ['Schmand', [200, 'g', 'Becher', 'Becher']],
+  ['Magerquark', [500, 'g', 'Becher', 'Becher']],
+  ['Quark', [500, 'g', 'Becher', 'Becher']],
+  ['Speisequark', [500, 'g', 'Becher', 'Becher']],
+  ['Griechischer Joghurt', [500, 'g', 'Becher', 'Becher']],
+  ['Schupfnudeln', [500, 'g', 'Packung', 'Packungen']],
+  ['Stückige Tomaten', [400, 'g', 'Dose', 'Dosen']],
+  ['Mandarinen aus der Dose', [175, 'g', 'Dose', 'Dosen', 'Abtropfgewicht']],
+  ['Hackfleisch', [500, 'g', 'Packung', 'Packungen']],
+  ['Backkakao', [125, 'g', 'Packung', 'Packungen']],
+  ['Gehobelte Mandeln', [100, 'g', 'Beutel', 'Beutel']],
+  ['Gemahlene Mandeln', [100, 'g', 'Beutel', 'Beutel']],
+  ['Rosinen', [200, 'g', 'Beutel', 'Beutel']],
+  ['Cranberrys', [125, 'g', 'Beutel', 'Beutel']],
+  ['Pinienkerne', [100, 'g', 'Beutel', 'Beutel']],
+  ['Basilikumblätter', [20, 'g', 'Packung', 'Packungen']],
+  ['Parmigiano Reggiano', [150, 'g', 'Packung', 'Packungen']],
+  ['Pecorino Sardo', [150, 'g', 'Packung', 'Packungen']],
+  ['Puderzucker', [250, 'g', 'Packung', 'Packungen']],
+  ['Natron', [50, 'g', 'Packung', 'Packungen']],
+  ['Zartbitterkuvertüre', [150, 'g', 'Packung', 'Packungen']],
+  ['Vollmilchkuvertüre', [150, 'g', 'Packung', 'Packungen']],
+  ['Zartbitter Schokolade', [100, 'g', 'Tafel', 'Tafeln']],
+  ['Vollmilch Schokolade', [100, 'g', 'Tafel', 'Tafeln']],
+  ['Weiße Schokolade', [100, 'g', 'Tafel', 'Tafeln']],
+  ['Honig', [500, 'g', 'Glas', 'Gläser']],
+  ['Marmelade', [340, 'g', 'Glas', 'Gläser']],
+  ['Nutella', [450, 'g', 'Glas', 'Gläser']],
+  ['Essig', [500, 'ml', 'Flasche', 'Flaschen']],
+  ['Heller Balsamico (Condimento Bianco)', [500, 'ml', 'Flasche', 'Flaschen']],
+  ['Gemüsebrühepulver', [140, 'g', 'Glas', 'Gläser']],
+  ['Udon Nudeln', [200, 'g', 'Packung', 'Packungen']],
+  ['Erdbeeren', [500, 'g', 'Schale', 'Schalen']],
+  ['Sojasauce Kikkoman', [150, 'ml', 'Flasche', 'Flaschen']]
+]);
+
+const looseShoppingItems = new Set(['Bananen', 'Bio Zitrone', 'Zitrone', 'Salatgurke', 'Paprika', 'Zwiebeln', 'Knoblauch', 'Solo-Knoblauch']);
+
+function shoppingPurchaseIngredient(ingredient, original, recipe) {
+  let {name, unit, value} = ingredient;
+  if (['Wasser', 'Mandarinensaft und Wasser'].includes(name)) return null;
+
+  if (/^(?:Weizen)?mehl$/i.test(name)) {
+    name = /550/.test(original.note) && !/405/.test(original.note) ? 'Weizenmehl Type 550' : 'Weizenmehl Type 405';
+  }
+  const aliases = {
+    'Weizenmehl Type 405': 'Weizenmehl Type 405',
+    'Weißmehl Typ 550': 'Weizenmehl Type 550',
+    'Mehl Type 550': 'Weizenmehl Type 550',
+    'Mehl Tipo 00': 'Weizenmehl Tipo 00',
+    'Vollkornweizenmehl': 'Weizenvollkornmehl',
+    'Roggenmehl Typ 1150': 'Roggenmehl Type 1150',
+    'Öl': 'Rapsöl',
+    'Mildes natives Olivenöl extra': 'Olivenöl',
+    'Griechischer Joghurt pur': 'Griechischer Joghurt',
+    'Schokostückchen': 'Backfeste Schokolade',
+    'Bio Zitrone': 'Bio-Zitrone'
+  };
+  name = aliases[name] || name;
+  if (name.startsWith('Sojasauce Kikkoman 150ml')) name = 'Sojasauce Kikkoman';
+  if (recipe.salad && name !== 'Zucker' && name !== 'Salatgurke' && typeof value === 'number' && unit === 'g') unit = 'ml';
+  if (name === 'Bio-Zitrone') unit = 'Stück';
+  if (name === 'Olivenöl' && unit === 'g') {value /= 0.92; unit = 'ml';}
+  if (name === 'Honig' && unit === 'ml') {value *= 1.4; unit = 'g';}
+  if (name === 'Butter' && unit === 'ml') {value *= 0.91; unit = 'g';}
+  if (name === 'Marmelade' && unit === 'ml') {value *= 1.3; unit = 'g';}
+  return {name, unit, value};
+}
+
+function addShoppingTotal(totals, {name, unit, value}) {
+  const key = name.toLocaleLowerCase('de-DE');
+  if (!totals.has(key)) totals.set(key, {name, quantities: new Map(), notes: new Map()});
+  const total = totals.get(key);
+  if (typeof value !== 'number') {
+    const text = value ?? 'nach Bedarf';
+    total.notes.set(text, (total.notes.get(text) || 0) + 1);
+  }
+  else if (value > 0) total.quantities.set(unit, (total.quantities.get(unit) || 0) + value);
+}
+
+function shoppingNeed(total) {
+  const amounts = [...total.quantities].map(([unit, value]) => {
+    const amount = unit === 'Stück' || unit === 'Prisen' ? shoppingWholeAmount(value) : value;
+    return amount.toLocaleString('de-DE', {maximumFractionDigits: 2}) + ' ' + (unit === 'Prisen' && amount === 1 ? 'Prise' : unit);
+  });
+  return [...amounts, ...total.notes.keys()].join(' + ');
+}
+
+function shoppingPack(total) {
+  const info = shoppingPackSizes.get(total.name);
+  if (!info) return {count: '', size: looseShoppingItems.has(total.name) || total.name === 'Bio-Zitrone' ? 'Lose' : 'Nach Bedarf'};
+  const [size, unit, singular, plural, extra] = info;
+  const amount = total.quantities.get(unit);
+  const number = amount ? shoppingWholeAmount(amount / size) : 1;
+  const displaySize = size === 1000 && unit !== 'Stück' ? (unit === 'g' ? '1 kg' : '1 l') : size.toLocaleString('de-DE') + ' ' + unit;
+  return {count: (amount ? '' : 'mind. ') + number.toLocaleString('de-DE') + ' ' + (number === 1 ? singular : plural), size: 'à ' + displaySize + (extra ? ' ' + extra : '')};
+}
+
+function shoppingPantryProduct(name) {
+  if (name === 'Grobes Meersalz') return 'Salz';
+  return name;
+}
+
+function shoppingCheckKey(total) {
+  const quantities = [...total.quantities].sort().map(([unit, value]) => [unit, Number(value.toPrecision(14))]);
+  return JSON.stringify([total.name, quantities, [...total.notes].sort()]);
+}
+
+function persistShoppingChecks() {
+  try { localStorage.setItem(shoppingChecksKey, JSON.stringify([...shoppingChecks])); } catch {}
+}
+
+function reconcileShoppingChecks(purchases, migrateLegacy = false) {
+  const valid = new Set();
+  for (const total of purchases.values()) {
+    const key = shoppingCheckKey(total);
+    if (shoppingChecks.has(key) || (migrateLegacy && shoppingChecks.has(JSON.stringify([total.name, shoppingNeed(total)])))) {
+      valid.add(key);
+    }
+  }
+  if (valid.size === shoppingChecks.size && [...valid].every(key => shoppingChecks.has(key))) return;
+  shoppingChecks.clear();
+  for (const key of valid) shoppingChecks.add(key);
+  persistShoppingChecks();
+}
+
+function purchaseRows(totals) {
+  const rows = [...totals.values()].sort((a,b) => a.name.localeCompare(b.name, 'de')).map(total => {
+    const need = shoppingNeed(total);
+    if (!need || shoppingPantryHidden.has(shoppingPantryProduct(total.name))) return '';
+    const {count, size} = shoppingPack(total);
+    const key = shoppingCheckKey(total);
+    return `<tr>
+      <td><label class="shopping-buy-item"><input type="checkbox" data-shopping-check="${esc(key)}" ${shoppingChecks.has(key) ? 'checked' : ''}><span>${esc(total.name)}</span></label></td>
+      <td>${count ? `<strong>${esc(count)}</strong><small>${esc(size)}</small>` : esc(size)}</td>
+      <td>${esc(need)}</td>
+    </tr>`;
+  }).join('');
+  return rows || '<tr><td colspan="3" class="muted">Aktuell gibt es nichts einzukaufen.</td></tr>';
+}
+
+function collectShoppingNeeds() {
+  const purchases = new Map();
+  const recipes = savedRecipes.map(entry => {
+    const recipe = data.find(item => item.name === entry.name);
+    if (!recipe?.ing.length) return null;
+    const settings = entry.settings || defaultRecipeSettings(recipe);
+    const factor = recipeFactor(recipe, settings);
+    const rows = scaledIngredients(recipe, settings, factor).flatMap(ingredient => {
+      const item = shoppingIngredient(ingredient, factor);
+      // Prepared dough stages are already represented by their ingredients.
+      if (item.name === 'Autolyse' || item.name === 'Sauerteigansatz') return [];
+      const purchase = shoppingPurchaseIngredient(item, ingredient, recipe);
+      if (!purchase || (typeof purchase.value === 'number' && purchase.value <= 0)) return [];
+      addShoppingTotal(purchases, purchase);
+      return [{item, product: shoppingPantryProduct(purchase.name)}];
+    });
+    return {entry, recipe, rows};
+  }).filter(Boolean);
+  return {purchases, recipes};
 }
 
 function renderShoppingList() {
-  const totals = new Map();
-  const recipes = savedRecipes.map(entry => {
-    const recipe = data.find(item => item.name === entry.name);
-    if (!recipe.ing.length) return '';
-    const settings = entry.settings || defaultRecipeSettings(recipe);
-    const factor = recipeFactor(recipe, settings);
-    const rows = scaledIngredients(recipe, settings, factor).map(ingredient => {
-      const {name, unit, value, note} = shoppingIngredient(ingredient, factor);
-      // These mixes are already accounted for by their constituent ingredients.
-      if (name !== 'Autolyse' && name !== 'Sauerteigansatz') {
-        const key = name.toLocaleLowerCase('de-DE');
-        if (!totals.has(key)) totals.set(key, {name, quantities: new Map(), notes: new Set()});
-        const total = totals.get(key);
-        if (typeof value === 'number') {
-          total.quantities.set(unit, (total.quantities.get(unit) || 0) + value);
-        } else {
-          total.notes.add(value ?? 'nach Bedarf');
-        }
-      }
-      return shoppingRow(name, shoppingAmount(value, unit), note);
-    }).join('');
-    return `<details class="panel shopping-recipe" open>
-      <summary><strong>${esc(recipe.name)}</strong><small>${esc(savedSummary(recipe, entry.settings, value => shoppingWholeAmount(value).toLocaleString('de-DE')))}</small></summary>
-      ${rows}
-    </details>`;
-  }).join('');
+  const {purchases, recipes} = collectShoppingNeeds();
+  reconcileShoppingChecks(purchases);
+  const recipeDetails = recipes.map(({entry, recipe, rows}) => `<details class="panel shopping-recipe">
+    <summary><strong>${esc(recipe.name)}</strong><small>${esc(savedSummary(recipe, entry.settings, value => shoppingWholeAmount(value).toLocaleString('de-DE')))}</small></summary>
+    ${rows.map(({item, product}) => `<div data-shopping-product="${esc(product)}" ${shoppingPantryHidden.has(product) ? 'hidden' : ''}>${shoppingRow(item.name, shoppingAmount(item.value, item.unit), item.note)}</div>`).join('')}
+  </details>`).join('');
 
-  const totalRows = [...totals.values()].sort((a, b) => a.name.localeCompare(b.name, 'de')).map(total => {
-    const amounts = [...total.quantities].map(([unit, value]) => shoppingAmount(value, unit));
-    return shoppingTotalRow(total.name, [...amounts, ...total.notes].join(' + '));
-  }).join('');
-  app.innerHTML = `<h2>Einkaufsliste</h2>${totalRows ? `
-    <section class="panel" data-shopping-totals><h3>Gesamtbedarf</h3>${totalRows}</section>
-    <h3>Nach Rezept</h3>${recipes}` : `
-    <p class="muted">Speichere ein Rezept mit Zutaten in der Merkliste, um die Einkaufsliste zu füllen.</p>
-    <button onclick="go('Merkliste')">Zur Merkliste</button>`}`;
-  if (!totalRows) return;
-  app.querySelector('[data-shopping-totals]').addEventListener('change', event => {
+  app.innerHTML = `<div class="shopping-heading"><h2>Einkaufsliste</h2>${purchases.size ? '<button type="button" aria-expanded="false" aria-controls="shopping-pantry" data-pantry-button>Vorräte</button>' : ''}</div>
+    ${purchases.size ? `
+      <fieldset id="shopping-pantry" class="panel shopping-pantry" hidden>
+        <legend>Beim Einkauf anzeigen</legend>
+        ${shoppingPantry.map(item => `<label><input type="checkbox" role="switch" data-pantry-item="${esc(item)}" ${shoppingPantryHidden.has(item) ? '' : 'checked'}> ${esc(item)}</label>`).join('')}
+      </fieldset>
+      <section class="panel shopping-purchases">
+        <h3>Gesamtbedarf</h3>
+        <table class="shopping-buy"><thead><tr><th scope="col">Artikel</th><th scope="col">Packung</th><th scope="col">Benötigt</th></tr></thead>
+          <tbody>${purchaseRows(purchases)}</tbody>
+        </table>
+        <p class="muted shopping-pack-note">Packungsgrößen sind Richtwerte. Beutel können in Mehrfachpackungen verkauft werden.</p>
+      </section>
+      <h3>Nach Rezept</h3>${recipeDetails}` : `
+      <p class="muted">Setze ein Rezept mit Zutaten auf die Merkliste, um die Einkaufsliste zu füllen.</p>
+      <button onclick="go('Merkliste')">Zur Merkliste</button>`}`;
+  if (!purchases.size) return;
+
+  const pantry = app.querySelector('#shopping-pantry');
+  const pantryButton = app.querySelector('[data-pantry-button]');
+  pantryButton.addEventListener('click', () => {
+    pantry.hidden = !pantry.hidden;
+    pantryButton.setAttribute('aria-expanded', String(!pantry.hidden));
+  });
+  const shoppingBody = app.querySelector('.shopping-buy tbody');
+  pantry.addEventListener('change', event => {
+    const item = event.target.dataset.pantryItem;
+    if (!shoppingPantry.includes(item)) return;
+    if (event.target.checked) shoppingPantryHidden.delete(item);
+    else shoppingPantryHidden.add(item);
+    try { localStorage.setItem(shoppingPantryKey, JSON.stringify([...shoppingPantryHidden])); } catch {}
+    shoppingBody.innerHTML = purchaseRows(purchases);
+    app.querySelectorAll('[data-shopping-product]').forEach(row => {
+      row.hidden = shoppingPantryHidden.has(row.dataset.shoppingProduct);
+    });
+  });
+  shoppingBody.addEventListener('change', event => {
     const key = event.target.dataset.shoppingCheck;
     if (key === undefined) return;
     if (event.target.checked) shoppingChecks.add(key);
     else shoppingChecks.delete(key);
-    try {
-      localStorage.setItem(shoppingChecksKey, JSON.stringify([...shoppingChecks]));
-    } catch {
-      // The checks still work for the current session.
-    }
+    persistShoppingChecks();
   });
 }
 
@@ -3511,6 +3714,7 @@ app.addEventListener('change', event => {
   }
 });
 
+if (shoppingChecks.size) reconcileShoppingChecks(collectShoppingNeeds().purchases, true);
 restoreTimers();
 setInterval(tick,500);
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
