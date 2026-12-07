@@ -85,20 +85,6 @@
   font-weight: 700;
   text-align: left;
 }
-@keyframes reminder-slide-down {
-  from { translate: 0 -18px; }
-  to { translate: 0 0; }
-}
-@keyframes reminder-minimized-hint {
-  0%, 5.4%, 100% { transform: translateY(0); }
-  2.4% { transform: translateY(-7px); }
-  4.1% { transform: translateY(-3px); }
-}
-@media (prefers-reduced-motion: no-preference) {
-  #bake-reminder.is-minimized:not(.is-tab-hint, .is-start-hint) {
-    animation: reminder-slide-down 180ms ease-out, reminder-minimized-hint 10s ease-in-out 180ms 3;
-  }
-}
 @media (prefers-reduced-motion: no-preference) {
   #bake-reminder.is-minimized:is(.is-tab-hint, .is-start-hint) {
     --reminder-underlay: 60px;
@@ -287,6 +273,26 @@ main#app { padding-bottom: max(100px, calc(var(--bottom-dock-height, 0px) + 16px
     backdrop-filter: none;
   }
 }
+
+.recipe-motion-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 4;
+  overflow: hidden;
+  pointer-events: none;
+}
+.recipe-motion-stage > * {
+  position: absolute;
+  margin: 0 !important;
+  max-width: none;
+  min-height: 0;
+  animation: none !important;
+  transition: none !important;
+}
+.recipe-motion-stage > img { object-fit: cover; }
+#app.recipe-motion-to-detail > .hero,
+#app.recipe-motion-to-grid #tiles > .tile { visibility: hidden; }
+
 @keyframes recipe-tile-hover {
   0%, 100% { transform: translateX(0) rotate(0); }
   25% { transform: translateX(2px) rotate(0.65deg); }
@@ -911,7 +917,7 @@ async function syncScreenWakeLock() {
 
 document.addEventListener('visibilitychange', syncScreenWakeLock);
 
-function home(){stopRecipeTransition();idx=-1;syncScreenWakeLock();navUI();if(mode!=='Backplan')bakePlanner.refreshReminder();if(mode==='Merkliste'){renderSavedRecipes();return}if(mode==='Einkaufsliste'){renderShoppingList();return}if(mode==='Backplan'){bakePlanner.render();return}app.innerHTML=`<input type="search" class="home-search" aria-label="Rezepte suchen" placeholder="Rezept suchen …" value="${esc(q)}" oninput="q=this.value;tiles()"><nav>${['Alle','Pizza','Brot & Brötchen','Kuchen','Süßes','Küche','Wissen'].map(c=>`<button class="${cat===c?'active':''}" onclick="cat='${c}';home()">${ico(c==='Brot & Brötchen'?'Brot':c)}${c==='Brot & Brötchen'?'Brot':c}</button>`).join('')}</nav><div class="grid" id="tiles"></div><div class="version">Version 1.0</div>`;tiles()}function recipeTilesInOrder() {
+function home(){stopRecipeTransition();recipeReturn=null;idx=-1;syncScreenWakeLock();navUI();if(mode!=='Backplan')bakePlanner.refreshReminder();if(mode==='Merkliste'){renderSavedRecipes();return}if(mode==='Einkaufsliste'){renderShoppingList();return}if(mode==='Backplan'){bakePlanner.render();return}app.innerHTML=`<input type="search" class="home-search" aria-label="Rezepte suchen" placeholder="Rezept suchen …" value="${esc(q)}" oninput="q=this.value;tiles()"><nav>${['Alle','Pizza','Brot & Brötchen','Kuchen','Süßes','Küche','Wissen'].map(c=>`<button class="${cat===c?'active':''}" onclick="cat='${c}';home()">${ico(c==='Brot & Brötchen'?'Brot':c)}${c==='Brot & Brötchen'?'Brot':c}</button>`).join('')}</nav><div class="grid" id="tiles"></div><div class="version">Version 1.0</div>`;tiles()}function recipeTilesInOrder() {
   const tiles = data.map((d, i) => ({d, i}));
   const firstCake = tiles.findIndex(({d}) => d.cat === 'Kuchen');
   const marbleCake = tiles.findIndex(({d}) => d.name === 'Marmorkuchen mit Schokoglasur');
@@ -921,7 +927,7 @@ function home(){stopRecipeTransition();idx=-1;syncScreenWakeLock();navUI();if(mo
   }
   return tiles;
 }
-function tiles(){document.querySelector('#tiles').innerHTML=recipeTilesInOrder().filter(({d,i})=>(cat==='Alle'||d.cat===cat)&&d.name.toLowerCase().includes(q.toLowerCase())).map(({d,i})=>`<button class="tile" onclick="openRecipe(${i})">${d.pic?`<img src="${d.pic}" alt="${esc(d.alt || '')}">`:`<div class="art">${ico(d.cat==='Brot & Brötchen'?'Brot':d.cat)}</div>`}<span class="label"><span class="tag">${d.cat}</span><strong>${esc(d.name)}</strong><span class="tile-author">by John</span><small>${ico('Uhr')} ${esc((d.name.match(/\(([^)]*h[^)]*)\)/)||[])[1]|| (d.steps.length?d.steps.length+' Phasen':'Nachschlagen'))}</small></span></button>`).join('')||'Keine Treffer'}let chocolate='dark',filling='raisins';function ganacheRatio(kind=chocolate){return kind==='dark'?[3,2]:kind==='milk'?[2,1]:[3,1]}function ganacheBar(){let a=ganacheRatio();return `<p>Mischverhältnis <strong>${a.join(':')}</strong></p><div style="display:flex;height:10px;border-radius:8px;overflow:hidden;border:1px solid #b9aa96"><span style="width:${100*a[0]/(a[0]+a[1])}%;background:${({dark:'#382019',milk:'#694334',white:'#e5d2a8'})[chocolate]}"></span><span style="flex:1;background:#ffffff"></span></div><div style="display:flex;justify-content:space-between"><small>Schokolade</small><small>Schlagsahne</small></div>`}let saladDressing='original';function defaultRecipeSettings(recipe) {
+function tiles(){document.querySelector('#tiles').innerHTML=recipeTilesInOrder().filter(({d,i})=>(cat==='Alle'||d.cat===cat)&&d.name.toLowerCase().includes(q.toLowerCase())).map(({d,i})=>`<button class="tile" data-recipe-index="${i}" onclick="openRecipe(${i})">${d.pic?`<img src="${d.pic}" alt="${esc(d.alt || '')}">`:`<div class="art">${ico(d.cat==='Brot & Brötchen'?'Brot':d.cat)}</div>`}<span class="label"><span class="tag">${d.cat}</span><strong>${esc(d.name)}</strong><span class="tile-author">by John</span><small>${ico('Uhr')} ${esc((d.name.match(/\(([^)]*h[^)]*)\)/)||[])[1]|| (d.steps.length?d.steps.length+' Phasen':'Nachschlagen'))}</small></span></button>`).join('')||'Keine Treffer'}let chocolate='dark',filling='raisins';function ganacheRatio(kind=chocolate){return kind==='dark'?[3,2]:kind==='milk'?[2,1]:[3,1]}function ganacheBar(){let a=ganacheRatio();return `<p>Mischverhältnis <strong>${a.join(':')}</strong></p><div style="display:flex;height:10px;border-radius:8px;overflow:hidden;border:1px solid #b9aa96"><span style="width:${100*a[0]/(a[0]+a[1])}%;background:${({dark:'#382019',milk:'#694334',white:'#e5d2a8'})[chocolate]}"></span><span style="flex:1;background:#ffffff"></span></div><div style="display:flex;justify-content:space-between"><small>Schokolade</small><small>Schlagsahne</small></div>`}let saladDressing='original';function defaultRecipeSettings(recipe) {
   const tomorrow = new Date();
   tomorrow.setDate(tomorrow.getDate() + 1);
   const date = `${tomorrow.getFullYear()}-${String(tomorrow.getMonth()+1).padStart(2,'0')}-${String(tomorrow.getDate()).padStart(2,'0')}`;
@@ -938,14 +944,168 @@ function currentRecipeSettings() {
 }
 
 let recipeTransition;
+let recipeReturn;
 
 function stopRecipeTransition() {
-  recipeTransition?.cancel();
+  recipeTransition?.();
   recipeTransition = null;
+}
+
+function canAnimateRecipe() {
+  return typeof app.animate === 'function' &&
+    !matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
+function captureRecipeTile(index) {
+  const tiles = [...app.querySelectorAll('#tiles > .tile')];
+  const selected = tiles.find(tile => Number(tile.dataset.recipeIndex) === index);
+  if (!selected) return null;
+  return {
+    selected: captureRecipeScene(selected),
+    cards: tiles.filter(tile => tile !== selected).map(captureRecipePart)
+  };
+}
+
+function captureRecipeScene(element) {
+  const image = element.querySelector('img');
+  return {...captureRecipePart(element), image: image ? captureRecipePart(image) : null};
+}
+
+function captureRecipePart(element) {
+  const rect = element.getBoundingClientRect();
+  const style = getComputedStyle(element);
+  return {element, rect, radius: style.borderRadius, background: style.background};
+}
+
+function recipeCardExit(rect, origin, width, height) {
+  const dx = rect.left + rect.width / 2 - (origin.left + origin.width / 2);
+  const dy = rect.top + rect.height / 2 - (origin.top + origin.height / 2);
+  // A card leaves through whichever viewport edge its direction reaches first.
+  const horizontal = dx > 0 ? (width - rect.left + 24) / dx
+    : dx < 0 ? (-rect.right - 24) / dx : Infinity;
+  const vertical = dy > 0 ? (height - rect.top + 24) / dy
+    : dy < 0 ? (-rect.bottom - 24) / dy : Infinity;
+  const distance = Math.min(horizontal, vertical);
+  if (!Number.isFinite(distance)) return `translate(0, ${height}px)`;
+  return `translate(${dx * distance}px, ${dy * distance}px)`;
+}
+
+function recipeMotionBox({rect, radius}) {
+  return {
+    left: `${rect.left}px`, top: `${rect.top}px`,
+    width: `${rect.width}px`, height: `${rect.height}px`, borderRadius: radius
+  };
+}
+
+function animateRecipeScenes(grid, hero, returning) {
+  const stage = document.createElement('div');
+  stage.className = 'recipe-motion-stage';
+  stage.setAttribute('aria-hidden', 'true');
+  stage.inert = true;
+  document.body.append(stage);
+  const {clientWidth: width, clientHeight: height} = document.documentElement;
+  const animations = [];
+  const duration = 1000;
+  const destinationClass = returning ? 'recipe-motion-to-grid' : 'recipe-motion-to-detail';
+
+  function animate(element, frames, mirrored = true) {
+    animations.push(element.animate(frames, {
+      duration, easing: 'cubic-bezier(.42, 0, .58, 1)', fill: 'both',
+      direction: returning && mirrored ? 'reverse' : 'normal'
+    }));
+  }
+
+  function place(element, part) {
+    Object.assign(element.style, recipeMotionBox(part));
+    stage.append(element);
+    return element;
+  }
+
+  function snapshot(part) {
+    const clone = part.element.cloneNode(true);
+    clone.removeAttribute('id');
+    return place(clone, part);
+  }
+
+  for (const card of grid.cards) {
+    const {rect} = card;
+    if (rect.bottom <= 0 || rect.top >= height ||
+        rect.right <= 0 || rect.left >= width) continue;
+    const clone = snapshot(card);
+    animate(clone, [
+      {transform: 'translate(0, 0)', opacity: 1},
+      {transform: recipeCardExit(rect, grid.selected.rect, width, height), opacity: 0}
+    ]);
+  }
+
+  const from = grid.selected;
+  const boxes = [recipeMotionBox(from), recipeMotionBox(hero)];
+  const shell = place(document.createElement('div'), from);
+  shell.style.background = hero.background;
+  animate(shell, boxes);
+
+  const tileImage = from.image;
+  const heroImage = hero.image;
+  // Move one continuous image while the tile label gives way to the heading.
+  if (tileImage && heroImage) {
+    const image = place(tileImage.element.cloneNode(), tileImage);
+    image.style.maskImage = 'none';
+    animate(image, [recipeMotionBox(tileImage), recipeMotionBox(heroImage)]);
+  }
+
+  for (const [part, isTile] of [[from, true], [hero, false]]) {
+    const clone = snapshot(part);
+    clone.style.background = isTile ? from.background : hero.background;
+    if (tileImage && heroImage) {
+      clone.style.background = 'transparent';
+      clone.querySelector('img').style.visibility = 'hidden';
+    }
+    animate(clone, boxes.map((box, index) => ({
+      ...box, opacity: isTile ? 1 - index : index
+    })));
+  }
+
+  app.classList.add(destinationClass);
+  app.inert = true;
+  animate(app, [{opacity: 0}, {opacity: 1}], false);
+  const finish = () => {
+    stage.remove();
+    app.classList.remove(destinationClass);
+    app.inert = false;
+    for (const animation of animations) animation.cancel();
+    recipeTransition = null;
+  };
+  recipeTransition = finish;
+  Promise.all(animations.map(animation => animation.finished)).then(() => {
+    if (recipeTransition !== finish) return;
+    finish();
+    if (returning) grid.selected.element.focus({preventScroll: true});
+  }).catch(() => {
+    if (recipeTransition === finish) finish();
+  });
+}
+
+function closeRecipe() {
+  const origin = recipeReturn;
+  const hero = app.querySelector('.hero');
+  recipeReturn = null;
+  if (!origin || origin.index !== idx || origin.mode !== mode) {
+    home();
+    return;
+  }
+  const detail = hero && canAnimateRecipe() ? captureRecipeScene(hero) : null;
+  home();
+  window.scrollTo({top: origin.scroll, behavior: 'instant'});
+  const grid = captureRecipeTile(origin.index);
+  if (grid && detail) animateRecipeScenes(grid, detail, true);
+  else grid?.selected.element.focus({preventScroll: true});
 }
 
 function openRecipe(i, settings, savedEntry = null) {
   stopRecipeTransition();
+  const fromTiles = !savedEntry && (mode === 'Rezepte' || mode === 'Tipps');
+  const grid = fromTiles ? captureRecipeTile(i) : null;
+  recipeReturn = grid ? {mode, index: i, scroll: window.scrollY} : null;
   idx = i;
   openSavedEntry = savedEntry;
   ({qty, weight, yeast, hydration, oilChoice, bigaTemp, bigaTarget, chocolate, filling, saladDressing} =
@@ -955,17 +1115,10 @@ function openRecipe(i, settings, savedEntry = null) {
   checks = new Set(savedChecks.filter(step => Number.isInteger(step) && step >= 0 && step < data[i].steps.length));
   render();
   syncScreenWakeLock();
-  window.scrollTo(0, 0);
-  requestAnimationFrame(() => {
-    if (idx === i && openSavedEntry === savedEntry) window.scrollTo(0, 0);
-  });
-  const fromTiles = !savedEntry && (mode === 'Rezepte' || mode === 'Tipps');
-  if (fromTiles && typeof app.animate === 'function' &&
-      !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    recipeTransition = app.animate([
-      {opacity: 0.25, transform: 'translateY(9px)'},
-      {opacity: 1, transform: 'translateY(0)'}
-    ], {duration: 400, easing: 'cubic-bezier(0.2, 0.75, 0.25, 1)'});
+  window.scrollTo({top: 0, behavior: 'instant'});
+  const hero = app.querySelector('.hero');
+  if (grid && hero && canAnimateRecipe()) {
+    animateRecipeScenes(grid, captureRecipeScene(hero), false);
   }
 }
 
@@ -984,7 +1137,7 @@ function recipeStepMarkup(recipe) {
       ${duration?`<button onclick="startFrom('${esc(duration)}')">Timer</button>`:""}</div>`;
   }).join('');
 }
-function render(){const d=data[idx];app.innerHTML=`<div class="recipe-heading"><button onclick="home()">‹ ${mode==='Merkliste'?'Zur Merkliste':'Alle Rezepte'}</button>${d.ing.length?'':saveRecipeButton()}</div>${d.ing.length?'':saveRecipeHint}<div class="hero" style="margin-top:16px">${d.pic?`<img src="${d.pic}" alt="${esc(d.alt || '')}">`:''}<p class="tag">${d.cat}</p><h2>${esc(d.name)}</h2><p class="recipe-author">by John</p></div>${d.ing.length?`<section class="panel"><span class="tag">01 / Vorbereitung</span><div class="recipe-heading"><h2>Zutaten</h2>${saveRecipeButton()}</div>${saveRecipeHint}${d.bakeTimes?cakeControls(d):`<div class="controls">${d.ganache?`<label>Wunschmenge (ml)<input type="number" min="1" value="${weight}" onchange="weight=Math.max(1,+this.value||1);amounts()"></label><label>Schokoladensorte<select class="yeast-select" onchange="chocolate=this.value;amounts()">${[["dark","Zartbitterschokolade"],["milk","Vollmilchschokolade"],["white","Weiße Schokolade"]].map(([v,n])=>`<option value="${v}" ${v===chocolate?"selected":""}>${n}</option>`).join("")}</select></label><div id="ganacheRatio">${ganacheBar()}</div>`:(d.salad||d.udon)?`${quantityPicker(true)}${d.salad?`<label>Dressing-Variante<select class="yeast-select" onchange="saladDressing=this.value;amounts()"><option value="original" ${saladDressing==="original"?"selected":""}>Mama’s Art (Original)</option><option value="modern" ${saladDressing==="modern"?"selected":""}>Moderne Art (Balsamico - Condimento Bianco)</option></select></label>`:""}`:d.baseMass?`<label>Wunschmenge (g)<select class="yeast-select" onchange="weight=+this.value;amounts()">${(d.maxMass?Array.from({length:Math.floor(d.maxMass/100)},(_,i)=>(i+1)*100):Array.from({length:30},(_,i)=>(i+1)*100)).map(v=>`<option value="${v}" ${v===weight?"selected":""}>${v.toLocaleString("de-DE")} g</option>`).join("")}</select></label>`:`${quantityPicker()}${d.g?`<label>Wunschgewicht (g)<input type="number" min="1" value="${weight}" onchange="weight=Math.max(1,+this.value||1);amounts()"></label>`:''}`}</div>`}${d.hint?`<p class="note muted">${esc(d.hint)}</p>`:""}${d.hyd!==undefined?hydrationPanel(d):""}${d.oilCfg?`<label>Mit ${esc(d.oilCfg[3])}?<select class="yeast-select" onchange="oilChoice=this.value;amounts()">${["Original Rezept","Ja","Nein"].map(v=>`<option ${v===oilChoice?"selected":""}>${v}</option>`).join("")}</select></label>`:""}${d.ing.some(i=>/^Frische Hefe/i.test(i[0]))?`<label>Hefeart<select class="yeast-select" onchange="yeast=this.value;amounts()"><option value="fresh" ${yeast==='fresh'?'selected':''}>Frische Hefe</option><option value="dry" ${yeast==='dry'?'selected':''}>Trockenhefe</option></select></label>`:''}${d.filling?`<label>Füllung<select class="yeast-select" onchange="filling=this.value;amounts()"><option value="raisins" ${filling==="raisins"?"selected":""}>Rosinen</option><option value="chocolate" ${filling==="chocolate"?"selected":""}>Schokoladenstückchen</option></select></label>`:""}<div id="ingredients"></div></section>`:''}${d.steps.length?`<section class="panel"><span class="tag">02 / Backmodus</span><h2>Dein Fahrplan</h2>${d.name==="Pizza Biga (24h)"?bigaPanel():""}<progress id="progress" max="${d.steps.length}" value="${checks.size}"></progress><div id="steps">${recipeStepMarkup(d)}</div></section>`:''}<section class="panel"><span class="tag">03 / Originalwissen</span><h2>${d.cat==='Wissen'?'Notizen':'Zubereitung & Learnings'}</h2>${d.notes.length?recipeNotesMarkup(d):''}${d.cutPic?`<img class="cake-cut" src="${d.cutPic}" alt="${esc(d.cutAlt)}" loading="lazy">`:''}${d.guide?`<img src="${d.guide}" alt="Gelungene und krisselige Ganache im Vergleich" style="width:100%;height:auto;border-radius:8px;margin-top:12px">`:""}</section><button type="button" onclick="customTimer()">Timer · Zeit wählen</button>`;if(d.ing.length)amounts();tick()}function hydrationPanel(d){let opts=d.name==="Berliner Ofen - 2h30m"?[40,45,50,55,60]:[50,55,60,65,...(d.name==="Sauerteigbrot (15h)"?[]:[68]),70,75,80,85,90,95,100];return `<label>Hydration (in %)<select class="yeast-select" onchange="hydration=this.value;amounts()">${["Original Rezept",...opts].map(v=>`<option value="${v}" ${String(v)===String(hydration)?"selected":""}>${v==="Original Rezept"?v:v+" %"}</option>`).join("")}</select></label><p class="muted" id="hydrationHint"></p>`}function adjusted(d,{chocolate,filling,saladDressing,oilChoice,hydration}){let a=d.ing.map(i=>i.slice());if(d.loaf&&chocolate==='milk')a.find(row=>row[0]==='Zartbitterkuvertüre (g)')[0]='Vollmilchkuvertüre (g)';if(d.ganache){let [x,y]=ganacheRatio(chocolate);a[0][0]=({dark:"Zartbitterschokolade (g)",milk:"Vollmilchschokolade (g)",white:"Weiße Schokolade (g)"})[chocolate];a[0][1]=d.g*x/(x+y);a[1][1]=d.g*y/(x+y)}if(d.filling&&filling==="chocolate")a.find(i=>i[0]==="Rosinen")[0]="Backfeste Schokolade";if(d.salad&&saladDressing==="modern"){a[1][1]=5;a[2][0]="Balsamico - Condimento Bianco"}if(!d.oilCfg)return a;let [base,ratio,original,label]=d.oilCfg;let flour=a.reduce((t,i)=>t+(/mehl/i.test(i[0])&&typeof i[1]==="number"?i[1]:0),0),water=a.filter(i=>/^(Wasser|Milch) \(in ml\)/.test(i[0])&&!/^Für/.test(i[3])),enabled=oilChoice==="Ja"||(oilChoice==="Original Rezept"&&original),multi=water.length===2,phaseFlour=multi?a.filter(i=>/mehl/i.test(i[0])&&i[3]===water[1][3]).reduce((t,i)=>t+i[1],0):flour;let oil=enabled*ratio*(multi?phaseFlour:flour);let existing=a.find(i=>/^(Olivenöl|Rapsöl|Öl) \(in ml\)/.test(i[0]));if(existing)existing[1]=oil;else if(ratio>0){let at=a.indexOf(water[water.length-1]);a.splice(at+1,0,[label+" (in ml)",oil,"",water[water.length-1][3]])}let total=hydration==="Original Rezept"?(base===null?water.reduce((t,i)=>t+i[1],0):flour*base):flour*Number(hydration)/100;if(multi){if(d.name==="Pizza Biga (24h)"){water[0][1]=hydration==="Original Rezept"?flour*.5*(220/485):total*.32352941176470584;water[1][1]=total-water[0][1]-oil}else if(d.name==="Berliner Pfannkuchen (3h45m)"){water[0][1]=hydration==="Original Rezept"?water[0][1]:total*.5;water[1][1]=total-water[0][1]-oil}else{water[0][1]=flour*.7*.28573;water[1][1]=total-water[0][1]-oil}}else if(water.length)water[0][1]=total-oil;if(d.name==="Sauerteigbrot (12-20h)"){let auto=a.find(i=>i[0]==="Autolyse (g)");auto[1]=flour+water[0][1];a.find(i=>i[0]==="Kerne und Saaten")[1]=(auto[1]+a.find(i=>/^Anstellgut/.test(i[0]))[1])*.125}if(d.name==="Sauerteigbrot (15h)")a.find(i=>i[0]==="Kerne und Saaten")[1]=(flour+total+a.find(i=>/^Anstellgut/.test(i[0]))[1])*.125;return a;}function ingredientFmt(n,v){let digits=/pfeffer/i.test(n)?3:/hefe/i.test(n)?2:/salz|öl|backpulver|eier|eigelb|gemüsebrühepulver/i.test(n)?1:0;return v.toLocaleString('de-DE',{minimumFractionDigits:/hefe/i.test(n)?2:0,maximumFractionDigits:digits});}function recipeFactor(recipe, {qty, weight}) {
+function render(){const d=data[idx];app.innerHTML=`<div class="recipe-heading"><button onclick="closeRecipe()">‹ ${mode==='Merkliste'?'Zur Merkliste':'Alle Rezepte'}</button>${d.ing.length?'':saveRecipeButton()}</div>${d.ing.length?'':saveRecipeHint}<div class="hero" style="margin-top:16px">${d.pic?`<img src="${d.pic}" alt="${esc(d.alt || '')}">`:''}<p class="tag">${d.cat}</p><h2>${esc(d.name)}</h2><p class="recipe-author">by John</p></div>${d.ing.length?`<section class="panel"><span class="tag">01 / Vorbereitung</span><div class="recipe-heading"><h2>Zutaten</h2>${saveRecipeButton()}</div>${saveRecipeHint}${d.bakeTimes?cakeControls(d):`<div class="controls">${d.ganache?`<label>Wunschmenge (ml)<input type="number" min="1" value="${weight}" onchange="weight=Math.max(1,+this.value||1);amounts()"></label><label>Schokoladensorte<select class="yeast-select" onchange="chocolate=this.value;amounts()">${[["dark","Zartbitterschokolade"],["milk","Vollmilchschokolade"],["white","Weiße Schokolade"]].map(([v,n])=>`<option value="${v}" ${v===chocolate?"selected":""}>${n}</option>`).join("")}</select></label><div id="ganacheRatio">${ganacheBar()}</div>`:(d.salad||d.udon)?`${quantityPicker(true)}${d.salad?`<label>Dressing-Variante<select class="yeast-select" onchange="saladDressing=this.value;amounts()"><option value="original" ${saladDressing==="original"?"selected":""}>Mama’s Art (Original)</option><option value="modern" ${saladDressing==="modern"?"selected":""}>Moderne Art (Balsamico - Condimento Bianco)</option></select></label>`:""}`:d.baseMass?`<label>Wunschmenge (g)<select class="yeast-select" onchange="weight=+this.value;amounts()">${(d.maxMass?Array.from({length:Math.floor(d.maxMass/100)},(_,i)=>(i+1)*100):Array.from({length:30},(_,i)=>(i+1)*100)).map(v=>`<option value="${v}" ${v===weight?"selected":""}>${v.toLocaleString("de-DE")} g</option>`).join("")}</select></label>`:`${quantityPicker()}${d.g?`<label>Wunschgewicht (g)<input type="number" min="1" value="${weight}" onchange="weight=Math.max(1,+this.value||1);amounts()"></label>`:''}`}</div>`}${d.hint?`<p class="note muted">${esc(d.hint)}</p>`:""}${d.hyd!==undefined?hydrationPanel(d):""}${d.oilCfg?`<label>Mit ${esc(d.oilCfg[3])}?<select class="yeast-select" onchange="oilChoice=this.value;amounts()">${["Original Rezept","Ja","Nein"].map(v=>`<option ${v===oilChoice?"selected":""}>${v}</option>`).join("")}</select></label>`:""}${d.ing.some(i=>/^Frische Hefe/i.test(i[0]))?`<label>Hefeart<select class="yeast-select" onchange="yeast=this.value;amounts()"><option value="fresh" ${yeast==='fresh'?'selected':''}>Frische Hefe</option><option value="dry" ${yeast==='dry'?'selected':''}>Trockenhefe</option></select></label>`:''}${d.filling?`<label>Füllung<select class="yeast-select" onchange="filling=this.value;amounts()"><option value="raisins" ${filling==="raisins"?"selected":""}>Rosinen</option><option value="chocolate" ${filling==="chocolate"?"selected":""}>Schokoladenstückchen</option></select></label>`:""}<div id="ingredients"></div></section>`:''}${d.steps.length?`<section class="panel"><span class="tag">02 / Backmodus</span><h2>Dein Fahrplan</h2>${d.name==="Pizza Biga (24h)"?bigaPanel():""}<progress id="progress" max="${d.steps.length}" value="${checks.size}"></progress><div id="steps">${recipeStepMarkup(d)}</div></section>`:''}<section class="panel"><span class="tag">03 / Originalwissen</span><h2>${d.cat==='Wissen'?'Notizen':'Zubereitung & Learnings'}</h2>${d.notes.length?recipeNotesMarkup(d):''}${d.cutPic?`<img class="cake-cut" src="${d.cutPic}" alt="${esc(d.cutAlt)}" loading="lazy">`:''}${d.guide?`<img src="${d.guide}" alt="Gelungene und krisselige Ganache im Vergleich" style="width:100%;height:auto;border-radius:8px;margin-top:12px">`:""}</section><button type="button" onclick="customTimer()">Timer · Zeit wählen</button>`;if(d.ing.length)amounts();tick()}function hydrationPanel(d){let opts=d.name==="Berliner Ofen - 2h30m"?[40,45,50,55,60]:[50,55,60,65,...(d.name==="Sauerteigbrot (15h)"?[]:[68]),70,75,80,85,90,95,100];return `<label>Hydration (in %)<select class="yeast-select" onchange="hydration=this.value;amounts()">${["Original Rezept",...opts].map(v=>`<option value="${v}" ${String(v)===String(hydration)?"selected":""}>${v==="Original Rezept"?v:v+" %"}</option>`).join("")}</select></label><p class="muted" id="hydrationHint"></p>`}function adjusted(d,{chocolate,filling,saladDressing,oilChoice,hydration}){let a=d.ing.map(i=>i.slice());if(d.loaf&&chocolate==='milk')a.find(row=>row[0]==='Zartbitterkuvertüre (g)')[0]='Vollmilchkuvertüre (g)';if(d.ganache){let [x,y]=ganacheRatio(chocolate);a[0][0]=({dark:"Zartbitterschokolade (g)",milk:"Vollmilchschokolade (g)",white:"Weiße Schokolade (g)"})[chocolate];a[0][1]=d.g*x/(x+y);a[1][1]=d.g*y/(x+y)}if(d.filling&&filling==="chocolate")a.find(i=>i[0]==="Rosinen")[0]="Backfeste Schokolade";if(d.salad&&saladDressing==="modern"){a[1][1]=5;a[2][0]="Balsamico - Condimento Bianco"}if(!d.oilCfg)return a;let [base,ratio,original,label]=d.oilCfg;let flour=a.reduce((t,i)=>t+(/mehl/i.test(i[0])&&typeof i[1]==="number"?i[1]:0),0),water=a.filter(i=>/^(Wasser|Milch) \(in ml\)/.test(i[0])&&!/^Für/.test(i[3])),enabled=oilChoice==="Ja"||(oilChoice==="Original Rezept"&&original),multi=water.length===2,phaseFlour=multi?a.filter(i=>/mehl/i.test(i[0])&&i[3]===water[1][3]).reduce((t,i)=>t+i[1],0):flour;let oil=enabled*ratio*(multi?phaseFlour:flour);let existing=a.find(i=>/^(Olivenöl|Rapsöl|Öl) \(in ml\)/.test(i[0]));if(existing)existing[1]=oil;else if(ratio>0){let at=a.indexOf(water[water.length-1]);a.splice(at+1,0,[label+" (in ml)",oil,"",water[water.length-1][3]])}let total=hydration==="Original Rezept"?(base===null?water.reduce((t,i)=>t+i[1],0):flour*base):flour*Number(hydration)/100;if(multi){if(d.name==="Pizza Biga (24h)"){water[0][1]=hydration==="Original Rezept"?flour*.5*(220/485):total*.32352941176470584;water[1][1]=total-water[0][1]-oil}else if(d.name==="Berliner Pfannkuchen (3h45m)"){water[0][1]=hydration==="Original Rezept"?water[0][1]:total*.5;water[1][1]=total-water[0][1]-oil}else{water[0][1]=flour*.7*.28573;water[1][1]=total-water[0][1]-oil}}else if(water.length)water[0][1]=total-oil;if(d.name==="Sauerteigbrot (12-20h)"){let auto=a.find(i=>i[0]==="Autolyse (g)");auto[1]=flour+water[0][1];a.find(i=>i[0]==="Kerne und Saaten")[1]=(auto[1]+a.find(i=>/^Anstellgut/.test(i[0]))[1])*.125}if(d.name==="Sauerteigbrot (15h)")a.find(i=>i[0]==="Kerne und Saaten")[1]=(flour+total+a.find(i=>/^Anstellgut/.test(i[0]))[1])*.125;return a;}function ingredientFmt(n,v){let digits=/pfeffer/i.test(n)?3:/hefe/i.test(n)?2:/salz|öl|backpulver|eier|eigelb|gemüsebrühepulver/i.test(n)?1:0;return v.toLocaleString('de-DE',{minimumFractionDigits:/hefe/i.test(n)?2:0,maximumFractionDigits:digits});}function recipeFactor(recipe, {qty, weight}) {
   if (recipe.bakeTimes) {
     const preset = cakePreset(recipe, weight);
     return qty * (preset ? cakeFormFactor(recipe,preset.diameter) : weight / recipe.g);
@@ -1237,6 +1390,17 @@ const timers = [];
 const timerLimit = 5;
 const timersStorageKey = 'johnTimers';
 const timerExtensionMinutes = 10;
+const alertDuration = 20000;
+const alertSlideDuration = 260;
+const reducedPanelMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+function slidePanel(panel, opening) {
+  if (reducedPanelMotion.matches || typeof panel.animate !== 'function') return null;
+  const visible = {translate: '0 0', opacity: 1};
+  const below = {translate: `0 ${panel.offsetHeight}px`, opacity: 0};
+  return panel.animate(opening ? [below, visible] : [visible, below],
+    {duration: alertSlideDuration, easing: opening ? 'ease-out' : 'ease-in', fill: 'both'});
+}
 
 function makeTimer(deadline, {
   title = '', color = '', plan = null, nextTitle = '', phaseId = '', adjustment = 'duration',
@@ -1305,6 +1469,10 @@ function openTimer(timer) {
   paintTimer(timer);
   timer.panel.classList.toggle('show-swipe-hint', wasDocked && !timer.finished);
   revealTimer(timer);
+  if (wasDocked) {
+    const animation = slidePanel(timer.panel, true);
+    animation?.addEventListener('finish', () => animation.cancel(), {once: true});
+  }
   saveTimers();
 }
 
@@ -1318,6 +1486,8 @@ function revealTimer(timer) {
 }
 
 function removeTimer(timer) {
+  clearTimeout(timer.alertTimeout);
+  timer.alertAnimation?.cancel();
   timer.swipe.dispose();
   timer.panel.remove();
   timers.splice(timers.indexOf(timer), 1);
@@ -1355,7 +1525,7 @@ function restoreTimers() {
       ...(wasFinished ? {title: entry.title, nextTitle: entry.nextTitle} : {}),
       restored: true,
       finished: wasFinished,
-      docked: entry.docked === true && (wasFinished || deadline > Date.now())
+      docked: true
     });
   }
   saveTimers();
@@ -1409,7 +1579,20 @@ function tick() {
       elapsed.push(timer);
     } else paintTimer(timer, now);
   }
-  for (const timer of elapsed) openTimer(timer);
+  for (const timer of elapsed) {
+    openTimer(timer);
+    timer.alertTimeout = setTimeout(() => {
+      const dock = () => {
+        timer.docked = true;
+        paintTimer(timer);
+        timer.alertAnimation?.cancel();
+        saveTimers();
+      };
+      timer.alertAnimation = slidePanel(timer.panel, false);
+      if (timer.alertAnimation) timer.alertAnimation.addEventListener('finish', dock, {once: true});
+      else dock();
+    }, alertDuration - alertSlideDuration);
+  }
   if (elapsed.length) playTimerSound('timerEnd');
 }
 
@@ -1645,10 +1828,13 @@ function createBakePlanner() {
   const reminderTab = document.querySelector('#bake-reminder-tab');
   let reminderTimer;
   let nextReminder;
-  let reminderMinimized = false;
+  let reminderMinimized = true;
+  let reminderAlertUntil = 0;
+  let reminderAlertTimeout;
+  let reminderAnimation;
+  let pendingReminder;
   let reminderDocked = false;
   let dockedFromMinimized = false;
-  let dismissedDue = null;
   const reminderSwipe = listenForPanelSwipe(reminder, [reminderPeek, reminderTab],
     () => !reminder.hidden, direction => {
       if (direction === 'up' && (reminderMinimized || reminderDocked)) openReminder();
@@ -1664,7 +1850,7 @@ function createBakePlanner() {
     reminderMinimized = false;
     reminderDocked = false;
     dockedFromMinimized = false;
-    dismissedDue = null;
+    cancelReminderAlert();
     reminder.classList.toggle('is-tab-hint', false);
     reminder.classList.toggle('is-start-hint', false);
     reminderSwipe.reset();
@@ -1679,11 +1865,22 @@ function createBakePlanner() {
     reminder.classList.toggle('is-tab-hint', true);
   }
 
+  function cancelReminderAlert() {
+    clearTimeout(reminderAlertTimeout);
+    reminderAlertUntil = 0;
+    reminderAnimation?.cancel();
+    reminderAnimation = null;
+  }
+
+  function expandReminder() {
+    reminderAnimation = slidePanel(reminder, true);
+    const animation = reminderAnimation;
+    animation?.addEventListener('finish', () => animation.cancel(), {once: true});
+  }
+
   function collapseReminder(minimized) {
     if (!nextReminder) return;
-    const {row, item} = nextReminder;
-    const dueAt = stepActionTime(row);
-    dismissedDue = dueAt <= Date.now() ? {plan: item.plan, id: row.id, dueAt} : null;
+    cancelReminderAlert();
     reminder.classList.toggle('is-tab-hint', false);
     reminder.classList.toggle('is-start-hint', false);
     dockedFromMinimized = !minimized && reminderMinimized;
@@ -1695,7 +1892,10 @@ function createBakePlanner() {
   function openReminder() {
     restoreReminder();
     updateReminder();
-    if (!reminder.hidden) reminderDone.focus({preventScroll: true});
+    if (!reminder.hidden) {
+      expandReminder();
+      reminderDone.focus({preventScroll: true});
+    }
   }
 
   reminderMinimize.addEventListener('click', () => collapseReminder(true));
@@ -1828,7 +2028,9 @@ function createBakePlanner() {
     reminder.hidden = !nextReminder;
     if (reminder.hidden) {
       restoreReminder();
-      reminder.classList.toggle('is-minimized', false);
+      reminderMinimized = true;
+      pendingReminder = null;
+      reminder.classList.toggle('is-minimized', true);
       reminder.classList.toggle('is-docked', false);
       return;
     }
@@ -1839,9 +2041,15 @@ function createBakePlanner() {
     const first = stepActionTime(row);
     const last = runningPhase ? row.end : row.latest;
     const due = first <= now;
-    const sameDismissedStep = dismissedDue?.plan === item.plan &&
-      dismissedDue.id === row.id && dismissedDue.dueAt === first;
-    if (due && (reminderMinimized || reminderDocked) && !sameDismissedStep) restoreReminder();
+    const justDue = due && pendingReminder?.plan === item.plan &&
+      pendingReminder.id === row.id && pendingReminder.deadline === first;
+    pendingReminder = due ? null : {plan: item.plan, id: row.id, deadline: first};
+    if (reminderAlertUntil && now >= reminderAlertUntil) {
+      cancelReminderAlert();
+      reminderMinimized = true;
+    }
+    const showAlert = justDue && (reminderMinimized || reminderDocked);
+    if (showAlert) restoreReminder();
 
     reminder.classList.toggle('is-docked', reminderDocked);
     reminder.classList.toggle('is-minimized', reminderMinimized);
@@ -1865,16 +2073,23 @@ function createBakePlanner() {
     reminderStep.textContent = runningPhase ? row.name + ' abschließen' : row.name;
     reminderDone.textContent = due ? 'Als erledigt abhaken' : 'Vorab abhaken';
     if (!due) reminderTimer = setTimeout(updateReminder, Math.min(first - now, 2147483647));
+    if (showAlert) {
+      expandReminder();
+      reminderAlertUntil = now + alertDuration;
+      reminderAlertTimeout = setTimeout(() => {
+        reminderAnimation = slidePanel(reminder, false);
+        if (reminderAnimation) {
+          reminderAnimation.addEventListener('finish', () => collapseReminder(true), {once: true});
+        } else collapseReminder(true);
+      }, alertDuration - alertSlideDuration);
+    }
   }
 
   function showNext(items, row, keepCollapsed = false) {
     syncPlanTimers(items);
     nextReminder = row ? {row, item: items[row.group]} : null;
-    if (keepCollapsed && (reminderMinimized || reminderDocked)) {
-      // A step made due by the timeline controls is already visible there.
-      const dueAt = row && stepActionTime(row);
-      dismissedDue = row && dueAt <= Date.now() ? {plan: nextReminder.item.plan, id: row.id, dueAt} : null;
-    }
+    // A step made due by the timeline controls is already visible there.
+    if (keepCollapsed && row && stepActionTime(row) <= Date.now()) pendingReminder = null;
     updateReminder();
   }
 
