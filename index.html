@@ -1512,7 +1512,7 @@ function animateRecipeScenes(grid, hero, returning) {
   document.body.append(stage);
   const {clientWidth: width, clientHeight: height} = document.documentElement;
   const animations = [];
-  const duration = 1000;
+  const duration = 300;
   const destinationClass = returning ? 'recipe-motion-to-grid' : 'recipe-motion-to-detail';
 
   function animate(element, frames, mirrored = true) {
