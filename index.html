@@ -763,16 +763,19 @@ function setCakeWeight(value) {
 }
 
 let cat='Alle',q='',idx=-1,qty=1,weight=1,bigaTemp=22,bigaTarget='',yeast='fresh',hydration='Original Rezept',oilChoice='Original Rezept',checks=new Set();const app=document.querySelector('#app');const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const fmt=n=>n.toLocaleString('de-DE',{maximumFractionDigits:2});const art=c=>({'Pizza':'🍕','Brot':'🥖','Brötchen':'🥖','Süßes':'🧁','Küche':'🍜','Wissen':'📖'}[c]);const paths={Alle:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',Pizza:'M3 21 8 3Q19 4 21 15Z M8 3Q19 4 21 15 M11 9h.1 M14 14h.1',Brot:'M3 17C0 10 8 5 12 6c5-3 12 2 10 8-1 5-15 7-19 3Z M7 9l3 4m3-6 3 4',Wissen:'M5 4h14v16H5z M8 8h8m-8 4h8',Süßes:'M4 10h16l-3 11H7Z M4 10C1 4 9 2 12 5c4-4 11 0 8 5',Küche:'M3 12h18c0 6-4 9-9 9s-9-3-9-9Z M8 3v5m4-6v6m4-5v5',Einkaufsliste:'M3 9h18l-2 11H5z M7 9l4-6m6 6-4-6M9 12v5m6-5v5',Backplan:'M3 5h18v16H3z M7 2v6m10-6v6M3 10h18',Tipps:'M9 18h6m-5 3h4M8 15C1 7 7 2 12 2s11 5 4 13l-1 3H9Z',Kuchen:'M3 19h18v2H3z M5 19v-8l13-5 1 5v8 M5 15h14 M5 11h14',Merkliste:'M6 3h12v18l-6-4-6 4Z',Rezepte:'M3 10 12 2l9 8v11h-7v-7h-4v7H3Z',Uhr:'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Z M12 6v6l4 2'};function ico(k){return '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="'+(paths[k]||paths.Brot)+'"/></svg>'}let mode='Rezepte';function go(nextMode) {
-  if (nextMode === mode && recipeReturn?.mode === nextMode && recipeReturn.index === idx) {
+  if (nextMode === mode && idx >= 0) {
     closeRecipe();
     return;
   }
+  const movingToAnotherTab = nextMode !== mode;
+  if (movingToAnotherTab) writeRecipeHistory();
   if (nextMode === 'Backplan') bakePlanner.hintCollapsedReminder();
   mode = nextMode;
   cat = mode === 'Tipps' ? 'Wissen' : 'Alle';
   q = '';
   home();
-  window.scrollTo(0, 0);
+  window.scrollTo({top: 0, behavior: 'instant'});
+  writeRecipeHistory(movingToAnotherTab);
 }
 function navUI(){document.querySelector('#bottomnav').innerHTML=['Rezepte','Einkaufsliste','Backplan','Tipps','Merkliste'].map(m=>'<button class="'+(mode===m?'active':'')+'" onclick="go(\''+m+'\')">'+ico(m)+m+'</button>').join('')}const savedRecipesKey = 'johnSavedRecipes';
 let savedRecipes = readSavedRecipes();
@@ -931,7 +934,7 @@ async function syncScreenWakeLock() {
 
 document.addEventListener('visibilitychange', syncScreenWakeLock);
 
-const recipeCategories = ['Pizza','Brot','Brötchen','Kuchen','Süßes','Küche','Wissen'];
+const recipeCategories = ['Pizza','Brot','Brötchen','Süßes','Kuchen','Küche','Wissen'];
 
 function home(){stopRecipeTransition();recipeReturn=null;idx=-1;syncScreenWakeLock();navUI();if(mode!=='Backplan')bakePlanner.refreshReminder();if(mode==='Merkliste'){renderSavedRecipes();return}if(mode==='Einkaufsliste'){renderShoppingList();return}if(mode==='Backplan'){bakePlanner.render();return}app.innerHTML=`<input type="search" class="home-search" aria-label="Rezepte suchen" placeholder="Rezept suchen …" value="${esc(q)}" oninput="q=this.value;tiles()"><nav>${['Alle', ...recipeCategories].map(c=>`<button class="${cat===c?'active':''}" onclick="cat='${c}';home()">${ico(c)}${c}</button>`).join('')}</nav><div class="grid" id="tiles"></div><div class="version">Version 1.0</div>`;tiles()}function recipeTilesInOrder() {
   const tiles = data.map((d, i) => ({d, i}));
@@ -1112,23 +1115,70 @@ function animateRecipeScenes(grid, hero, returning) {
   });
 }
 
+function writeRecipeHistory(push = false) {
+  const state = {
+    mode, cat, q, index: idx, scroll: window.scrollY, origin: recipeReturn ?? null,
+    settings: idx >= 0 ? currentRecipeSettings() : null,
+    saved: idx >= 0 && openSavedEntry ? JSON.stringify(openSavedEntry.settings ?? null) : null
+  };
+  if (push) history.pushState({manufaktur: state}, '');
+  else history.replaceState({manufaktur: state}, '');
+}
+
 function closeRecipe() {
-  const origin = recipeReturn;
-  const hero = app.querySelector('.hero');
-  recipeReturn = null;
-  if (!origin || origin.index !== idx || origin.mode !== mode) {
-    home();
+  const current = history.state?.manufaktur;
+  if (idx >= 0 && current?.index === idx && current.mode === mode) {
+    history.back();
     return;
   }
-  const detail = hero && canAnimateRecipe() ? captureRecipeScene(hero) : null;
+  returnToRecipeGrid(recipeReturn);
+  writeRecipeHistory();
+}
+
+function returnToRecipeGrid(origin) {
+  stopRecipeTransition();
+  const hero = app.querySelector('.hero');
+  const detail = origin && hero && canAnimateRecipe() ? captureRecipeScene(hero) : null;
   home();
+  if (!origin) return;
   window.scrollTo({top: origin.scroll, behavior: 'instant'});
   const grid = captureRecipeTile(origin.index);
   if (grid && detail) animateRecipeScenes(grid, detail, true);
   else grid?.selected.element.focus({preventScroll: true});
 }
 
-function openRecipe(i, settings, savedEntry = null) {
+function restoreRecipeHistory(state) {
+  const previousIndex = idx;
+  const returningToGrid = state.index === -1 && previousIndex >= 0 &&
+    recipeReturn?.mode === state.mode && recipeReturn.index === previousIndex &&
+    cat === state.cat && q === state.q;
+  const alreadyOnGrid = previousIndex === -1 && mode === state.mode &&
+    cat === state.cat && q === state.q && app.querySelector('#tiles');
+  mode = state.mode;
+  cat = state.cat;
+  q = state.q;
+
+  if (returningToGrid) {
+    returnToRecipeGrid({index: previousIndex, scroll: state.scroll});
+    return;
+  }
+  if (state.index === -1 || !data[state.index]) {
+    home();
+    window.scrollTo({top: state.scroll, behavior: 'instant'});
+    return;
+  }
+
+  if (!alreadyOnGrid) home();
+  window.scrollTo({top: state.origin?.scroll ?? 0, behavior: 'instant'});
+  const saved = state.saved !== null ? savedRecipes.find(entry =>
+    entry.name === data[state.index].name && JSON.stringify(entry.settings ?? null) === state.saved) : null;
+  openRecipe(state.index, state.settings, saved, false);
+  recipeReturn = state.origin;
+  if (state.scroll !== 0) window.scrollTo({top: state.scroll, behavior: 'instant'});
+}
+
+function openRecipe(i, settings, savedEntry = null, recordHistory = true) {
+  if (recordHistory) writeRecipeHistory();
   stopRecipeTransition();
   const fromTiles = !savedEntry && (mode === 'Rezepte' || mode === 'Tipps');
   const grid = fromTiles ? captureRecipeTile(i) : null;
@@ -1147,6 +1197,7 @@ function openRecipe(i, settings, savedEntry = null) {
   if (grid && hero && canAnimateRecipe()) {
     animateRecipeScenes(grid, captureRecipeScene(hero), false);
   }
+  if (recordHistory) writeRecipeHistory(true);
 }
 
 const recipeFillings = {
@@ -2461,4 +2512,13 @@ app.addEventListener('change', event => {
 });
 
 restoreTimers();
-setInterval(tick,500);home();</script></html>
+setInterval(tick,500);
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+window.addEventListener('popstate', event => {
+  if (event.state?.manufaktur) restoreRecipeHistory(event.state.manufaktur);
+});
+if (history.state?.manufaktur) restoreRecipeHistory(history.state.manufaktur);
+else {
+  home();
+  writeRecipeHistory();
+}</script></html>
