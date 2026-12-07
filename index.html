@@ -624,8 +624,9 @@ button.baking-help-button:hover, button.baking-help-button:focus-visible { color
     <strong class="timer-task" hidden></strong>
     <span class="timer-clock"></span>
     <span class="timer-status" role="status" hidden></span>
-    <button class="timer-extend" type="button" aria-label="Timer um zehn Minuten verlängern">+10 min</button>
-    <button class="timer-add" type="button">Neuer Timer</button>
+    <button class="timer-extend" type="button" data-minutes="10" aria-label="Timer um zehn Minuten verlängern">+10 min</button>
+    <button class="timer-extend" type="button" data-minutes="5" aria-label="Timer um fünf Minuten verlängern">+5 min</button>
+    <button class="timer-iphone" type="button" hidden>Restzeit ans iPhone</button>
     <button class="timer-stop" type="button">Stopp</button>
     <button class="timer-peek" type="button" aria-label="Timer wieder anzeigen" hidden></button>
   </div>
@@ -2477,7 +2478,11 @@ function shoppingRemindersURL(totals) {
       return (total.name + ' · ' + quantity).replace(/\s+/g, ' ');
     });
   if (!lines.length) return '';
-  const params = new URLSearchParams({name: 'Manufaktur Einkauf', input: 'text', text: lines.join('\n')});
+  return shortcutRunURL('Manufaktur Einkauf', lines.join('\n'));
+}
+
+function shortcutRunURL(name, text) {
+  const params = new URLSearchParams({name, input: 'text', text});
   return 'shortcuts://run-shortcut?' + params.toString().replace(/\+/g, '%20');
 }
 
@@ -2524,8 +2529,7 @@ function renderShoppingList() {
     ${rows.map(item => shoppingRow(item.name, shoppingAmount(item.value, item.unit), item.note)).join('')}
   </details>`).join('');
 
-  const appleMobile = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
-    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const appleMobile = canOpenAppleShortcuts();
   app.innerHTML = `<h2>Einkaufsliste</h2>
     ${purchases.size ? `
       <section class="panel shopping-purchases">
@@ -2671,7 +2675,6 @@ const timerTemplate = document.querySelector('#timer-template');
 const timers = [];
 const timerLimit = 5;
 const timersStorageKey = 'johnTimers';
-const timerExtensionMinutes = 10;
 const alertDuration = 20000;
 const alertSlideDuration = 260;
 const reducedPanelMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -2684,6 +2687,20 @@ function slidePanel(panel, opening) {
     {duration: alertSlideDuration, easing: opening ? 'ease-out' : 'ease-in', fill: 'both'});
 }
 
+function canOpenAppleShortcuts() {
+  return /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+}
+
+function timerRemainingSeconds(deadline, now = Date.now()) {
+  return Math.max(0, Math.ceil((deadline - now) / 1000));
+}
+
+function sendTimerToiPhone(timer) {
+  const seconds = timerRemainingSeconds(timer.deadline);
+  if (!timer.finished && seconds > 0) window.location.href = shortcutRunURL('Manufaktur Timer', String(seconds));
+}
+
 function makeTimer(deadline, {
   title = '', color = '', plan = null, nextTitle = '', phaseId = '', adjustment = 'duration',
   restored = false, docked = true, finished = false
@@ -2694,8 +2711,8 @@ function makeTimer(deadline, {
     titleNode: panel.querySelector('.timer-task'),
     clock: panel.querySelector('.timer-clock'),
     status: panel.querySelector('.timer-status'),
-    extend: panel.querySelector('.timer-extend'),
-    add: panel.querySelector('.timer-add'),
+    extendButtons: panel.querySelectorAll('.timer-extend'),
+    iphone: panel.querySelector('.timer-iphone'),
     stop: panel.querySelector('.timer-stop'),
     peek: panel.querySelector('.timer-peek')
   };
@@ -2712,8 +2729,10 @@ function makeTimer(deadline, {
     openTimer(timer);
     timer.stop.focus({preventScroll: true});
   });
-  timer.extend.addEventListener('click', () => extendTimer(timer));
-  timer.add.addEventListener('click', customTimer);
+  timer.extendButtons.forEach(button => {
+    button.addEventListener('click', () => extendTimer(timer, Number(button.dataset.minutes)));
+  });
+  timer.iphone.addEventListener('click', () => sendTimerToiPhone(timer));
   timer.stop.addEventListener('click', () => {
     const wasRunning = !timer.finished;
     removeTimer(timer);
@@ -2730,15 +2749,15 @@ function makeTimer(deadline, {
   return timer;
 }
 
-function extendTimer(timer) {
+function extendTimer(timer, minutes) {
   if (timer.finished || timer.deadline <= Date.now()) {
     tick();
     return;
   }
   if (timer.plan) {
-    bakePlanner.extendPlanTimer(timer);
+    bakePlanner.extendPlanTimer(timer, minutes);
   } else {
-    timer.deadline += timerExtensionMinutes * 60000;
+    timer.deadline += minutes * 60000;
     paintTimer(timer);
     saveTimers();
   }
@@ -2825,7 +2844,7 @@ function start(minutes) {
 }
 
 function paintTimer(timer, now = Date.now()) {
-  const seconds = Math.max(0, Math.ceil((timer.deadline - now) / 1000));
+  const seconds = timerRemainingSeconds(timer.deadline, now);
   const minutes = Math.ceil(seconds / 60);
   const time = seconds > 120 * 60
     ? `${Math.floor(minutes / 60)}h ${minutes % 60}min`
@@ -2836,8 +2855,8 @@ function paintTimer(timer, now = Date.now()) {
   timer.titleNode.hidden = timer.docked || !timer.title;
   timer.clock.hidden = timer.docked || timer.finished;
   timer.status.hidden = timer.docked || !timer.finished;
-  timer.extend.hidden = timer.docked || timer.finished;
-  timer.add.hidden = timer.docked;
+  timer.extendButtons.forEach(button => { button.hidden = timer.docked || timer.finished; });
+  timer.iphone.hidden = timer.docked || timer.finished || seconds === 0 || !canOpenAppleShortcuts();
   timer.stop.hidden = timer.docked;
   timer.peek.hidden = !timer.docked;
   if (timer.stop.textContent !== (timer.finished ? 'OK' : 'Stopp')) {
@@ -3233,10 +3252,10 @@ function createBakePlanner() {
     };
   }
 
-  function extendPlanTimer(timer) {
+  function extendPlanTimer(timer, minutes) {
     const adjustments = timer.plan.timerAdjustments ??= {};
     const phase = adjustments[timer.phaseId] ??= {};
-    phase[timer.adjustment] = (phase[timer.adjustment] ?? 0) + timerExtensionMinutes;
+    phase[timer.adjustment] = (phase[timer.adjustment] ?? 0) + minutes;
     persist();
     if (mode === 'Backplan' && idx < 0) render();
     else refreshReminder();
