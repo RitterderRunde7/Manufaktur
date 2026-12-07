@@ -973,19 +973,21 @@ function hasPortionPresets(recipe) {
   return Boolean(recipe?.tzatziki || isPanini(recipe));
 }
 
-function tzatzikiDisplayWeight(recipe, grams, portions) {
-  return grams === recipe.g && portions === 1 ? 1300 : grams;
+let tzatzikiCustomWeight = false;
+
+function tzatzikiDisplayWeight(recipe, grams, customWeight) {
+  return grams === recipe.g && !customWeight ? 1300 : grams;
 }
 
-function portionWeightDisplay(recipe, portions) {
-  return recipe.tzatziki ? tzatzikiDisplayWeight(recipe, weight, portions) : weight;
+function portionWeightDisplay(recipe) {
+  return recipe.tzatziki ? tzatzikiDisplayWeight(recipe, weight, tzatzikiCustomWeight) : weight;
 }
 
 function portionWeightHint(recipe) {
-  const grams = portionWeightDisplay(recipe, qty);
+  const grams = portionWeightDisplay(recipe);
   const approx = grams !== weight || isPanini(recipe) ? '≈ ' : '';
   const label = recipe.tzatziki ? 'Zutatengewicht vor dem Ausdrücken · ' : '';
-  const total = qty === 1 ? '' : ' · ' + fmt(weight * qty) + ' g gesamt';
+  const total = qty === 1 ? '' : ' · ' + approx + fmt(grams * qty) + ' g gesamt';
   return `${label}${approx}${fmt(grams)} g pro Portion${total}`;
 }
 
@@ -996,30 +998,33 @@ function portionControls(recipe) {
   return `<div class="controls">
     ${quantityPicker(true)}
     <label>Wunschgewicht pro Portion (g)<input id="portionWeight" type="number" inputmode="decimal" min="1" step="any"
-      value="${portionWeightDisplay(recipe, qty)}" onchange="setPortionWeight(this.value)"></label>
+      value="${portionWeightDisplay(recipe)}" onchange="setPortionWeight(this.value)"></label>
   </div>
   <div class="cake-presets pizza-presets" role="group" aria-label="Portionsgröße auswählen">${portionChoices.map((count, i) => `<button type="button" class="${count === qty ? 'active' : ''}"
       data-portion-choice="${count}" aria-pressed="${count === qty}" onclick="choosePortionPreset(${count})">
-    <strong>${labels[i]}</strong><small>≈ ${fmt(portionWeightDisplay(recipe, count) * count)} g</small>
+    <strong>${labels[i]}</strong><small>≈ ${fmt(portionWeightDisplay(recipe) * count)} g</small>
   </button>`).join('')}</div>
   <p id="portionWeightHint" class="note muted" aria-live="polite">${portionWeightHint(recipe)}</p>`;
 }
 
 function refreshPortionControls(recipe) {
-  document.querySelector('#portionWeight').value = portionWeightDisplay(recipe, qty);
+  document.querySelector('#portionWeight').value = portionWeightDisplay(recipe);
   document.querySelector('#portionWeightHint').textContent = portionWeightHint(recipe);
   document.querySelectorAll('[data-portion-choice]').forEach(button => {
     const count = Number(button.dataset.portionChoice);
     const selected = qty === count;
     button.classList.toggle('active', selected);
     button.setAttribute('aria-pressed', selected);
-    button.querySelector('small').textContent = '≈ ' + fmt(portionWeightDisplay(recipe, count) * count) + ' g';
+    button.querySelector('small').textContent = '≈ ' + fmt(portionWeightDisplay(recipe) * count) + ' g';
   });
 }
 
 function setPortionWeight(value) {
   const grams = Number(value);
-  if (Number.isFinite(grams) && grams >= 1) weight = grams;
+  if (Number.isFinite(grams) && grams >= 1) {
+    weight = grams;
+    if (data[idx].tzatziki) tzatzikiCustomWeight = true;
+  }
   refreshPortionControls(data[idx]);
   amounts();
 }
@@ -1295,7 +1300,7 @@ function savedSummary(recipe, settings, format = value => value.toLocaleString('
   if (recipe.ganache) return format(weight) + ' ml · ' + {
     dark: 'Zartbitterschokolade', milk: 'Vollmilchschokolade', white: 'Weiße Schokolade'
   }[settings.chocolate];
-  if (recipe.tzatziki) return fmt(qty) + (qty === 1 ? ' Portion' : ' Portionen') + ' · ' + fmt(tzatzikiDisplayWeight(recipe, weight, qty)) + ' g je Portion';
+  if (recipe.tzatziki) return fmt(qty) + (qty === 1 ? ' Portion' : ' Portionen') + ' · ' + fmt(tzatzikiDisplayWeight(recipe, weight, settings.tzatzikiCustomWeight)) + ' g je Portion';
   if (recipe.baseMass) return format(weight) + ' g';
   if (recipe.pesto) return format(qty) + (qty === 1 ? ' Portion' : ' Portionen') + ' · ' + format(weight) + ' g je Portion';
   if (recipe.salad || recipe.udon) return format(qty) + (qty === 1 ? ' Portion' : ' Portionen')
@@ -1443,6 +1448,7 @@ function currentRecipeSettings() {
   return {qty, weight, yeast, hydration, oilChoice, bigaTemp, bigaTarget, chocolate, filling, saladDressing,
     ...(data[idx].bakeTimes && !data[idx].loaf ? {cakePan} : {}),
     ...(data[idx].pesto ? {pestoMethod} : {}),
+    ...(data[idx].tzatziki && tzatzikiCustomWeight ? {tzatzikiCustomWeight} : {}),
     ...(data[idx].calzone ? {calzoneMethod} : {}),
     ...(hasRollStockgareChoice(data[idx]) ? {rollStockgareCold} : {}),
     ...(isPanini(data[idx]) ? {paniniWeight: weight} : {})};
@@ -1729,6 +1735,7 @@ function openRecipe(i, settings, savedEntry = null, recordHistory = true) {
     settings || defaultRecipeSettings(data[i]));
   if (isPanini(data[i])) weight = settings?.paniniWeight ?? paniniTrayWeight;
   cakePan = settings?.cakePan === 'metal' ? 'metal' : 'glass';
+  tzatzikiCustomWeight = settings?.tzatzikiCustomWeight === true;
   pestoMethod = settings?.pestoMethod === 'blender' ? 'blender' : 'mortar';
   calzoneMethod = settings?.calzoneMethod === 'baked' ? 'baked' : 'fried';
   rollStockgareCold = settings?.rollStockgareCold !== false;
