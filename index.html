@@ -742,6 +742,33 @@ function calzonePreparationMarkup() {
   return `<h3>${label}</h3>${notes.map(note => `<p class="note">${esc(note)}</p>`).join('')}`;
 }
 
+const paniniTrayWeight = 833;
+const paniniSizes = [
+  {label:'½ Backblech', grams:Math.round(paniniTrayWeight / 2)},
+  {label:'1 Backblech', grams:paniniTrayWeight},
+  {label:'2 Backbleche', grams:paniniTrayWeight * 2}
+];
+
+function isPanini(recipe) {
+  return recipe.name === 'Paninis (Mini-Brötchen 3h)';
+}
+
+function paniniWeightHint() {
+  const size = paniniSizes.find(size => size.grams === weight);
+  return `${size?.label ?? 'Freies Gewicht'} · ≈ ${weight.toLocaleString('de-DE')} g Teig pro Portion`;
+}
+
+function paniniControls() {
+  return `<div class="controls">
+    ${quantityPicker(true)}
+    <label>Wunschgewicht pro Portion (g)<input id="paniniWeight" type="number" inputmode="numeric" min="1" step="1" value="${weight}" onchange="setPaniniWeight(this.value)"></label>
+  </div>
+  <div class="cake-presets pizza-presets" role="group" aria-label="Panini-Portion auswählen">${paniniSizes.map(({label,grams}) =>
+    weightPresetButton(label, grams, 'setPaniniWeight')
+  ).join('')}</div>
+  <p id="paniniWeightHint" class="note muted" aria-live="polite">${paniniWeightHint()}</p>`;
+}
+
 function pizzaControls(recipe) {
   return `<div class="controls">
     ${quantityPicker()}
@@ -881,6 +908,12 @@ function updatePresetWeight(value, input) {
   });
 }
 
+function setPaniniWeight(value) {
+  updatePresetWeight(value, '#paniniWeight');
+  document.querySelector('#paniniWeightHint').textContent = paniniWeightHint();
+  amounts();
+}
+
 function setPizzaWeight(value) {
   updatePresetWeight(value, '#pizzaWeight');
   document.querySelector('#pizzaWeightHint').textContent = pizzaWeightHint(data[idx]);
@@ -969,6 +1002,7 @@ function savedSummary(recipe, settings, format = value => value.toLocaleString('
   }
   if (!settings) return 'Originalrezept';
   const {qty, weight} = settings;
+  if (isPanini(recipe)) return format(qty) + ' × ' + format(settings.paniniWeight ?? paniniTrayWeight) + ' g';
   if (recipe.ganache) return format(weight) + ' ml · ' + {
     dark: 'Zartbitterschokolade', milk: 'Vollmilchschokolade', white: 'Weiße Schokolade'
   }[settings.chocolate];
@@ -1101,7 +1135,8 @@ function defaultRecipeSettings(recipe) {
     oilChoice: 'Original Rezept', bigaTemp: 22, bigaTarget: date + 'T19:00',
     chocolate: 'dark', filling: 'raisins', saladDressing: 'original',
     ...(recipe.calzone ? {qty: 4, weight: 100, calzoneMethod: 'fried'} : {}),
-    ...(hasRollStockgareChoice(recipe) ? {rollStockgareCold: true} : {})
+    ...(hasRollStockgareChoice(recipe) ? {rollStockgareCold: true} : {}),
+    ...(isPanini(recipe) ? {weight: paniniTrayWeight, paniniWeight: paniniTrayWeight} : {})
   };
 }
 
@@ -1109,7 +1144,8 @@ function currentRecipeSettings() {
   return {qty, weight, yeast, hydration, oilChoice, bigaTemp, bigaTarget, chocolate, filling, saladDressing,
     ...(data[idx].bakeTimes && !data[idx].loaf ? {cakePan} : {}),
     ...(data[idx].calzone ? {calzoneMethod} : {}),
-    ...(hasRollStockgareChoice(data[idx]) ? {rollStockgareCold} : {})};
+    ...(hasRollStockgareChoice(data[idx]) ? {rollStockgareCold} : {}),
+    ...(isPanini(data[idx]) ? {paniniWeight: weight} : {})};
 }
 
 let rollStockgareCold = true;
@@ -1391,6 +1427,7 @@ function openRecipe(i, settings, savedEntry = null, recordHistory = true) {
   openSavedEntry = savedEntry;
   ({qty, weight, yeast, hydration, oilChoice, bigaTemp, bigaTarget, chocolate, filling, saladDressing} =
     settings || defaultRecipeSettings(data[i]));
+  if (isPanini(data[i])) weight = settings?.paniniWeight ?? paniniTrayWeight;
   cakePan = settings?.cakePan === 'metal' ? 'metal' : 'glass';
   calzoneMethod = settings?.calzoneMethod === 'baked' ? 'baked' : 'fried';
   rollStockgareCold = settings?.rollStockgareCold !== false;
@@ -1508,7 +1545,8 @@ function recipeStepMarkup(recipe) {
       ${duration?`<button onclick="startFrom('${esc(duration)}')">Timer</button>`:""}</div>`;
   }).join('');
 }
-function render(){const d=data[idx];app.innerHTML=`<div class="recipe-heading"><button onclick="closeRecipe()">‹ ${mode==='Merkliste'?'Zur Merkliste':'Alle Rezepte'}</button>${d.ing.length?'':saveRecipeButton()}</div>${d.ing.length?'':saveRecipeHint}<div class="hero" style="margin-top:16px">${d.pic?`<img src="${d.pic}" alt="${esc(d.alt || '')}">`:''}<p class="tag">${d.cat}</p><h2>${esc(d.name)}</h2><p class="recipe-author">by John</p></div>${d.ing.length?`<section class="panel"><span class="tag">01 / Vorbereitung</span><div class="recipe-heading"><h2>Zutaten</h2>${saveRecipeButton()}</div>${saveRecipeHint}${d.bakeTimes?cakeControls(d):d.calzone?calzoneControls():d.cat==='Pizza'?pizzaControls(d):`<div class="controls">${d.ganache?`<label>Wunschmenge (ml)<input type="number" min="1" value="${weight}" onchange="weight=Math.max(1,+this.value||1);amounts()"></label><label>Schokoladensorte<select class="yeast-select" onchange="chocolate=this.value;amounts()">${[["dark","Zartbitterschokolade"],["milk","Vollmilchschokolade"],["white","Weiße Schokolade"]].map(([v,n])=>`<option value="${v}" ${v===chocolate?"selected":""}>${n}</option>`).join("")}</select></label><div id="ganacheRatio">${ganacheBar()}</div>`:(d.salad||d.udon)?`${quantityPicker(true)}${d.salad?`<label>Dressing-Variante<select class="yeast-select" onchange="saladDressing=this.value;amounts()"><option value="original" ${saladDressing==="original"?"selected":""}>Mama’s Art (Original)</option><option value="modern" ${saladDressing==="modern"?"selected":""}>Moderne Art (Balsamico - Condimento Bianco)</option></select></label>`:""}`:d.baseMass?`<label>Wunschmenge (g)<select class="yeast-select" onchange="weight=+this.value;amounts()">${(d.maxMass?Array.from({length:Math.floor(d.maxMass/100)},(_,i)=>(i+1)*100):Array.from({length:30},(_,i)=>(i+1)*100)).map(v=>`<option value="${v}" ${v===weight?"selected":""}>${v.toLocaleString("de-DE")} g</option>`).join("")}</select></label>`:`${quantityPicker()}${d.g?`<label>Wunschgewicht (g)<input type="number" min="1" value="${weight}" onchange="weight=Math.max(1,+this.value||1);amounts()"></label>`:''}`}</div>`}${d.hint&&d.cat!=='Pizza'?`<p class="note muted">${esc(d.hint)}</p>`:""}${hasRollStockgareChoice(d)?rollStockgareControls():''}${d.hyd!==undefined?hydrationPanel(d):""}${hasOilChoice(d)?`<label>Mit ${esc(d.oilCfg[3])}?<select class="yeast-select" onchange="oilChoice=this.value;amounts()">${["Original Rezept","Ja","Nein"].map(v=>`<option ${v===oilChoice?"selected":""}>${v}</option>`).join("")}</select></label>`:""}${d.ing.some(i=>/^Frische Hefe/i.test(i[0]))?`<label>Hefeart<select class="yeast-select" onchange="yeast=this.value;amounts()"><option value="fresh" ${yeast==='fresh'?'selected':''}>Frische Hefe</option><option value="dry" ${yeast==='dry'?'selected':''}>Trockenhefe</option></select></label>`:''}${d.filling?`<label>Füllung<select class="yeast-select" onchange="changeRecipeFilling(this.value)">${Object.entries(recipeFillings).map(([value,{label}])=>`<option value="${value}" ${recipeFilling(filling)===recipeFillings[value]?'selected':''}>${label}</option>`).join('')}</select></label>`:""}<div id="ingredients"></div></section>`:''}${d.steps.length?`<section class="panel"><span class="tag">02 / Backmodus</span><h2>Dein Fahrplan</h2>${d.name==="Pizza Biga (24h)"?bigaPanel():""}<progress id="progress" max="${d.steps.filter((_,index)=>activeRecipeStep(d,index)).length}" value="${recipeProgress(d)}"></progress><div id="steps">${recipeStepMarkup(d)}</div></section>`:''}<section class="panel"><span class="tag">03 / Originalwissen</span><h2>${d.cat==='Wissen'?'Notizen':'Zubereitung & Learnings'}</h2>${d.calzone?`${recipeNotesMarkup(d)}<img class="recipe-note-photo" src="${d.sealPhoto}" alt="Die Zinken einer Gabel drücken den angefeuchteten Rand einer rohen Calzone zusammen" loading="lazy"><div id="calzone-preparation">${calzonePreparationMarkup()}</div>`:hasRollStockgareChoice(d)?`<div id="stockgare-notes">${recipeNotesMarkup(d)}</div>`:d.filling?`<div id="filling-notes">${recipeNotesMarkup(d)}</div>`:d.notes.length?recipeNotesMarkup(d):''}${d.cutPic?`<img class="cake-cut" src="${d.cutPic}" alt="${esc(d.cutAlt)}" loading="lazy">`:''}${d.guide?`<img src="${d.guide}" alt="Gelungene und krisselige Ganache im Vergleich" style="width:100%;height:auto;border-radius:8px;margin-top:12px">`:""}</section>`;if(d.ing.length)amounts();tick()}function hydrationPanel(d){let opts=d.name==="Berliner Ofen - 2h30m"?[40,45,50,55,60]:[50,55,60,65,...(d.name==="Sauerteigbrot (15h)"?[]:[68]),70,75,80,85,90,95,100];return `<label>Hydration (in %)<select class="yeast-select" onchange="hydration=this.value;amounts()">${["Original Rezept",...opts].map(v=>`<option value="${v}" ${String(v)===String(hydration)?"selected":""}>${v==="Original Rezept"?v:v+" %"}</option>`).join("")}</select></label><p class="muted" id="hydrationHint"></p>`}function adjusted(d,{chocolate,filling,saladDressing,oilChoice,hydration}){let a=d.ing.map(i=>i.slice());if(d.loaf&&chocolate==='milk')a.find(row=>row[0]==='Zartbitterkuvertüre (g)')[0]='Vollmilchkuvertüre (g)';if(d.ganache){let [x,y]=ganacheRatio(chocolate);a[0][0]=({dark:"Zartbitterschokolade (g)",milk:"Vollmilchschokolade (g)",white:"Weiße Schokolade (g)"})[chocolate];a[0][1]=d.g*x/(x+y);a[1][1]=d.g*y/(x+y)}if(d.filling)a.find(i=>i[0]==="Rosinen")[0]=recipeFilling(filling).ingredient;if(d.salad&&saladDressing==="modern"){a[1][1]=5;a[2][0]="Balsamico - Condimento Bianco"}if(!d.oilCfg)return a;let [base,ratio,original,label]=d.oilCfg;let flour=a.reduce((t,i)=>t+(/mehl/i.test(i[0])&&typeof i[1]==="number"?i[1]:0),0),water=a.filter(i=>/^(Wasser|Milch) \(in ml\)/.test(i[0])&&!/^Für/.test(i[3])),enabled=hasOilChoice(d)&&(oilChoice==="Ja"||(oilChoice==="Original Rezept"&&original)),multi=water.length===2,phaseFlour=multi?a.filter(i=>/mehl/i.test(i[0])&&i[3]===water[1][3]).reduce((t,i)=>t+i[1],0):flour;let oil=enabled*ratio*(multi?phaseFlour:flour);let existing=a.find(i=>/^(Olivenöl|Rapsöl|Öl) \(in ml\)/.test(i[0]));if(existing)existing[1]=oil;else if(ratio>0){let at=a.indexOf(water[water.length-1]);a.splice(at+1,0,[label+" (in ml)",oil,"",water[water.length-1][3]])}let total=hydration==="Original Rezept"?(base===null?water.reduce((t,i)=>t+i[1],0):flour*base):flour*Number(hydration)/100;if(multi){if(d.name==="Pizza Biga (24h)"){water[0][1]=hydration==="Original Rezept"?flour*.5*(220/485):total*.32352941176470584;water[1][1]=total-water[0][1]-oil}else if(d.name==="Berliner Pfannkuchen (3h45m)"){water[0][1]=hydration==="Original Rezept"?water[0][1]:total*.5;water[1][1]=total-water[0][1]-oil}else{water[0][1]=flour*.7*.28573;water[1][1]=total-water[0][1]-oil}}else if(water.length)water[0][1]=total-oil;if(d.name==="Sauerteigbrot (12-20h)"){let auto=a.find(i=>i[0]==="Autolyse (g)");auto[1]=flour+water[0][1];a.find(i=>i[0]==="Kerne und Saaten")[1]=(auto[1]+a.find(i=>/^Anstellgut/.test(i[0]))[1])*.125}if(d.name==="Sauerteigbrot (15h)")a.find(i=>i[0]==="Kerne und Saaten")[1]=(flour+total+a.find(i=>/^Anstellgut/.test(i[0]))[1])*.125;return a;}function ingredientFmt(n,v){let digits=/pfeffer/i.test(n)?3:/hefe/i.test(n)?2:/salz|öl|backpulver|eier|eigelb|gemüsebrühepulver/i.test(n)?1:0;return v.toLocaleString('de-DE',{minimumFractionDigits:/hefe/i.test(n)?2:0,maximumFractionDigits:digits});}function recipeFactor(recipe, {qty, weight}) {
+function render(){const d=data[idx];app.innerHTML=`<div class="recipe-heading"><button onclick="closeRecipe()">‹ ${mode==='Merkliste'?'Zur Merkliste':'Alle Rezepte'}</button>${d.ing.length?'':saveRecipeButton()}</div>${d.ing.length?'':saveRecipeHint}<div class="hero" style="margin-top:16px">${d.pic?`<img src="${d.pic}" alt="${esc(d.alt || '')}">`:''}<p class="tag">${d.cat}</p><h2>${esc(d.name)}</h2><p class="recipe-author">by John</p></div>${d.ing.length?`<section class="panel"><span class="tag">01 / Vorbereitung</span><div class="recipe-heading"><h2>Zutaten</h2>${saveRecipeButton()}</div>${saveRecipeHint}${d.bakeTimes?cakeControls(d):d.calzone?calzoneControls():isPanini(d)?paniniControls():d.cat==='Pizza'?pizzaControls(d):`<div class="controls">${d.ganache?`<label>Wunschmenge (ml)<input type="number" min="1" value="${weight}" onchange="weight=Math.max(1,+this.value||1);amounts()"></label><label>Schokoladensorte<select class="yeast-select" onchange="chocolate=this.value;amounts()">${[["dark","Zartbitterschokolade"],["milk","Vollmilchschokolade"],["white","Weiße Schokolade"]].map(([v,n])=>`<option value="${v}" ${v===chocolate?"selected":""}>${n}</option>`).join("")}</select></label><div id="ganacheRatio">${ganacheBar()}</div>`:(d.salad||d.udon)?`${quantityPicker(true)}${d.salad?`<label>Dressing-Variante<select class="yeast-select" onchange="saladDressing=this.value;amounts()"><option value="original" ${saladDressing==="original"?"selected":""}>Mama’s Art (Original)</option><option value="modern" ${saladDressing==="modern"?"selected":""}>Moderne Art (Balsamico - Condimento Bianco)</option></select></label>`:""}`:d.baseMass?`<label>Wunschmenge (g)<select class="yeast-select" onchange="weight=+this.value;amounts()">${(d.maxMass?Array.from({length:Math.floor(d.maxMass/100)},(_,i)=>(i+1)*100):Array.from({length:30},(_,i)=>(i+1)*100)).map(v=>`<option value="${v}" ${v===weight?"selected":""}>${v.toLocaleString("de-DE")} g</option>`).join("")}</select></label>`:`${quantityPicker()}${d.g?`<label>Wunschgewicht (g)<input type="number" min="1" value="${weight}" onchange="weight=Math.max(1,+this.value||1);amounts()"></label>`:''}`}</div>`}${isPanini(d)?'<p class="note muted">Für ein Dönerbrötchen kannst du 220 g eingeben.</p>':d.hint&&d.cat!=='Pizza'?`<p class="note muted">${esc(d.hint)}</p>`:""}${hasRollStockgareChoice(d)?rollStockgareControls():''}${d.hyd!==undefined?hydrationPanel(d):""}${hasOilChoice(d)?`<label>Mit ${esc(d.oilCfg[3])}?<select class="yeast-select" onchange="oilChoice=this.value;amounts()">${["Original Rezept","Ja","Nein"].map(v=>`<option ${v===oilChoice?"selected":""}>${v}</option>`).join("")}</select></label>`:""}${d.ing.some(i=>/^Frische Hefe/i.test(i[0]))?`<label>Hefeart<select class="yeast-select" onchange="yeast=this.value;amounts()"><option value="fresh" ${yeast==='fresh'?'selected':''}>Frische Hefe</option><option value="dry" ${yeast==='dry'?'selected':''}>Trockenhefe</option></select></label>`:''}${d.filling?`<label>Füllung<select class="yeast-select" onchange="changeRecipeFilling(this.value)">${Object.entries(recipeFillings).map(([value,{label}])=>`<option value="${value}" ${recipeFilling(filling)===recipeFillings[value]?'selected':''}>${label}</option>`).join('')}</select></label>`:""}<div id="ingredients"></div></section>`:''}${d.steps.length?`<section class="panel"><span class="tag">02 / Backmodus</span><h2>Dein Fahrplan</h2>${d.name==="Pizza Biga (24h)"?bigaPanel():""}<progress id="progress" max="${d.steps.filter((_,index)=>activeRecipeStep(d,index)).length}" value="${recipeProgress(d)}"></progress><div id="steps">${recipeStepMarkup(d)}</div></section>`:''}<section class="panel"><span class="tag">03 / Originalwissen</span><h2>${d.cat==='Wissen'?'Notizen':'Zubereitung & Learnings'}</h2>${d.calzone?`${recipeNotesMarkup(d)}<img class="recipe-note-photo" src="${d.sealPhoto}" alt="Die Zinken einer Gabel drücken den angefeuchteten Rand einer rohen Calzone zusammen" loading="lazy"><div id="calzone-preparation">${calzonePreparationMarkup()}</div>`:hasRollStockgareChoice(d)?`<div id="stockgare-notes">${recipeNotesMarkup(d)}</div>`:d.filling?`<div id="filling-notes">${recipeNotesMarkup(d)}</div>`:d.notes.length?recipeNotesMarkup(d):''}${d.cutPic?`<img class="cake-cut" src="${d.cutPic}" alt="${esc(d.cutAlt)}" loading="lazy">`:''}${d.guide?`<img src="${d.guide}" alt="Gelungene und krisselige Ganache im Vergleich" style="width:100%;height:auto;border-radius:8px;margin-top:12px">`:""}</section>`;if(d.ing.length)amounts();tick()}function hydrationPanel(d){let opts=d.name==="Berliner Ofen - 2h30m"?[40,45,50,55,60]:[50,55,60,65,...(d.name==="Sauerteigbrot (15h)"?[]:[68]),70,75,80,85,90,95,100];return `<label>Hydration (in %)<select class="yeast-select" onchange="hydration=this.value;amounts()">${["Original Rezept",...opts].map(v=>`<option value="${v}" ${String(v)===String(hydration)?"selected":""}>${v==="Original Rezept"?v:v+" %"}</option>`).join("")}</select></label><p class="muted" id="hydrationHint"></p>`}function adjusted(d,{chocolate,filling,saladDressing,oilChoice,hydration}){let a=d.ing.map(i=>i.slice());if(d.loaf&&chocolate==='milk')a.find(row=>row[0]==='Zartbitterkuvertüre (g)')[0]='Vollmilchkuvertüre (g)';if(d.ganache){let [x,y]=ganacheRatio(chocolate);a[0][0]=({dark:"Zartbitterschokolade (g)",milk:"Vollmilchschokolade (g)",white:"Weiße Schokolade (g)"})[chocolate];a[0][1]=d.g*x/(x+y);a[1][1]=d.g*y/(x+y)}if(d.filling)a.find(i=>i[0]==="Rosinen")[0]=recipeFilling(filling).ingredient;if(d.salad&&saladDressing==="modern"){a[1][1]=5;a[2][0]="Balsamico - Condimento Bianco"}if(!d.oilCfg)return a;let [base,ratio,original,label]=d.oilCfg;let flour=a.reduce((t,i)=>t+(/mehl/i.test(i[0])&&typeof i[1]==="number"?i[1]:0),0),water=a.filter(i=>/^(Wasser|Milch) \(in ml\)/.test(i[0])&&!/^Für/.test(i[3])),enabled=hasOilChoice(d)&&(oilChoice==="Ja"||(oilChoice==="Original Rezept"&&original)),multi=water.length===2,phaseFlour=multi?a.filter(i=>/mehl/i.test(i[0])&&i[3]===water[1][3]).reduce((t,i)=>t+i[1],0):flour;let oil=enabled*ratio*(multi?phaseFlour:flour);let existing=a.find(i=>/^(Olivenöl|Rapsöl|Öl) \(in ml\)/.test(i[0]));if(existing)existing[1]=oil;else if(ratio>0){let at=a.indexOf(water[water.length-1]);a.splice(at+1,0,[label+" (in ml)",oil,"",water[water.length-1][3]])}let total=hydration==="Original Rezept"?(base===null?water.reduce((t,i)=>t+i[1],0):flour*base):flour*Number(hydration)/100;if(multi){if(d.name==="Pizza Biga (24h)"){water[0][1]=hydration==="Original Rezept"?flour*.5*(220/485):total*.32352941176470584;water[1][1]=total-water[0][1]-oil}else if(d.name==="Berliner Pfannkuchen (3h45m)"){water[0][1]=hydration==="Original Rezept"?water[0][1]:total*.5;water[1][1]=total-water[0][1]-oil}else{water[0][1]=flour*.7*.28573;water[1][1]=total-water[0][1]-oil}}else if(water.length)water[0][1]=total-oil;if(d.name==="Sauerteigbrot (12-20h)"){let auto=a.find(i=>i[0]==="Autolyse (g)");auto[1]=flour+water[0][1];a.find(i=>i[0]==="Kerne und Saaten")[1]=(auto[1]+a.find(i=>/^Anstellgut/.test(i[0]))[1])*.125}if(d.name==="Sauerteigbrot (15h)")a.find(i=>i[0]==="Kerne und Saaten")[1]=(flour+total+a.find(i=>/^Anstellgut/.test(i[0]))[1])*.125;return a;}function ingredientFmt(n,v){let digits=/pfeffer/i.test(n)?3:/hefe/i.test(n)?2:/salz|öl|backpulver|eier|eigelb|gemüsebrühepulver/i.test(n)?1:0;return v.toLocaleString('de-DE',{minimumFractionDigits:/hefe/i.test(n)?2:0,maximumFractionDigits:digits});}function recipeFactor(recipe, {qty, weight, paniniWeight}) {
+  if (isPanini(recipe)) return qty * (paniniWeight ?? paniniTrayWeight) / paniniTrayWeight;
   if (recipe.bakeTimes) {
     const preset = cakePreset(recipe, weight);
     return qty * (preset ? cakeFormFactor(recipe,preset.diameter) : weight / recipe.g);
@@ -2082,7 +2120,7 @@ function createBakePlanner() {
       Math.max(latest, plan.done[step.id]?.completedAt ?? 0), plan.startedAt ?? 0);
   }
 
-  function schedule(item, group) {
+  function schedule(item, group, target = new Date(item.plan.target).getTime()) {
     const {recipe, entry, plan} = item;
     const steps = phases(recipe, entry, plan).map(phase => ({
       ...phase,
@@ -2091,7 +2129,6 @@ function createBakePlanner() {
         : [plan.durations[phase.id], plan.durations[phase.id]]
     }));
     const anchor = executionAnchor(plan, steps);
-    const target = new Date(plan.target).getTime();
     let earliest = anchor || target;
     let latest = earliest;
     const rows = [];
@@ -2152,6 +2189,24 @@ function createBakePlanner() {
       const checked = plan.done[row.id];
       return checked ? {...row, ...checked, checked: true} : row;
     });
+  }
+
+  function earliestPlanTarget(item, now = Date.now()) {
+    // Work backward using the short end of each range. The earliest required
+    // action includes preheating, which can run alongside other steps.
+    const rows = schedule(item, 0, now);
+    const firstPossibleStart = rows.reduce((first, row) => Math.min(first, row.latest), now);
+    const earliestFinish = now + (now - firstPossibleStart);
+    const halfHour = 30 * minute;
+    const offset = new Date(earliestFinish).getTimezoneOffset() * minute;
+    let rounded = Math.ceil((earliestFinish - offset) / halfHour) * halfHour + offset;
+    let target = localInput(rounded);
+    // A repeated local time at the end of daylight saving can parse earlier.
+    while (new Date(target).getTime() < earliestFinish) {
+      rounded += halfHour;
+      target = localInput(rounded);
+    }
+    return target;
   }
 
   function ovenSettings(note) {
@@ -2610,9 +2665,10 @@ function createBakePlanner() {
     app.querySelector('[data-bake-add]')?.addEventListener('submit', event => {
       event.preventDefault();
       const entry = savedRecipes[Number(new FormData(event.currentTarget).get('recipe'))];
-      const target = new Date(entry.settings?.bigaTarget || 0).getTime() > Date.now()
-        ? entry.settings.bigaTarget : defaultRecipeSettings(data.find(recipe => recipe.name === entry.name)).bigaTarget;
-      plans.push({fingerprint:token(entry),target,durations:{},done:{},custom:[],cold:entry.settings?.rollStockgareCold !== false});
+      const recipe = data.find(recipe => recipe.name === entry.name);
+      const plan = {fingerprint:token(entry),target:'',durations:{},done:{},custom:[],cold:entry.settings?.rollStockgareCold !== false};
+      plan.target = earliestPlanTarget({recipe, entry, plan});
+      plans.push(plan);
       playActionSound('planAdd');
       persist();
       render();
