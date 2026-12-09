@@ -607,7 +607,8 @@ button.baking-help-button:hover, button.baking-help-button:focus-visible { color
 .shopping-buy-item input { flex:0 0 auto; margin:3px 0 0; width:16px; height:16px; }
 .shopping-buy-item:has(input:checked) span { color:var(--muted); text-decoration:line-through; }
 
-.iphone-guide nav { display:flex; flex-wrap:wrap; gap:.65rem; margin:1rem 0 1.5rem; }
+.iphone-guide nav { display:grid; gap:.65rem; margin:1rem 0; }
+.iphone-guide-options { display:flex; flex-wrap:wrap; gap:.5rem; }
 .iphone-guide nav a { color:var(--ink); background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:.45rem .8rem; }
 .iphone-guide section { scroll-margin-top:1rem; }
 .iphone-guide ol { padding-inline-start:1.55rem; }
@@ -2188,10 +2189,17 @@ function iphoneGuideMarkup(photos) {
   </figure>`;
   return `<div class="iphone-guide">
     <p>Mit diesen beiden Kurzbefehlen kannst du deine offenen Einkaufsartikel an Apple Erinnerungen senden und laufende Timer in der Uhr-App weiterlaufen lassen. Richte auf dem iPhone nur den Kurzbefehl ein, den du verwenden möchtest. Die Website ruft die Namen <strong>Manufaktur Einkauf</strong> und <strong>Manufaktur Timer</strong> genau so auf.</p>
-    <nav aria-label="Abschnitte der Anleitung">
-      <a href="#iphone-einkauf">Einkaufsliste einrichten</a>
-      <a href="#iphone-timer">Timer einrichten</a>
+    <nav aria-label="Einrichtung der Kurzbefehle">
+      <div class="iphone-guide-options" role="group" aria-label="Einkaufsliste">
+        <a href="#iphone-einkauf">Einkaufsliste manuell einrichten</a>
+        <a href="https://www.icloud.com/shortcuts/50dc5d6f2d11436c8daecdb8c3f5a2cc" aria-label="Einkaufsliste automatisch konfigurieren" target="_blank" rel="noopener noreferrer">Automatisch konfigurieren</a>
+      </div>
+      <div class="iphone-guide-options" role="group" aria-label="Timer">
+        <a href="#iphone-timer">Timer manuell einrichten</a>
+        <a href="https://www.icloud.com/shortcuts/dc3bffb27b6a428d8b9b971d83341f4b" aria-label="Timer automatisch konfigurieren" target="_blank" rel="noopener noreferrer">Automatisch konfigurieren</a>
+      </div>
     </nav>
+    <p>Wenn du einen fertigen Kurzbefehl importierst, tippe in der App „Kurzbefehle“ auf „Kurzbefehl hinzufügen“. Prüfe bei „Manufaktur Einkauf“, in welcher Erinnerungen-Liste deine Artikel landen sollen.</p>
 
     ${figure('overview','Die beiden Kurzbefehle Manufaktur Einkauf und Manufaktur Timer.','So sehen die beiden Kurzbefehle nach dem Einrichten in der Übersicht aus.')}
 
