@@ -619,8 +619,9 @@ button.baking-help-button:hover, button.baking-help-button:focus-visible { color
 .iphone-guide .shortcut-actions a{min-height:44px;display:inline-flex;align-items:center;justify-content:center;text-align:center;padding:.5rem .55rem;border-radius:10px;font:650 .78rem/1.25 system-ui,sans-serif;text-decoration:none}
 .iphone-guide .shortcut-actions .shortcut-install{gap:.35rem;color:#fcf7ff;background:#523777;border:1px solid #74559c}
 .iphone-guide .shortcut-actions .shortcut-install:hover{background:#63428d}
-.iphone-guide .shortcut-actions .shortcut-manual{color:var(--muted);border:1px solid transparent}
-.iphone-guide .shortcut-actions .shortcut-manual:hover{color:var(--ink);background:#ffffff0b}
+.iphone-guide .shortcut-actions .shortcut-manual{gap:.3rem;color:var(--ink);border:1px solid #9a7ab2;background:#a678ed14}
+.iphone-guide .shortcut-actions .shortcut-manual:hover{border-color:#d4b8f0;background:#a678ed2c}
+.iphone-guide .shortcut-actions .shortcut-manual span{color:#e3cdff}
 .iphone-guide .shortcut-actions a:focus-visible{outline:2px solid #e3cdff;outline-offset:2px}
 .iphone-guide section { scroll-margin-top:1rem; }
 .iphone-guide ol { padding-inline-start:1.55rem; }
@@ -2195,13 +2196,14 @@ function flourGuideMarkup() {
 }
 
 function iphoneGuideMarkup(photos) {
+  const appleShortcutsDevice = /\b(iPhone|iPad|iPod|Macintosh)\b/i.test(navigator.userAgent || '') || /^Mac/i.test(navigator.platform || '');
   const figure = (name, alt, caption) => `<figure class="wissen-figure iphone-guide-figure">
     <img src="${esc(photos[name])}" alt="${esc(alt)}" loading="lazy">
     <figcaption>${esc(caption)}</figcaption>
   </figure>`;
   return `<div class="iphone-guide">
     <p>Mit diesen beiden Kurzbefehlen kannst du deine offenen Einkaufsartikel an Apple Erinnerungen senden und laufende Timer in der Uhr-App weiterlaufen lassen. Richte auf dem iPhone nur den Kurzbefehl ein, den du verwenden möchtest. Die Website ruft die Namen <strong>Manufaktur Einkauf</strong> und <strong>Manufaktur Timer</strong> genau so auf.</p>
-    <nav class="shortcut-grid" aria-label="Einrichtung der Kurzbefehle">
+    ${appleShortcutsDevice ? `<nav class="shortcut-grid" aria-label="Einrichtung der Kurzbefehle">
       <div class="shortcut-card" role="group" aria-labelledby="iphone-einkauf-card">
         <div class="shortcut-head">
           <span class="shortcut-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 10h16l-2 9H6l-2-9Zm4 0 3-5m5 5-3-5m-4 9v2m6-2v2"/></svg></span>
@@ -2209,7 +2211,7 @@ function iphoneGuideMarkup(photos) {
         </div>
         <div class="shortcut-actions">
           <a class="shortcut-install" href="https://www.icloud.com/shortcuts/50dc5d6f2d11436c8daecdb8c3f5a2cc" aria-label="Einkaufsliste automatisch konfigurieren" target="_blank" rel="noopener noreferrer">Automatisch konfigurieren<span aria-hidden="true">↗</span></a>
-          <a class="shortcut-manual" href="#iphone-einkauf" aria-label="Einkaufsliste manuell einrichten">Manuell</a>
+          <a class="shortcut-manual" href="#iphone-einkauf" aria-label="Einkaufsliste manuell einrichten">Manuell<span aria-hidden="true">↓</span></a>
         </div>
       </div>
       <div class="shortcut-card" role="group" aria-labelledby="iphone-timer-card">
@@ -2219,11 +2221,11 @@ function iphoneGuideMarkup(photos) {
         </div>
         <div class="shortcut-actions">
           <a class="shortcut-install" href="https://www.icloud.com/shortcuts/dc3bffb27b6a428d8b9b971d83341f4b" aria-label="Timer automatisch konfigurieren" target="_blank" rel="noopener noreferrer">Automatisch konfigurieren<span aria-hidden="true">↗</span></a>
-          <a class="shortcut-manual" href="#iphone-timer" aria-label="Timer manuell einrichten">Manuell</a>
+          <a class="shortcut-manual" href="#iphone-timer" aria-label="Timer manuell einrichten">Manuell<span aria-hidden="true">↓</span></a>
         </div>
       </div>
     </nav>
-    <p>Wenn du einen fertigen Kurzbefehl importierst, tippe in der App „Kurzbefehle“ auf „Kurzbefehl hinzufügen“. Prüfe bei „Manufaktur Einkauf“, in welcher Erinnerungen-Liste deine Artikel landen sollen.</p>
+    <p>Wenn du einen fertigen Kurzbefehl importierst, tippe in der App „Kurzbefehle“ auf „Kurzbefehl hinzufügen“. Prüfe bei „Manufaktur Einkauf“, in welcher Erinnerungen-Liste deine Artikel landen sollen.</p>` : ''}
 
     ${figure('overview','Die beiden Kurzbefehle Manufaktur Einkauf und Manufaktur Timer.','So sehen die beiden Kurzbefehle nach dem Einrichten in der Übersicht aus.')}
 
