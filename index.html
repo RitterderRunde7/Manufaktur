@@ -2421,7 +2421,13 @@ function scaledIngredients(recipe, settings, factor = recipeFactor(recipe, setti
         name = name.replace(/^Frische Hefe/i, 'Trockenhefe');
         if (typeof value === 'number') value /= 3;
       }
-      return {name, value: typeof value === 'number' ? value * factor : value, note, group};
+      // Glaze is prepared in whole batches of up to ten rolls, independently of dough weight.
+      const wholeGlaze = group === 'Für die Glasur' &&
+        (recipe.name === 'Rosinenbrötchen (2h)' || recipe.briocheVariants);
+      const ingredientFactor = wholeGlaze
+        ? Math.ceil(Math.max(0, Number(settings.qty)) / 10)
+        : factor;
+      return {name, value: typeof value === 'number' ? value * ingredientFactor : value, note, group};
     });
 }
 
