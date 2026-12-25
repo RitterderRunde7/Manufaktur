@@ -803,8 +803,7 @@ data.push({
     "Rühre die Butter mit Zucker, Vanillezucker und Zitronenabrieb cremig. Gib die Eier portionsweise dazu. Vermische Mehl und Backpulver und rühre sie nur so lange ein, bis keine trockenen Stellen mehr zu sehen sind.",
     "Streiche den Teig in der Springform glatt. Prüfe den Kuchen am unteren Ende der angegebenen Backzeit mit einem Holzstäbchen in der Mitte. Klebt noch flüssiger Teig daran, backe ein paar Minuten weiter. Die Zeiten für kleinere Formen sind Richtwerte.",
     "Löse den Springformrand nach dem Backen vorsichtig. Verrühre den Zitronensaft mit dem Puderzucker für die Tränke und pinsle die Mischung portionsweise auf den noch heißen Kuchen.",
-    "Rühre den Guss erst an, wenn der Kuchen kalt ist. Gib den Saft nach und nach zum gesiebten Puderzucker, damit der Guss weiß und dickflüssig bleibt. Lass ihn vor dem Anschneiden trocknen.",
-    "Rezeptgrundlage: Dr. Oetker, Zitronenkuchen aus der Springform."
+    "Rühre den Guss erst an, wenn der Kuchen kalt ist. Gib den Saft nach und nach zum gesiebten Puderzucker, damit der Guss weiß und dickflüssig bleibt. Lass ihn vor dem Anschneiden trocknen."
   ]
 });
 
@@ -2301,8 +2300,7 @@ function recipeNotesMarkup(recipe) {
   if (recipe.briocheVariants) {
     const variant = briocheVariantData(recipe,briocheVariant);
     const headings = ['Teig','Stockgare','Formen','Stückgare','Glanz & Sesam','Backen','Passend für 150-g-Pattys'];
-    return variant.notes.map((note,index) => `<h3>${esc(headings[index])}</h3><p class="note">${esc(note)}</p>`).join('')
-      + `<p class="note muted">Rezeptgrundlage: <a href="${esc(variant.source)}" target="_blank" rel="noopener noreferrer">${esc(variant.sourceLabel)}</a><br>Maß-Richtwert: <a href="https://mampfness.de/2022/07/03/brioche-burger-buns/" target="_blank" rel="noopener noreferrer">Mampfness – Brioche Burger Buns</a>. Die angepasste Rezeptfassung ist nicht zusätzlich probegebacken.</p>`;
+    return variant.notes.map((note,index) => `<h3>${esc(headings[index])}</h3><p class="note">${esc(note)}</p>`).join('');
   }
   return recipe.notes.map((note, index) => {
     if (recipe.filling && index === 0 && recipeFilling(filling) !== recipeFillings.raisins) return '';
