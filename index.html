@@ -2514,6 +2514,43 @@ function eggAmount(name, value) {
   return {grams, hint: count === 1 ? 'Ca. 1 Ei Größe M' : 'Ca. ' + count.toLocaleString('de-DE') + ' Eier Größe M'};
 }
 
+// Shared quantity metadata: preserve every explicitly defined unit, and resolve
+// the older unitless ingredient names without changing the original recipe data.
+function ingredientMeasure(name, value, recipe) {
+  const suffix = name.match(/\s*\((?:in |flüssig, )?(g|ml|Stück)\)$/i);
+  const base = suffix ? name.slice(0, suffix.index) : name;
+  const counts = ['Eier','Eigelb','Bananen','Salatgurke','Bio Zitrone','Bio-Zitrone','Zitrone'];
+  const liquids = ['Milch','Buttermilch','Mineralwasser','Wasser','Essig','Olivenöl','Rapsöl','Öl','Sojamilch','Schlagsahne','Sojasahne','Balsamico - Condimento Bianco'];
+  let unit = suffix ? suffix[1] : counts.includes(base) ? 'Stück'
+    : liquids.includes(base) || (recipe?.udon && /marinade|soße|sauce/i.test(base)) ? 'ml' : 'g';
+  if (value === 'Prise') unit = 'Prisen';
+  const displayName = suffix && /flüssig,/.test(suffix[0]) ? base + ' (flüssig)' : base;
+  return {name:base, displayName, unit};
+}
+
+function recipeIngredientLabel(name, value, recipe, eggs) {
+  if (eggs) return 'Eier (g)';
+  const {displayName, unit} = ingredientMeasure(name, value, recipe);
+  const label = displayName === 'Vanille Zucker' ? 'Vanillezucker' : displayName;
+  return label + ' (' + (unit === 'Prisen' ? 'Prise' : unit) + ')';
+}
+
+function recipeIngredientAmount(name, value, recipe, factor, eggs) {
+  const {unit} = ingredientMeasure(name, value, recipe);
+  if (eggs) return eggs.grams.toLocaleString('de-DE', {maximumFractionDigits:2}) + ' g';
+  if (value === 'Prise') return fmt(factor);
+  if (typeof value === 'string' && /^\d+\/\d+$/.test(value)) {
+    const [numerator, denominator] = value.split('/').map(Number);
+    return fmt(numerator / denominator * factor);
+  }
+  if (typeof value !== 'number') return esc(value ?? 'nach Bedarf');
+  if (unit === 'Stück' || recipe.pesto || recipe.salad) return fmt(value);
+  if (recipe.udon) return value.toLocaleString('de-DE');
+  if (recipe.bakeTimes) return value.toLocaleString('de-DE',{maximumFractionDigits:value < 10 ? 2 : 1});
+  if (recipe.name === 'Pizza Pan Amerikanisch (4h30m)' && name === 'Honig (in ml)') return value.toLocaleString('de-DE',{maximumFractionDigits:1});
+  return ingredientFmt(name,value);
+}
+
 function amounts() {
   const d = data[idx], settings = currentRecipeSettings(), factor = recipeFactor(d, settings);
   let group = '';
@@ -2524,33 +2561,20 @@ function amounts() {
       group = nextGroup;
       const eggs = eggAmount(name, value);
       const ingredientNote = [eggs?.hint, note].filter(Boolean).join(' · ');
-      const amount = eggs ? eggs.grams.toLocaleString('de-DE', {maximumFractionDigits: 2}) + ' g'
-        : typeof value !== 'number' ? esc(value ?? 'nach Bedarf')
-        : d.pesto ? value.toLocaleString('de-DE', {maximumFractionDigits: 2}) + ' g'
-        : d.udon ? value.toLocaleString('de-DE') + ' g'
-        : d.salad ? value.toLocaleString('de-DE', {maximumFractionDigits: 2}) + ' '
-          + (name === 'Salatgurke' ? 'Stück' : name === 'Zucker' ? 'g' : 'ml')
-        : d.bakeTimes ? value.toLocaleString('de-DE',{maximumFractionDigits:value < 10 ? 2 : 1})
-        : d.name === 'Pizza Pan Amerikanisch (4h30m)' && name === 'Honig (in ml)'
-          ? value.toLocaleString('de-DE', {maximumFractionDigits: 1})
-          : ingredientFmt(name, value);
+      const amount = recipeIngredientAmount(name, value, d, factor, eggs);
       const garlic = d.baseMass && /Solo-Knoblauch/.test(name)
         ? `<br><small>Alternativ ca. ${(6 * factor).toLocaleString('de-DE', {maximumFractionDigits: 1})} Knoblauchzehen</small>` : '';
-      return heading + `<div class="row"><input type="checkbox"><label>${esc(eggs ? 'Eier' : name)}${ingredientNote ? `<br><small>${esc(ingredientNote)}</small>` : ''}${garlic}</label><strong>${amount}</strong></div>`;
+      return heading + `<div class="row"><input type="checkbox"><label>${esc(recipeIngredientLabel(name, value, d, eggs))}${ingredientNote ? `<br><small>${esc(ingredientNote)}</small>` : ''}${garlic}</label><strong>${amount}</strong></div>`;
     }).join('');
 }
 
-function shoppingIngredient({name, value, note}, factor) {
-  const suffix = name.match(/\s*\((?:in |flüssig, )?(g|ml|Stück)\)$/i);
-  if (suffix) name = name.slice(0, suffix.index);
+function shoppingIngredient({name, value, note}, factor, recipe) {
+  const measure = ingredientMeasure(name, value, recipe);
+  name = measure.name;
+  let unit = measure.unit;
   if (name === 'Weissmehl Typ 550') name = 'Mehl Type 550';
   if (name === 'Vanille Zucker') name = 'Vanillezucker';
   if (name === 'Weizen Vollkornmehl') name = 'Vollkornweizenmehl';
-  const units = {
-    Milch: 'ml', Buttermilch: 'ml', Mineralwasser: 'ml', Essig: 'ml',
-    Olivenöl: 'ml', Eier: 'Stück', Bananen: 'Stück', Salatgurke: 'Stück', 'Bio Zitrone': 'Stück'
-  };
-  let unit = suffix ? suffix[1] : units[name] || 'g';
   if (value === 'Prise') {
     unit = 'Prisen';
     value = factor;
@@ -2784,7 +2808,7 @@ function collectShoppingNeeds() {
     const settings = entry.settings || defaultRecipeSettings(recipe);
     const factor = recipeFactor(recipe, settings);
     const rows = scaledIngredients(recipe, settings, factor).flatMap(ingredient => {
-      const item = shoppingIngredient(ingredient, factor);
+      const item = shoppingIngredient(ingredient, factor, recipe);
       // Prepared dough stages are already represented by their ingredients.
       if (item.name === 'Autolyse' || item.name === 'Sauerteigansatz') return [];
       const purchase = shoppingPurchaseIngredient(item, ingredient, recipe);
