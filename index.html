@@ -2509,9 +2509,10 @@ function eggAmount(name, value) {
   if (typeof value !== 'number' || !/^Eier(?: \((?:in )?g\))?$/.test(name)) return null;
   const grams = name === 'Eier' ? value * eggGramsPerPiece : value;
   const pieces = grams / eggGramsPerPiece;
-  // Positive fractions below one egg still require one egg to weigh out.
-  const count = pieces > 0 ? Math.max(1, Math.floor(pieces + 0.7 + 1e-10)) : 0;
-  return {grams, hint: count === 1 ? 'Ca. 1 Ei Größe M' : 'Ca. ' + count.toLocaleString('de-DE') + ' Eier Größe M'};
+  // Keep the dough proportions exact, including partial eggs after scaling.
+  // Glazes continue to use complete egg batches in scaledIngredients.
+  const fractional = Math.abs(pieces - Math.round(pieces)) > 1e-8;
+  return {grams, pieces, hint: '1 Ei Größe M ≈ 50 g (ohne Schale)' + (fractional ? ' · Bei Bruchteilen verquirlen und anteilig verwenden.' : '')};
 }
 
 // Shared quantity metadata: preserve every explicitly defined unit, and resolve
@@ -2529,7 +2530,7 @@ function ingredientMeasure(name, value, recipe) {
 }
 
 function recipeIngredientLabel(name, value, recipe, eggs) {
-  if (eggs) return 'Eier (g)';
+  if (eggs) return 'Eier (Stück)';
   const {displayName, unit} = ingredientMeasure(name, value, recipe);
   const label = displayName === 'Vanille Zucker' ? 'Vanillezucker' : displayName;
   return label + ' (' + (unit === 'Prisen' ? 'Prise' : unit) + ')';
@@ -2537,7 +2538,7 @@ function recipeIngredientLabel(name, value, recipe, eggs) {
 
 function recipeIngredientAmount(name, value, recipe, factor, eggs) {
   const {unit} = ingredientMeasure(name, value, recipe);
-  if (eggs) return eggs.grams.toLocaleString('de-DE', {maximumFractionDigits:2}) + ' g';
+  if (eggs) return fmt(eggs.pieces);
   if (value === 'Prise') return fmt(factor);
   if (typeof value === 'string' && /^\d+\/\d+$/.test(value)) {
     const [numerator, denominator] = value.split('/').map(Number);
