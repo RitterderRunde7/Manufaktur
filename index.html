@@ -1120,12 +1120,12 @@ function savedCrepeDiameter(settings) {
 }
 
 function crepeControls() {
-  const options = [[27,'WMF-Pfanne'],[33,'Elektrischer Crêpes-Maker']];
+  const options = [[27,'WMF-Pfanne','Devil Crêpe'],[33,'Elektrischer','Crêpe-Maker']];
   return `<div class="controls">${quantityPicker()}</div>
   <fieldset class="stockgare-controls"><legend>Crêpes-Größe</legend>
-    <div class="cake-presets pizza-presets" role="group" aria-label="Crêpes-Größe auswählen">${options.map(([diameter,label]) =>
+    <div class="cake-presets pizza-presets" role="group" aria-label="Crêpes-Größe auswählen">${options.map(([diameter,label,subtitle]) =>
       `<button type="button" class="${diameter === crepeDiameter ? 'active' : ''}" data-crepe-diameter="${diameter}" aria-pressed="${diameter === crepeDiameter}" onclick="setCrepeDiameter(${diameter})">
-        <strong>${label}</strong><small>Ø ${diameter} cm</small>
+        <strong>${label}<br><span style="white-space:nowrap">${subtitle}</span></strong><small>Ø ${diameter} cm</small>
       </button>`
     ).join('')}</div>
   </fieldset>`;
