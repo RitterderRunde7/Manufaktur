@@ -218,8 +218,9 @@ function shoppingFragmentDrawing(icon) {
       const points=cell.map(([px,py])=>[(cx+(px-cx)*1.035).toFixed(3),(cy+(py-cy)*1.035).toFixed(3)].join(',')).join(' ');
       const delay=830+cx*11+cy*1.6+n(5)*110;
       const duration=690+n(6)*190;
-      const dx=-8-n(7)*23;
-      const dy=-11+n(8)*23;
+      // Keep the fragment drift above the bag and away from the adjacent search.
+      const dx=-3-n(7)*9;
+      const dy=-2-n(8)*7;
       const turn=-85+n(9)*170;
       clips.push(`<clipPath id="${id}" clipPathUnits="userSpaceOnUse"><polygon points="${points}"/></clipPath>`);
       pieces.push(`<g class="shopping-fragment" style="--fragment-origin:${cx/24*100}% ${cy/24*100}%;--fragment-delay:${delay.toFixed(0)}ms;--fragment-duration:${duration.toFixed(0)}ms;--fragment-x:${dx.toFixed(2)}px;--fragment-y:${dy.toFixed(2)}px;--fragment-curve-x:${(dx*.27).toFixed(2)}px;--fragment-curve-y:${(dy*.35-2).toFixed(2)}px;--fragment-turn:${turn.toFixed(0)}deg;--fragment-quarter-turn:${(turn*.25).toFixed(0)}deg"><g clip-path="url(#${id})"><use href="#${prefix}-shape" xlink:href="#${prefix}-shape"/></g></g>`);
@@ -244,6 +245,13 @@ function animateShoppingRemoved(recipe,previousCount) {
   // and the new one arrives from above without changing the badge alignment.
   badge.innerHTML=`<span class="shopping-old-digit">${previousCount}</span><span class="shopping-new-digit">${count}</span>`;
   mark.dataset.countTo=String(count);
+  // Eleven o'clock is thirty degrees left of vertical. Adapt the rise to
+  // the available viewport space so the intact icon remains visible.
+  const markBounds=mark.getBoundingClientRect();
+  const viewportTop=window.visualViewport?.offsetTop||0;
+  const rise=Math.max(9,Math.min(19,markBounds.top+markBounds.height/2-viewportTop-9));
+  token.style.setProperty('--food-rise',rise.toFixed(2)+'px');
+  token.style.setProperty('--food-left',(rise/Math.sqrt(3)).toFixed(2)+'px');
   token.innerHTML=shoppingFragmentDrawing(icon);
   mark.append(token);
   shoppingAnimationTarget=mark;
