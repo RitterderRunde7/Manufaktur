@@ -131,7 +131,7 @@ function matchingRecipes(term,category='Alle') {
   const needle=foldSearch(term);
   return recipeTilesInOrder().filter(({d})=>
     (category==='Alle' ? (needle || d.ing.length) : d.cat===category)
-      && foldSearch(d.name+' '+d.cat).includes(needle));
+      && foldSearch(d.name+' '+d.cat+(d.waffleVariants?' Waffeln mit Bananen':'' )).includes(needle));
 }
 function showSuggestions(term) {
   const list=document.querySelector('#suggestions');
@@ -228,7 +228,7 @@ function credits() {
     <button id="footer-theme" type="button" aria-label="${document.documentElement.dataset.theme==='dark'?'Helle Ansicht':'Dunkle Ansicht'}" aria-pressed="${document.documentElement.dataset.theme==='dark'}" onclick="setTheme(document.documentElement.dataset.theme!=='dark')">${ico(document.documentElement.dataset.theme==='dark'?'Mond':'Sonne')}</button></nav></div></footer>`;
 }
 function frontPage(){
-  const count=data.filter(r=>r.ing.length).length;
+  const count=recipeTilesInOrder().filter(({d})=>d.ing.length).length;
   app.className='front';
   app.innerHTML=`<h1 class="sr">Pizza, Brot &amp; mehr von John</h1>
     <div class="ribbon">Pizza, Brot &amp; mehr von John. <button onclick="go('Rezepte')">Alle ${count} Rezepte ${ico('Weiter')}</button></div>
@@ -379,10 +379,11 @@ function bookmarkMenu(i) {
 function renderSavedRecipes() {
   app.innerHTML = `<h1>Merkliste</h1><div class="saved-grid">${savedRecipes.map((entry, index) => {
     const recipe = data.find(item => item.name === entry.name);
+    const presentation=savedRecipePresentation(recipe,entry.settings);
     return `<article class="panel saved-recipe">
       <button class="saved-open" onclick="openSavedRecipe(${index})">
-        <img src="${recipe.pic}" alt="" loading="lazy">
-        <span><strong>${esc(entry.name)}</strong>
+        <img src="${presentation.pic}" alt="" loading="lazy">
+        <span><strong>${esc(presentation.name)}</strong>
         <small>${esc(savedSummary(recipe,entry.settings))}</small></span>
       </button>
       <button class="saved-remove circle" onclick="removeSavedRecipe(${index})" aria-label="${esc(entry.name)} aus Merkliste entfernen">${ico('Zu')}</button>

@@ -308,8 +308,8 @@ const recipePanels=d=>[
 ];
 function coverMarkup(d,readOnly){
   const photo=recipePhoto(d);
-  const title=esc(titleParts(d).title);
-  const line=headlines[d.pic.split('/').pop().split('.')[0]];
+  const title=esc(titleParts(d.waffleVariants ? photo : d).title);
+  const line=headlines[(d.waffleVariants ? photo : d).pic.split('/').pop().split('.')[0]];
   const sections=recipePanels(d), [first]=sections[0];
   const direct=key=>`jumpToSection('${key}')`;
   return `<nav class="crumbs" aria-label="Zurück zur Auswahl">
@@ -359,6 +359,7 @@ function closeChapters(){app.querySelector('.disclose')?.setAttribute('aria-expa
 document.addEventListener('click',e=>{if(!e.target.closest('.sections'))closeChapters()});
 // A saved baked Calzone only changes its own detail view, never the catalogue.
 function recipePhoto(d){
+  if (d.waffleVariants) return waffleVariantData(d,waffleVariant);
   return d.calzone && calzoneMethod==='baked'
     ? {pic:'assets/calzone-ofen.hd.webp',alt:'Im Ofen gebackene Calzone mit Tomatensauce und geschmolzenem Gouda'}
     : d;
@@ -375,7 +376,7 @@ function workStart(d,readOnly){
       <button class="side-photo editorial" onclick="showOriginal()" aria-label="Originalfoto ansehen">
         <img src="${photo.pic}" loading="lazy" alt="${esc(photo.alt||d.name)}"><span class="zoom">${ico('Zoom')}</span>
       </button>
-      <h2>${esc(titleParts(d).title)}</h2><p data-live="summary"></p>
+      <h2>${esc(titleParts(d.waffleVariants ? photo : d).title)}</h2><p data-live="summary"></p>
     </div>
     <div class="work-body">
       <div class="task-switch" role="group" aria-label="Rezeptbereiche">
@@ -779,7 +780,7 @@ function syncSteps(){
 }
 function bindDetailView(){
   const d=data[idx];
-  document.title=titleParts(d).title+' · Pizza, Brot & mehr';
+  document.title=titleParts(d.waffleVariants ? recipePhoto(d) : d).title+' · Pizza, Brot & mehr';
   if(d.ing.length){
     enhanceOptions();
     const temp=app.querySelector('.biga select');
