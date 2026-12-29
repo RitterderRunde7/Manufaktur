@@ -384,6 +384,12 @@ dialog{background:var(--surface);color:var(--ink);border:0;border-radius:24px;ma
 dialog::backdrop{background:#0007;backdrop-filter:blur(8px)}
 html:has(dialog[open]){overflow:hidden}
 #picture{background:transparent}
+/* Opening a preview must not highlight its X as though it had been tabbed to.
+   The dialog itself receives initial focus; keyboard-focused close buttons
+   still have a distinct, ring-free inverted state. */
+#picture:focus,#bookmark-dialog:focus {outline:none}
+dialog .circle.close:focus-visible {outline:none;background:var(--ink);color:var(--surface)}
+
 #picture img{max-height:88dvh;max-width:100%;object-fit:contain}
 .close{position:absolute;right:13px;top:13px}
 #bookmark-dialog{width:410px}

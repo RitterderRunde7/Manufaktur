@@ -16,10 +16,10 @@
         document.documentElement.dataset.theme = 'dark';
     } catch {}
   </script>
-  <link rel="stylesheet" href="studio.css?v=6.2">
+  <link rel="stylesheet" href="studio.css?v=6.3">
   <link rel="stylesheet" href="recipe.css?v=6.0">
   <link rel="preload" href="assets/napoli.webp" as="image" fetchpriority="high">
-  <script defer src="studio.js?v=6.2"></script>
+  <script defer src="studio.js?v=6.3"></script>
   <script defer src="experience.js?v=6.0"></script>
   <script defer src="app.js?v=6.0"></script>
 </head>
@@ -62,11 +62,11 @@
 <main id="app"></main>
 <div id="toast" role="status" aria-live="polite"></div>
 <dialog id="choices" aria-labelledby="choices-title"></dialog>
-<dialog id="picture" aria-label="Foto in voller Größe">
-  <button class="circle close" type="button" aria-label="Bild schließen" onclick="this.closest('dialog').close()" autofocus></button>
+<dialog id="picture" aria-label="Foto in voller Größe" autofocus>
+  <button class="circle close" type="button" aria-label="Bild schließen" onclick="this.closest('dialog').close()"></button>
   <img alt="">
 </dialog>
-<dialog id="bookmark-dialog" aria-labelledby="bookmark-title"></dialog>
+<dialog id="bookmark-dialog" aria-labelledby="bookmark-title" autofocus></dialog>
 <div id="timer-overlay"></div>
 <dialog id="baking-help-dialog" aria-labelledby="baking-help-title">
   <h2 id="baking-help-title"></h2>

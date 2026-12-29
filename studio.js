@@ -577,7 +577,7 @@ function bookmarkMenu(i) {
   const variants = savedRecipes.map((entry,j)=>({entry,j})).filter(({entry})=>entry.name===d.name);
   modal.innerHTML=`<div class="dialog-photo">
       <img alt="" src="${d.pic}">
-      <button autofocus class="close circle" aria-label="Schließen" onclick="this.closest('dialog').close()">${ico('Zu')}</button>
+      <button class="close circle" aria-label="Schließen" onclick="this.closest('dialog').close()">${ico('Zu')}</button>
     </div>
     <div class="dialog-body">
       <p class="eyebrow">${ico('Merkliste')} Merkliste</p>
@@ -621,6 +621,7 @@ function fullPhoto(img) {
   big.src=img.src;
   big.alt=img.alt;
   modal.showModal();
+  modal.focus({preventScroll:true});
 }
 document.querySelector('#picture').addEventListener('click',e=>e.currentTarget.close());
 document.querySelector('#bookmark-dialog').addEventListener('click',e=>{
