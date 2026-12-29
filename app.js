@@ -2303,8 +2303,8 @@ const data=[
       "Das Waffeleisen gut vorheizen, die Flächen dünn einfetten und bei mittlerer Stufe anfangen. Gib den Teig in die Mitte und lass etwas Platz am Rand. Beim Zuklappen verteilt er sich von alleine.",
       "Goldbraun ausbacken. Wenn der Dampf deutlich nachlässt, kannst du vorsichtig reinschauen. Sollen die Waffeln außen knusprig bleiben, leg sie einzeln auf ein Gitter. Auf einem Stapel macht der Dampf sie schnell weich."
     ],
-    "pic": "assets/waffeln-buttermilch.webp",
-    "alt": "Goldbraune Buttermilchwaffeln in Herzform",
+    "pic": "assets/waffeln-buttermilch.webp?v=5.3",
+    "alt": "Goldbraune Buttermilchwaffel aus fünf Herzen, leicht mit Puderzucker bestäubt",
     "hint": ""
   },
   {
