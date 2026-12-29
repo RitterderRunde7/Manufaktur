@@ -24,14 +24,98 @@ function observeInView(node,cb,threshold=.2,cleanups=pageCleanups){
   obs.observe(node);
   cleanups.push(()=>obs.disconnect());
 }
-// Only the landing page uses the studio images and the bread film.
+// Only the landing page uses the studio images and films.
 function artwork(art,priority=false){
   const version=art==='start-herzwaffeln'?'?v=5.4':'';
   return `<span class="product"><img src="assets/${art}.webp${version}" width="1706" height="922" alt="" fetchpriority="${priority?'high':'low'}">${art==='kruste'?
     '<video muted loop playsinline preload="none" poster="assets/kruste.webp" aria-hidden="true" data-movie="assets/kruste.mp4"></video>':''}</span>`;
 }
 const movieToggle=art=>art==='kruste'?`<button class="film-toggle circle play" aria-label="Brotfilm abspielen">${ico('Play')}</button>`:'';
+
+// Play once per document, never on a return from a recipe or a restored detail view.
+const initialView=history.state?.manufaktur;
+let pizzaIntroPending=!initialView ||
+  (initialView.mode==='Start' && initialView.index===-1 && !initialView.scroll);
+function playPizzaIntro(){
+  if (!pizzaIntroPending) return;
+  pizzaIntroPending=false;
+  if (reducedPanelMotion.matches || navigator.connection?.saveData) return;
+  const product=app.querySelector('.napoli .product');
+  if (!product) return;
+
+  // The original photo stays underneath and determines the layout throughout.
+  const layer=document.createElement('span');
+  layer.className='pizza-intro';
+  layer.setAttribute('aria-hidden','true');
+  const video=document.createElement('video');
+  video.muted=true;
+  video.playsInline=true;
+  video.disablePictureInPicture=true;
+  layer.append(video);
+  product.append(layer);
+
+  let timer,started=false,finished=false;
+  function releaseVideo(){
+    video.onplaying=video.onended=video.onerror=null;
+    video.pause();
+    video.removeAttribute('src');
+    video.load();
+  }
+  function remove(){
+    finished=true;
+    clearTimeout(timer);
+    document.removeEventListener('visibilitychange',start);
+    reducedPanelMotion.removeEventListener('change',remove);
+    layer.remove();
+    if (video.parentNode) releaseVideo();
+    const index=pageCleanups.indexOf(remove);
+    if (index>=0) pageCleanups.splice(index,1);
+  }
+  function finish(){
+    if (finished) return;
+    finished=true;
+    layer.classList.add('finished');
+    clearTimeout(timer);
+    timer=setTimeout(remove,230);
+  }
+  // Some mobile browsers block even silent inline playback in low power mode.
+  function fallback(){
+    if (finished || !video.parentNode) return;
+    if (started) return finish();
+    const image=new Image();
+    image.alt='';
+    image.onerror=finish;
+    image.onload=()=>{
+      if (finished) return;
+      clearTimeout(timer);
+      timer=setTimeout(finish,3800);
+    };
+    video.replaceWith(image);
+    releaseVideo();
+    image.src='assets/napoli-lift.webp';
+  }
+  function start(){
+    if (document.hidden || finished) return;
+    document.removeEventListener('visibilitychange',start);
+    timer=setTimeout(finish,10000);
+    video.onplaying=()=>{
+      started=true;
+      video.classList.add('rolling');
+      clearTimeout(timer);
+      timer=setTimeout(finish,7000);
+    };
+    video.onended=finish;
+    video.onerror=fallback;
+    video.src='assets/napoli-lift.mp4';
+    video.play().catch(fallback);
+  }
+  pageCleanups.push(remove);
+  reducedPanelMotion.addEventListener('change',remove);
+  if (document.hidden) document.addEventListener('visibilitychange',start);
+  else start();
+}
 function connectMovies(){
+  playPizzaIntro();
   app.querySelectorAll('.campaign video[data-movie]').forEach(video=>{
     const button=video.closest('.campaign').querySelector('.film-toggle');
     let hold=reducedPanelMotion.matches || navigator.connection?.saveData, visible=false;
