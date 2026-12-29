@@ -5122,14 +5122,13 @@ function removeSavedRecipe(index) {
   const entry = savedRecipes[index];
   if (!entry) return;
   const previousCount=shoppingRecipeCount();
-  const recipe=data.find(item=>item.name===entry.name);
   bakePlanner.removePlansForEntry(entry);
   savedRecipes.splice(index, 1);
   reconcileShoppingChecks(collectShoppingNeeds().purchases);
   persistSavedRecipes();
   playActionSound('remove');
   renderSavedRecipes();
-  animateShoppingRemoved(recipe,previousCount);
+  animateShoppingRemoved(previousCount);
   bakePlanner.refreshReminder();
 }
 

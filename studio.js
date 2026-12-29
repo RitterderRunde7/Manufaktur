@@ -192,72 +192,26 @@ function shoppingAnimationFood(recipe,icon) {
   return token;
 }
 
-// A single drawing is divided into irregular, edge-matched vector fragments.
-// Every fragment contains a literal clipped portion of the recipe outline.
-// There is no separate cloud of generic dots and no duplicate fading icon.
-let shoppingFragmentSequence=0;
-function shoppingFragmentDrawing(icon) {
-  const size=9,step=24/size;
-  const prefix='bag-fragment-'+(++shoppingFragmentSequence);
-  const noise=(x,y,k)=>{const n=Math.sin((x+1)*127.1+(y+1)*311.7+k*74.7)*43758.5453;return n-Math.floor(n)};
-  const vertices=Array.from({length:size+1},(_,y)=>Array.from({length:size+1},(_,x)=>[
-    x*step+(x===0||x===size?0:(noise(x,y,1)-.5)*1.5),
-    y*step+(y===0||y===size?0:(noise(x,y,2)-.5)*1.5)
-  ]));
-  const clips=[],pieces=[];
-  for(let y=0;y<size;y++) for(let x=0;x<size;x++) {
-    const [a,b,c,d]=[vertices[y][x],vertices[y][x+1],vertices[y+1][x+1],vertices[y+1][x]];
-    // Vary the fragment geometry, but share all edges with its neighbours.
-    const cells=noise(x,y,3)<.38?(noise(x,y,4)<.5?[[a,b,c],[a,c,d]]:[[a,b,d],[b,c,d]]):[[a,b,c,d]];
-    cells.forEach((cell,j)=>{
-      const cx=cell.reduce((n,p)=>n+p[0],0)/cell.length;
-      const cy=cell.reduce((n,p)=>n+p[1],0)/cell.length;
-      const n=k=>noise(x,y,k+j*11);
-      const id=prefix+'-'+x+'-'+y+'-'+j;
-      // A subpixel overlap prevents hairline seams in the assembled drawing.
-      const points=cell.map(([px,py])=>[(cx+(px-cx)*1.035).toFixed(3),(cy+(py-cy)*1.035).toFixed(3)].join(',')).join(' ');
-      const delay=830+cx*11+cy*1.6+n(5)*110;
-      const duration=690+n(6)*190;
-      // Keep the fragment drift above the bag and away from the adjacent search.
-      const dx=-3-n(7)*9;
-      const dy=-2-n(8)*7;
-      const turn=-85+n(9)*170;
-      clips.push(`<clipPath id="${id}" clipPathUnits="userSpaceOnUse"><polygon points="${points}"/></clipPath>`);
-      pieces.push(`<g class="shopping-fragment" style="--fragment-origin:${cx/24*100}% ${cy/24*100}%;--fragment-delay:${delay.toFixed(0)}ms;--fragment-duration:${duration.toFixed(0)}ms;--fragment-x:${dx.toFixed(2)}px;--fragment-y:${dy.toFixed(2)}px;--fragment-curve-x:${(dx*.27).toFixed(2)}px;--fragment-curve-y:${(dy*.35-2).toFixed(2)}px;--fragment-turn:${turn.toFixed(0)}deg;--fragment-quarter-turn:${(turn*.25).toFixed(0)}deg"><g clip-path="url(#${id})"><use href="#${prefix}-shape" xlink:href="#${prefix}-shape"/></g></g>`);
-    });
-  }
-  return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><defs><g id="${prefix}-shape"><path d="${shoppingFoodShapes[icon]}"/>${icon==='ganache'?'<ellipse cx="12" cy="10" rx="8" ry="2.2" fill="currentColor" stroke="none"/>':''}</g>${clips.join('')}</defs>${pieces.join('')}</svg>`;
-}
-
-function animateShoppingRemoved(recipe,previousCount) {
+// Removing a recipe only rolls the counter down. On the very last
+// removal, the bag turns over and shakes twice, then returns upright.
+function animateShoppingRemoved(previousCount) {
   clearShoppingAnimation();
   const count=shoppingRecipeCount();
-  const icon=shoppingFoodIcon(recipe);
-  if (count>=previousCount || !icon || !shoppingFoodShapes[icon] ||
-      matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (count>=previousCount || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const mark=shoppingAnimationMark(true);
   if (!mark) return;
-  const token=shoppingAnimationFood(recipe,icon);
   const badge=mark.querySelector('.shopping-count');
   if (!badge) return;
   badge.hidden=false;
-  // Both numbers occupy the same centered grid cell; the old one rolls down
-  // and the new one arrives from above without changing the badge alignment.
   badge.innerHTML=`<span class="shopping-old-digit">${previousCount}</span><span class="shopping-new-digit">${count}</span>`;
   mark.dataset.countTo=String(count);
-  // Eleven o'clock is thirty degrees left of vertical. Adapt the rise to
-  // the available viewport space so the intact icon remains visible.
-  const markBounds=mark.getBoundingClientRect();
-  const viewportTop=window.visualViewport?.offsetTop||0;
-  const rise=Math.max(9,Math.min(19,markBounds.top+markBounds.height/2-viewportTop-9));
-  token.style.setProperty('--food-rise',rise.toFixed(2)+'px');
-  token.style.setProperty('--food-left',(rise/Math.sqrt(3)).toFixed(2)+'px');
-  token.innerHTML=shoppingFragmentDrawing(icon);
-  mark.append(token);
   shoppingAnimationTarget=mark;
   mark.classList.add('shopping-removing');
+  const duration=count===0?2050:850;
   if (count===0) mark.classList.add('shopping-emptying');
-  shoppingAnimationTimer=setTimeout(clearShoppingAnimation,2200);
+  const feedback=mark.closest('.shopping-feedback');
+  if (feedback) feedback.style.animationDuration=duration+'ms';
+  shoppingAnimationTimer=setTimeout(clearShoppingAnimation,duration);
 }
 
 function readPreference(key) {
