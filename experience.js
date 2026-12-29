@@ -199,7 +199,7 @@ function showCollection(){
         <button class="rail-back" aria-label="Vorherige Kategorien">${ico('Zurück')}</button>
         <nav class="categories" aria-label="Kategorien">
           ${recipeCategories.map((c,n)=>`<button type="button" data-category="${c}" aria-pressed="${c===cat}" onclick="selectFamily('${c}')">
-            <img class="mini-art" src="assets/kategorie-${thumbnails[n]}.webp" alt="">
+            <img class="mini-art" src="assets/kategorie-${thumbnails[n]}.webp${['buns','waffeln','erdbeere'].includes(thumbnails[n])?'?v=5.7':''}" alt="">
             ${c}</button>`).join('')}
         </nav>
         <button class="rail-next" aria-label="Weitere Kategorien">${ico('Weiter')}</button>
