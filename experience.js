@@ -174,15 +174,18 @@ function galleryCards(entries,family){
   const cards=items.map(({d,i,caption},position)=>{
     const c=d.cat, title=family?familyNames[c]:titleParts(d).title;
     const goRecipe=`openFeature(${i})`,quantity=matchingRecipes('',c).length;
+    if (!family) return `<article class="feature-card recipe-feature editorial" onclick="if(!event.target.closest('button'))${goRecipe}">
+      <div class="feature-copy"><h2>${esc(title)}</h2><p>${esc(shortFacts(d))}</p></div>
+      <button type="button" class="feature-image" aria-label="${esc(title)} öffnen" onclick="${goRecipe}">
+        <img src="${d.pic}" loading="${Math.abs(position-shelfIndex)<=1?'eager':'lazy'}" alt="">
+      </button></article>`;
     return `<article class="feature-card editorial">
-      <div class="feature-copy"><h2>${esc(title)}</h2><p>${esc(family?caption:shortFacts(d))}</p>
-      <div class="campaign-actions">${family?
-        `<button type="button" class="pill outline" onclick="${goRecipe}">${d.ing.length?'Zum Rezept':'Lesen'}</button>
-         <button type="button" class="pill" onclick="selectFamily('${c}')">${d.ing.length?'Alle '+quantity+' Rezepte':familyLink(c)}</button>`:
-        `${d.ing.length?`<button type="button" class="pill outline" onclick="bookmarkMenu(${i})">Merken</button>`:''}
-          <button type="button" class="pill" onclick="${goRecipe}">${d.ing.length?'Zum Rezept':'Lesen'}</button>`}
+      <div class="feature-copy"><h2>${esc(title)}</h2><p>${esc(caption)}</p>
+      <div class="campaign-actions">
+        <button type="button" class="pill outline" onclick="${goRecipe}">${d.ing.length?'Zum Rezept':'Lesen'}</button>
+        <button type="button" class="pill" onclick="selectFamily('${c}')">${d.ing.length?'Alle '+quantity+' Rezepte':familyLink(c)}</button>
       </div></div>
-      <button type="button" class="feature-image" tabindex="-1" aria-label="${esc(title)} öffnen" onclick="${family?`selectFamily('${c}')`:goRecipe}">
+      <button type="button" class="feature-image" tabindex="-1" aria-label="${esc(title)} öffnen" onclick="selectFamily('${c}')">
         <img src="${d.pic}" loading="${Math.abs(position-shelfIndex)<=1?'eager':'lazy'}" alt="">
       </button></article>`;
   });

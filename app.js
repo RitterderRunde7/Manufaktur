@@ -5065,7 +5065,7 @@ function saveVariant(i, settings) {
   const result = persistSavedRecipes()
     ? 'In der Merkliste gespeichert.'
     : 'In der Merkliste für diese Sitzung gespeichert.';
-  animateShoppingAdded(data[i].cat);
+  animateShoppingAdded(data[i]);
   playActionSound('save');
   bakePlanner.refreshReminder();
   return result;

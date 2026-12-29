@@ -57,15 +57,74 @@ function updateShoppingBadge() {
   });
 }
 
-// Small original, monochrome SVG symbols: one for each cooking category.
+// Small, monochrome food pictograms. Simple contours and a few strong details
+// stay readable at the bag animation's actual 19 px size.
 const shoppingFoodShapes={
-  Pizza:'M12 2a10 10 0 1 1 0 20 10 10 0 1 1 0-20ZM12 5a7 7 0 1 1 0 14 7 7 0 1 1 0-14ZM9 8h.1M15 10h.1M10 15h.1M16 15h.1',
-  Brot:shapes.Brot,
-  Brötchen:shapes.Brötchen,
-  Süßes:'M12 6C9 1 3 3 4 8c-5 1-4 8 1 9 0 5 6 6 7 2 2 4 8 3 8-2 5-2 5-8 0-9 1-5-5-7-8-2ZM8 7l9 9M6 11l7 7M11 5l8 8M7 16l9-10M5 12l6-6M11 18l7-7',
-  Kuchen:shapes.Kuchen,
-  Küche:'M12 2a10 10 0 1 1 0 20 10 10 0 1 1 0-20ZM12 5a7 7 0 1 1 0 14 7 7 0 1 1 0-14ZM8 10c1.9-2.8 6.1 2.8 8 0M8 14c1.9-2.8 6.1 2.8 8 0'
+  pizza:'M12 2a10 10 0 1 1 0 20 10 10 0 1 1 0-20ZM12 5a7 7 0 1 1 0 14 7 7 0 1 1 0-14ZM9 8h.1M15 10h.1M10 15h.1M16 15h.1',
+  calzone:'M2.5 17a9.5 9.5 0 0 1 19 0ZM5 14a7 7 0 0 1 14 0M5.5 10.5l1.7 1M9 7.5l.8 2m4.4-2 .8 2m3.3 2 1.7-1',
+  bread:shapes.Brot,
+  rolls:shapes.Brötchen,
+  waffle:'M12 6C8 1 2.5 3.5 2.5 8.5c0 5 5.5 9.5 9.5 12 4-2.5 9.5-7 9.5-12C21.5 3.5 16 1 12 6ZM6.5 9h11M7.5 13h9M9 6.5v9M15 6.5v9',
+  pancake:'M3 9c0-2.5 4-4.5 9-4.5s9 2 9 4.5-4 4.5-9 4.5S3 11.5 3 9ZM3 9v4c0 2.5 4 4.5 9 4.5s9-2 9-4.5V9M3 13v3.5C3 19 7 21 12 21s9-2 9-4.5V13M10 8l2-1.5L15 8l-2 1.5Z',
+  crepe:'M3 5q8-2 18 2L8 21Z M3 5l8 13M21 7 6 16M5 7l13 0',
+  muffin:'M5 12l2 9h10l2-9M9 13l1 5m5-5-1 5M5 12a3.3 3.3 0 0 1-1-6.3A4 4 0 0 1 10 4a4.5 4.5 0 0 1 7 1.5A3.5 3.5 0 0 1 19 12Z',
+  berliner:'M3 12c0-5 3.8-9 9-9s9 4 9 9-4 9-9 9-9-4-9-9ZM3 12q9 3.2 18 0M7 7h.1m5-1h.1m5 2h.1',
+  ganache:'M3 10h18c-.6 6-4 10-9 10s-8.4-4-9-10ZM3 10c0-2 4-3 9-3s9 1 9 3-4 3-9 3-9-1-9-3ZM8 10q4-2 8 0M14 7l5-4',
+  cake:shapes.Kuchen,
+  cheesecake:'M3 10 15 4q6 0 6 6v10H3ZM3 10h18M3 17h18',
+  mandarin:'M3 10 15 4q6 0 6 6v10H3ZM3 10h18M3 17h18M10 7q2 3 4-1M15 6q2 3 4 1',
+  zupf:'M3 10 15 4q6 0 6 6v10H3ZM3 10h18M3 17h18M8 13h.1M13 15h.1M17 12h.1',
+  strawberry:'M3 10 15 4q6 0 6 6v10H3ZM3 10h18M3 17h18M11 7q-2-2 0-4l2 1 2-1q2 2 0 4l-2 2Z',
+  bienenstich:'M3 7h18v13H3ZM3 12h18M3 16h18M6 4l2 1m3-2 2 1m4 0 2 1',
+  lemoncake:'M3 9 9 5h10l2 4v11H3ZM3 9h18M3 12h18M14 6q3-5 6-2l-1 3',
+  chocolatecake:'M3 9 15 4q6 0 6 5v11H3ZM3 9h18M3 13q3 2 6 0t6 0t6 0M3 17h18',
+  marble:'M3 9 9 5h10l2 4v11H3ZM3 9h18M6 13q5-4 6 1t6 2M8 19q2-4 5-2',
+  antipasti:'M12 2a10 10 0 1 1 0 20 10 10 0 1 1 0-20ZM12 5a7 7 0 1 1 0 14 7 7 0 1 1 0-14ZM8 9q4-2 3 3t-3-3ZM14 13l3-3 1 4-4 2ZM8 15h.1',
+  mincepan:'M3 10a8 7 0 1 0 14 7l5-3-1-2-5 2M3 10a8 7 0 0 1 15 0M7 11h.1m4 3h.1m3-5h.1M7 16q3-3 5-1',
+  udon:'M3 12h18c-1 5-4 8-9 8s-8-3-9-8ZM6 12q-3-4 0-6t3 2 3 4M12 12q-2-3 1-5t3 5M17 10l5-7m-8 7 5-7',
+  tzatziki:'M3 11h18c-1 5-4 9-9 9s-8-4-9-9ZM3 11c0-2.5 4-4 9-4s9 1.5 9 4-4 4-9 4-9-1.5-9-4ZM8 11q4-3 8 0M12 7q1-3 4-3',
+  cucumber:'M3 12h18c-1 5-4 8-9 8s-8-3-9-8ZM7 7a3 3 0 1 1 0 6 3 3 0 1 1 0-6ZM13 5a3 3 0 1 1 0 6 3 3 0 1 1 0-6ZM8 10h.1m5-2h.1m5 4h.1',
+  pesto:'M5 9h14l-1.5 12h-11ZM6 5h12v4H6ZM9 15q1-5 7-4-1 6-6 7m0 0 4-4'
 };
+
+function shoppingFoodIcon(recipe) {
+  if (!recipe || ['Wissen','Setup'].includes(recipe.cat)) return null;
+  if (recipe.calzone) return 'calzone';
+  if (recipe.cat==='Pizza') return 'pizza';
+  if (recipe.cat==='Brot') return 'bread';
+  if (recipe.cat==='Brötchen') return 'rolls';
+  const name=recipe.name;
+  if (recipe.cat==='Süßes') {
+    if (/Waffel/.test(name)) return 'waffle';
+    if (/Crêpe/.test(name)) return 'crepe';
+    if (/^Pfannkuchen/.test(name)) return 'pancake';
+    if (/Muffin/.test(name)) return 'muffin';
+    if (/^Berliner/.test(name)) return 'berliner';
+    if (/Ganache/.test(name)) return 'ganache';
+    return 'pancake';
+  }
+  if (recipe.cat==='Kuchen') {
+    if (/Mandarinen/.test(name)) return 'mandarin';
+    if (/Zupfkuchen/.test(name)) return 'zupf';
+    if (/Erdbeer/.test(name)) return 'strawberry';
+    if (/Bienenstich/.test(name)) return 'bienenstich';
+    if (/Zitronen/.test(name)) return 'lemoncake';
+    if (/Marmorkuchen/.test(name)) return 'marble';
+    if (/Schokokuchen/.test(name)) return 'chocolatecake';
+    if (/Käsekuchen/.test(name)) return 'cheesecake';
+    return 'cake';
+  }
+  if (recipe.cat==='Küche') {
+    if (/Antipasti/.test(name)) return 'antipasti';
+    if (/Hackpfanne/.test(name)) return 'mincepan';
+    if (/Udon/.test(name)) return 'udon';
+    if (/Tzatziki/.test(name)) return 'tzatziki';
+    if (/Gurkensalat/.test(name)) return 'cucumber';
+    if (/Pesto/.test(name)) return 'pesto';
+    return 'antipasti';
+  }
+  return null;
+}
 
 let shoppingAnimationTarget=null, shoppingAnimationTimer=0, shoppingAnimationFrame=0;
 function clearShoppingAnimation() {
@@ -81,9 +140,10 @@ function clearShoppingAnimation() {
   shoppingAnimationTarget=null;
 }
 
-function animateShoppingAdded(category) {
+function animateShoppingAdded(recipe) {
   clearShoppingAnimation();
-  if (!shoppingFoodShapes[category] || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const icon=shoppingFoodIcon(recipe);
+  if (!icon || !shoppingFoodShapes[icon] || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   // Wait until the recipe/bookmark dialog has closed before starting the effect.
   shoppingAnimationFrame=requestAnimationFrame(()=>{
     shoppingAnimationFrame=0;
@@ -106,9 +166,10 @@ function animateShoppingAdded(category) {
     }
     const token=document.createElement('span');
     token.className='shopping-food';
-    token.dataset.category=category;
+    token.dataset.category=recipe.cat;
+    token.dataset.recipeIcon=icon;
     token.setAttribute('aria-hidden','true');
-    token.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${shoppingFoodShapes[category]}"/></svg>`;
+    token.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="${shoppingFoodShapes[icon]}"/>${icon==='ganache'?'<ellipse cx="12" cy="10" rx="8" ry="2.2" fill="currentColor" stroke="none"/>':''}</svg>`;
     mark.append(token);
     shoppingAnimationTarget=mark;
     mark.classList.add('shopping-adding');
@@ -411,10 +472,6 @@ function tiles(entries){
   target.classList.toggle('as-list',galleryView==='list');
   target.innerHTML=entries.map(({d,i},position)=>{
     const {title} = titleParts(d);
-    const saved=savedRecipes.some(entry=>d.name===entry.name);
-    const bookmark= !['Setup','Wissen'].includes(d.cat) ?
-      `<button type="button" class="quick circle" onclick="bookmarkMenu(${i})" aria-label="${esc(d.name)} – Merkliste"
-        aria-haspopup="dialog" data-saved="${saved}">${ico('Merkliste')}</button>` : '';
     return `<article class="tile" data-recipe-index="${i}">
       <button type="button" class="tile-open" onclick="openRecipe(${i})" aria-label="${esc(d.name)}">
         <span class="thumb"><img src="${d.pic}" loading="${position<4?'eager':'lazy'}" decoding="async" alt="${esc(d.alt||'')}"></span>
@@ -422,7 +479,7 @@ function tiles(entries){
           ${cat==='Alle'?`<span class="tile-cat">${esc(d.cat)}</span>`:''}<strong>${esc(title)}</strong>
           <span class="facts">${meta(d)}</span>
         </span>
-      </button>${bookmark}
+      </button>
     </article>`;
   }).join('') || `<div class="empty">${ico('Suche')}<h2>Keine Treffer</h2>
     <button class="primary" onclick="clearFilters()">Alle anzeigen</button></div>`;

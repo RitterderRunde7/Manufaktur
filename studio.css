@@ -634,7 +634,7 @@ button.pill.outline {background:transparent;color:var(--outline);border-color:va
 .quick[data-saved=true] .ico {fill:currentColor}
 .as-list {grid-template-columns:repeat(2,minmax(0,1fr));gap:0 42px}
 .as-list .tile {padding:16px 0;border-bottom:1px solid var(--border)}
-.as-list .tile-open {flex-direction:row;align-items:center;padding-right:44px}
+.as-list .tile-open {flex-direction:row;align-items:center}
 .as-list .thumb {width:25%;aspect-ratio:1.06;border-radius:14px}
 .as-list .label {padding:0 0 0 18px}
 .as-list strong {font-size:20px}
