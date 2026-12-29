@@ -27,8 +27,8 @@ function observeInView(node,cb,threshold=.2,cleanups=pageCleanups){
 // Only the landing page uses the studio images and films.
 function artwork(art,priority=false){
   const pizza=art==='napoli';
-  const version=pizza?'?v=6.7':art==='start-herzwaffeln'?'?v=5.4':'';
-  return `<span class="product"><img src="assets/${art}.webp${version}" width="${pizza?848:1706}" height="${pizza?478:922}" alt="" fetchpriority="${priority?'high':'low'}">${art==='kruste'?
+  const version=pizza?'?v=6.8':art==='start-herzwaffeln'?'?v=5.4':'';
+  return `<span class="product"><img src="assets/${art}.webp${version}" width="${pizza?1696:1706}" height="${pizza?956:922}" alt="" fetchpriority="${priority?'high':'low'}">${art==='kruste'?
     '<video muted loop playsinline preload="none" poster="assets/kruste.webp" aria-hidden="true" data-movie="assets/kruste.mp4"></video>':''}</span>`;
 }
 const movieToggle=art=>art==='kruste'?`<button class="film-toggle circle play" aria-label="Brotfilm abspielen">${ico('Play')}</button>`:'';
@@ -93,7 +93,7 @@ function playPizzaIntro(){
     };
     video.replaceWith(image);
     releaseVideo();
-    image.src='assets/napoli-lift.webp?v=6.7';
+    image.src='assets/napoli-lift.webp?v=6.8';
   }
   function start(){
     if (document.hidden || finished) return;
@@ -107,7 +107,7 @@ function playPizzaIntro(){
     };
     video.onended=finish;
     video.onerror=fallback;
-    video.src='assets/napoli-lift.mp4?v=6.7';
+    video.src='assets/napoli-lift.mp4?v=6.8';
     video.play().catch(fallback);
   }
   pageCleanups.push(remove);
