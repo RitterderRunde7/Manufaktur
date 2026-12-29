@@ -450,52 +450,54 @@ body:has(main.detail) #masthead {position:relative}
   85% {transform:rotate(3deg)}
 }
 @keyframes shopping-count-pop {0%,100% {transform:scale(1)} 48% {transform:scale(1.23)}}
-/* Reverse motion: lift the exact recipe out of the bag, then scatter it
-   as small monochrome ash fragments. Count rolls down instead of popping. */
+/* The whole icon is already made of interlocking pieces during its flight.
+   They remain joined until the edge begins to crumble, then drift individually. */
 .shopping-removing .shopping-food {
-  animation:shopping-food-rise 1.25s cubic-bezier(.22,.7,.25,1) both;
+  animation:shopping-food-rise 1.12s linear both;
 }
-.shopping-removing .shopping-food svg {animation:shopping-food-ash .8s ease .39s both}
+.shopping-removing .shopping-food svg {display:block;overflow:visible}
+.shopping-fragment {
+  transform-box:view-box;
+  transform-origin:var(--fragment-origin);
+  animation:shopping-fragment-drift var(--fragment-duration) linear var(--fragment-delay) both;
+}
 .shopping-removing>.ico {
-  transform-origin:50% 70%;animation:shopping-bag-release .46s ease both;
+  transform-origin:50% 70%;animation:shopping-bag-release .72s ease both;
 }
 .shopping-removing.shopping-emptying>.ico {
-  animation:shopping-bag-release .46s ease both,shopping-bag-empty .42s cubic-bezier(.22,.8,.25,1) .48s both;
+  animation:shopping-bag-release .72s ease both,shopping-bag-empty .54s cubic-bezier(.22,.8,.25,1) .85s both;
 }
 .shopping-removing .shopping-count {overflow:hidden;isolation:isolate}
 .shopping-removing .shopping-count>span {grid-area:1/1;white-space:nowrap;line-height:1}
-.shopping-old-digit {animation:shopping-number-out .32s cubic-bezier(.4,0,.2,1) .18s both}
-.shopping-new-digit {animation:shopping-number-in .32s cubic-bezier(.4,0,.2,1) .18s both}
-.shopping-emptying .shopping-count {animation:shopping-count-vanish .34s cubic-bezier(.22,.7,.25,1) .66s both}
-.shopping-ash {position:absolute;inset:0;pointer-events:none}
-.shopping-ash i {
-  position:absolute;border-radius:35%;background:currentColor;opacity:0;
-  animation:shopping-ash-drift .67s cubic-bezier(.15,.55,.3,1) var(--ash-delay) both;
-}
+.shopping-old-digit {animation:shopping-number-out .42s cubic-bezier(.4,0,.2,1) .26s both}
+.shopping-new-digit {animation:shopping-number-in .42s cubic-bezier(.4,0,.2,1) .26s both}
+.shopping-emptying .shopping-count {animation:shopping-count-vanish .38s cubic-bezier(.22,.7,.25,1) .91s both}
 @keyframes shopping-food-rise {
-  0% {transform:translate(0,9px) scale(.15);opacity:0}
-  13% {opacity:1}
-  25% {transform:translate(-3px,-6px) scale(.84)}
-  39%,100% {transform:translate(-23px,-7px) rotate(-13deg) scale(1.05);opacity:1}
+  0% {transform:translate(0,8px) rotate(0) scale(.28);opacity:0}
+  10% {transform:translate(0,7px) rotate(0) scale(.32);opacity:.2}
+  20% {transform:translate(-1px,4px) rotate(-1deg) scale(.48);opacity:.7}
+  30% {transform:translate(-2.8px,-.8px) rotate(-3deg) scale(.68);opacity:1}
+  40% {transform:translate(-5.6px,-5.7px) rotate(-5deg) scale(.85);opacity:1}
+  50% {transform:translate(-9px,-9px) rotate(-7deg) scale(.97);opacity:1}
+  60% {transform:translate(-13px,-10.6px) rotate(-9deg) scale(1.02);opacity:1}
+  70% {transform:translate(-17.7px,-10.5px) rotate(-10deg) scale(1.045);opacity:1}
+  80% {transform:translate(-22.2px,-9.6px) rotate(-11deg) scale(1.055);opacity:1}
+  90% {transform:translate(-25.8px,-8.6px) rotate(-12deg) scale(1.06);opacity:1}
+  100% {transform:translate(-27.8px,-8px) rotate(-12deg) scale(1.06);opacity:1}
 }
-@keyframes shopping-food-ash {
-  0%,12% {opacity:1}
-  38% {opacity:.55}
-  65%,100% {opacity:0}
-}
-@keyframes shopping-ash-drift {
-  0% {opacity:0;transform:translate(0,0) scale(.75)}
-  14% {opacity:.82}
-  54% {opacity:.46}
-  100% {opacity:0;transform:translate(var(--ash-x),var(--ash-y)) rotate(var(--ash-turn)) scale(.18)}
+@keyframes shopping-fragment-drift {
+  0% {opacity:1;transform:translate(0,0) rotate(0) scale(1)}
+  15% {opacity:1;transform:translate(-.6px,-.4px) rotate(2deg) scale(.98)}
+  43% {opacity:.88;transform:translate(var(--fragment-curve-x),var(--fragment-curve-y)) rotate(var(--fragment-quarter-turn)) scale(.78)}
+  100% {opacity:0;transform:translate(var(--fragment-x),var(--fragment-y)) rotate(var(--fragment-turn)) scale(.12)}
 }
 @keyframes shopping-number-out {0% {transform:translateY(0);opacity:1} 100% {transform:translateY(125%);opacity:0}}
 @keyframes shopping-number-in {0% {transform:translateY(-125%);opacity:0} 100% {transform:translateY(0);opacity:1}}
 @keyframes shopping-count-vanish {0% {transform:scale(1);opacity:1} 100% {transform:scale(.35);opacity:0}}
 @keyframes shopping-bag-release {
   0%,100% {transform:rotate(0) scale(1)}
-  30% {transform:rotate(8deg) scale(1.04,.94)}
-  65% {transform:rotate(-5deg) scale(.98,1.04)}
+  30% {transform:rotate(5deg) scale(1.025,.97)}
+  65% {transform:rotate(-3deg) scale(.99,1.025)}
 }
 @keyframes shopping-bag-empty {
   0%,100% {transform:scale(1)}
@@ -507,12 +509,12 @@ body:has(main.detail) #masthead {position:relative}
   display:grid;place-items:center;border-radius:50%;background:var(--glass);color:var(--ink);
   box-shadow:0 3px 15px #0002;border:1px solid var(--border);backdrop-filter:blur(16px);
   animation:shopping-feedback-life 1.05s ease both}
-.shopping-feedback-removing {animation-duration:1.39s}
+.shopping-feedback-removing {animation-duration:2.2s}
 .shopping-feedback .shopping-mark>.ico {width:20px;height:20px;stroke-width:1.55}
 @keyframes shopping-feedback-life {0%,100% {opacity:0} 11%,84% {opacity:1}}
 @media (prefers-reduced-motion:reduce) {
   .shopping-adding .shopping-food,.shopping-adding>.ico,.shopping-adding .shopping-count,.shopping-feedback {animation:none!important}
-  .shopping-removing .shopping-food,.shopping-removing>.ico,.shopping-removing .shopping-count,.shopping-removing .shopping-count>span,.shopping-ash i {animation:none!important}
+  .shopping-removing .shopping-food,.shopping-removing>.ico,.shopping-removing .shopping-count,.shopping-removing .shopping-count>span,.shopping-fragment {animation:none!important}
   .shopping-food,.shopping-feedback {display:none!important}
 }
 #expand-menu .ico {width:21px;height:21px}

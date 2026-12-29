@@ -192,6 +192,42 @@ function shoppingAnimationFood(recipe,icon) {
   return token;
 }
 
+// A single drawing is divided into irregular, edge-matched vector fragments.
+// Every fragment contains a literal clipped portion of the recipe outline.
+// There is no separate cloud of generic dots and no duplicate fading icon.
+let shoppingFragmentSequence=0;
+function shoppingFragmentDrawing(icon) {
+  const size=9,step=24/size;
+  const prefix='bag-fragment-'+(++shoppingFragmentSequence);
+  const noise=(x,y,k)=>{const n=Math.sin((x+1)*127.1+(y+1)*311.7+k*74.7)*43758.5453;return n-Math.floor(n)};
+  const vertices=Array.from({length:size+1},(_,y)=>Array.from({length:size+1},(_,x)=>[
+    x*step+(x===0||x===size?0:(noise(x,y,1)-.5)*1.5),
+    y*step+(y===0||y===size?0:(noise(x,y,2)-.5)*1.5)
+  ]));
+  const clips=[],pieces=[];
+  for(let y=0;y<size;y++) for(let x=0;x<size;x++) {
+    const [a,b,c,d]=[vertices[y][x],vertices[y][x+1],vertices[y+1][x+1],vertices[y+1][x]];
+    // Vary the fragment geometry, but share all edges with its neighbours.
+    const cells=noise(x,y,3)<.38?(noise(x,y,4)<.5?[[a,b,c],[a,c,d]]:[[a,b,d],[b,c,d]]):[[a,b,c,d]];
+    cells.forEach((cell,j)=>{
+      const cx=cell.reduce((n,p)=>n+p[0],0)/cell.length;
+      const cy=cell.reduce((n,p)=>n+p[1],0)/cell.length;
+      const n=k=>noise(x,y,k+j*11);
+      const id=prefix+'-'+x+'-'+y+'-'+j;
+      // A subpixel overlap prevents hairline seams in the assembled drawing.
+      const points=cell.map(([px,py])=>[(cx+(px-cx)*1.035).toFixed(3),(cy+(py-cy)*1.035).toFixed(3)].join(',')).join(' ');
+      const delay=830+cx*11+cy*1.6+n(5)*110;
+      const duration=690+n(6)*190;
+      const dx=-8-n(7)*23;
+      const dy=-11+n(8)*23;
+      const turn=-85+n(9)*170;
+      clips.push(`<clipPath id="${id}" clipPathUnits="userSpaceOnUse"><polygon points="${points}"/></clipPath>`);
+      pieces.push(`<g class="shopping-fragment" style="--fragment-origin:${cx/24*100}% ${cy/24*100}%;--fragment-delay:${delay.toFixed(0)}ms;--fragment-duration:${duration.toFixed(0)}ms;--fragment-x:${dx.toFixed(2)}px;--fragment-y:${dy.toFixed(2)}px;--fragment-curve-x:${(dx*.27).toFixed(2)}px;--fragment-curve-y:${(dy*.35-2).toFixed(2)}px;--fragment-turn:${turn.toFixed(0)}deg;--fragment-quarter-turn:${(turn*.25).toFixed(0)}deg"><g clip-path="url(#${id})"><use href="#${prefix}-shape" xlink:href="#${prefix}-shape"/></g></g>`);
+    });
+  }
+  return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><defs><g id="${prefix}-shape"><path d="${shoppingFoodShapes[icon]}"/>${icon==='ganache'?'<ellipse cx="12" cy="10" rx="8" ry="2.2" fill="currentColor" stroke="none"/>':''}</g>${clips.join('')}</defs>${pieces.join('')}</svg>`;
+}
+
 function animateShoppingRemoved(recipe,previousCount) {
   clearShoppingAnimation();
   const count=shoppingRecipeCount();
@@ -208,34 +244,12 @@ function animateShoppingRemoved(recipe,previousCount) {
   // and the new one arrives from above without changing the badge alignment.
   badge.innerHTML=`<span class="shopping-old-digit">${previousCount}</span><span class="shopping-new-digit">${count}</span>`;
   mark.dataset.countTo=String(count);
+  token.innerHTML=shoppingFragmentDrawing(icon);
   mark.append(token);
-  // Sample the actual drawing's strokes, so the dust starts in the shape
-  // of the removed food rather than a generic burst from the bag.
-  const path=token.querySelector('path');
-  const dust=document.createElement('span');
-  dust.className='shopping-ash';
-  let length=0;
-  try {length=path.getTotalLength();} catch {}
-  for (let i=0;i<48;i++) {
-    const point=length?path.getPointAtLength(length*(i+.5)/48):{x:12+Math.sin(i)*7,y:12+Math.cos(i)*7};
-    const grain=document.createElement('i');
-    const rand=(n)=>((Math.sin((i+1)*n)*43758.5453)%1+1)%1;
-    const size=.7+rand(7.31)*1.3;
-    grain.style.left=(point.x/24*19)+'px';
-    grain.style.top=(point.y/24*19)+'px';
-    grain.style.width=size+'px';
-    grain.style.height=(size*(.6+rand(9.71)*.65))+'px';
-    grain.style.setProperty('--ash-x',(-5-rand(2.17)*29)+'px');
-    grain.style.setProperty('--ash-y',(-9+rand(3.41)*27)+'px');
-    grain.style.setProperty('--ash-turn',(-90+rand(8.13)*180)+'deg');
-    grain.style.setProperty('--ash-delay',(480+rand(4.09)*95)+'ms');
-    dust.append(grain);
-  }
-  token.append(dust);
   shoppingAnimationTarget=mark;
   mark.classList.add('shopping-removing');
   if (count===0) mark.classList.add('shopping-emptying');
-  shoppingAnimationTimer=setTimeout(clearShoppingAnimation,1390);
+  shoppingAnimationTimer=setTimeout(clearShoppingAnimation,2200);
 }
 
 function readPreference(key) {
