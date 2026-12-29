@@ -5034,6 +5034,7 @@ function readSavedRecipes() {
 }
 
 function persistSavedRecipes() {
+  updateShoppingBadge();
   try {
     localStorage.setItem('sandbox:' + savedRecipesKey, JSON.stringify(savedRecipes));
     return true;
@@ -5055,13 +5056,16 @@ function saveVariant(i, settings) {
     settings: data[i].bakeTimes && !data[i].loaf && name === entry.name && settings
       ? {...settings, cakePan: settings.cakePan || 'glass'} : settings
   });
-  if (!savedRecipes.some(saved => identity(saved) === identity(entry))) {
-    savedRecipes.unshift(entry);
-    reconcileShoppingChecks(collectShoppingNeeds().purchases);
+  if (savedRecipes.some(saved => identity(saved) === identity(entry))) {
+    updateShoppingBadge();
+    return 'Diese Variante ist bereits in der Merkliste.';
   }
+  savedRecipes.unshift(entry);
+  reconcileShoppingChecks(collectShoppingNeeds().purchases);
   const result = persistSavedRecipes()
     ? 'In der Merkliste gespeichert.'
     : 'In der Merkliste für diese Sitzung gespeichert.';
+  animateShoppingAdded(data[i].cat);
   playActionSound('save');
   bakePlanner.refreshReminder();
   return result;
@@ -8138,3 +8142,4 @@ else {
   writeRecipeHistory();
 }
 connectFooter();
+updateShoppingBadge();

@@ -34,6 +34,88 @@ function ico(name) {
     <path d="${shapes[name] || shapes.Brot}"/></svg>`;
 }
 
+// Shopping badge counts saved recipe variants, never the number of ingredient lines.
+function shoppingMark() {
+  return `<span class="shopping-mark" aria-hidden="true">${ico('Zutaten')}<span class="shopping-count" hidden></span></span>`;
+}
+
+function shoppingRecipeCount() {
+  return savedRecipes.filter(({name}) => data.some(recipe =>
+    recipe.name===name && recipe.ing.length && !['Wissen','Setup'].includes(recipe.cat))).length;
+}
+
+function updateShoppingBadge() {
+  const count=shoppingRecipeCount();
+  const button=document.querySelector('#open-shopping');
+  if (!button) return;
+  const label=count===1?'1 gespeichertes Rezept':count+' gespeicherte Rezepte';
+  button.setAttribute('aria-label','Einkaufsliste, '+label);
+  button.title='Einkaufsliste · '+label;
+  document.querySelectorAll('.shopping-count').forEach(badge=>{
+    badge.hidden=count===0;
+    badge.textContent=String(count);
+  });
+}
+
+// Small original, monochrome SVG symbols: one for each cooking category.
+const shoppingFoodShapes={
+  Pizza:'M12 2a10 10 0 1 1 0 20 10 10 0 1 1 0-20ZM12 5a7 7 0 1 1 0 14 7 7 0 1 1 0-14ZM9 8h.1M15 10h.1M10 15h.1M16 15h.1',
+  Brot:shapes.Brot,
+  Brötchen:shapes.Brötchen,
+  Süßes:'M12 6C9 1 3 3 4 8c-5 1-4 8 1 9 0 5 6 6 7 2 2 4 8 3 8-2 5-2 5-8 0-9 1-5-5-7-8-2ZM8 7l9 9M6 11l7 7M11 5l8 8M7 16l9-10M5 12l6-6M11 18l7-7',
+  Kuchen:shapes.Kuchen,
+  Küche:'M12 2a10 10 0 1 1 0 20 10 10 0 1 1 0-20ZM12 5a7 7 0 1 1 0 14 7 7 0 1 1 0-14ZM8 10c1.9-2.8 6.1 2.8 8 0M8 14c1.9-2.8 6.1 2.8 8 0'
+};
+
+let shoppingAnimationTarget=null, shoppingAnimationTimer=0, shoppingAnimationFrame=0;
+function clearShoppingAnimation() {
+  if (shoppingAnimationFrame) cancelAnimationFrame(shoppingAnimationFrame);
+  shoppingAnimationFrame=0;
+  clearTimeout(shoppingAnimationTimer);
+  const mark=shoppingAnimationTarget;
+  if (mark) {
+    mark.classList.remove('shopping-adding');
+    mark.querySelector('.shopping-food')?.remove();
+    mark.closest('.shopping-feedback')?.remove();
+  }
+  shoppingAnimationTarget=null;
+}
+
+function animateShoppingAdded(category) {
+  clearShoppingAnimation();
+  if (!shoppingFoodShapes[category] || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  // Wait until the recipe/bookmark dialog has closed before starting the effect.
+  shoppingAnimationFrame=requestAnimationFrame(()=>{
+    shoppingAnimationFrame=0;
+    const button=document.querySelector('#open-shopping');
+    if (!button) return;
+    const bounds=button.getBoundingClientRect();
+    let mark=button.querySelector('.shopping-mark');
+    if (!mark) return;
+    // The recipe header scrolls out of view. Briefly echo the same bag in its usual
+    // top-right position without moving the page or changing the recipe navigation.
+    if (bounds.bottom <= 12 || bounds.top >= window.innerHeight || bounds.top < -8) {
+      const feedback=document.createElement('div');
+      feedback.className='shopping-feedback';
+      feedback.setAttribute('aria-hidden','true');
+      feedback.style.left=Math.max(26,Math.min(window.innerWidth-26,bounds.left+bounds.width/2))+'px';
+      feedback.innerHTML=shoppingMark();
+      document.body.append(feedback);
+      mark=feedback.querySelector('.shopping-mark');
+      updateShoppingBadge();
+    }
+    const token=document.createElement('span');
+    token.className='shopping-food';
+    token.dataset.category=category;
+    token.setAttribute('aria-hidden','true');
+    token.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${shoppingFoodShapes[category]}"/></svg>`;
+    mark.append(token);
+    shoppingAnimationTarget=mark;
+    mark.classList.add('shopping-adding');
+    shoppingAnimationTimer=setTimeout(clearShoppingAnimation,1050);
+  });
+}
+
 function readPreference(key) {
   try { return localStorage.getItem('sandbox:' + key); } catch { return null; }
 }
@@ -148,7 +230,7 @@ function showSuggestions(term) {
 }
 document.querySelector('#timer-new').innerHTML = ico('Timer')+' Timer einstellen';
 document.querySelector('#find-recipe').innerHTML = ico('Suche');
-document.querySelector('#open-shopping').innerHTML = ico('Zutaten');
+document.querySelector('#open-shopping').innerHTML = shoppingMark();
 document.querySelector('#expand-menu').innerHTML = ico('Menü');
 document.querySelector('.magnifier').innerHTML = ico('Suche');
 document.querySelector('#picture button').innerHTML = ico('Zu');
