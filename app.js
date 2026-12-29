@@ -3753,7 +3753,7 @@ data.push({
     [
       "Eier (g)",
       300,
-      "Ohne Schale verquirlen und abwiegen. Ein Ei M ergibt etwa 50 g.",
+      "Verquirlt, ohne Schale.",
       "Zitronen-Rührteig"
     ],
     [
@@ -6200,7 +6200,33 @@ function hydrationPanel(d){let opts=d.name==="Berliner Ofen - 2h30m"?[40,45,50,5
 
 function adjusted(d,{chocolate,filling,saladDressing,oilChoice,hydration,briocheVariant}){let a=(briocheVariantData(d,briocheVariant)?.ing || d.ing).map(i=>i.slice());if(d.loaf&&chocolate==='milk')a.find(row=>row[0]==='Zartbitterkuvertüre (g)')[0]='Vollmilchkuvertüre (g)';if(d.ganache){let [x,y]=ganacheRatio(chocolate);a[0][0]=({dark:"Zartbitterschokolade (g)",milk:"Vollmilchschokolade (g)",white:"Weiße Schokolade (g)"})[chocolate];a[0][1]=d.g*x/(x+y);a[1][1]=d.g*y/(x+y)}if(d.filling)a.find(i=>i[0]==="Rosinen")[0]=recipeFilling(filling).ingredient;if(d.salad&&saladDressing==="modern"){a[1][1]=5;a[2][0]="Balsamico - Condimento Bianco"}if(!d.oilCfg)return a;let [base,ratio,original,label]=d.oilCfg;let flour=a.reduce((t,i)=>t+(/mehl/i.test(i[0])&&typeof i[1]==="number"?i[1]:0),0),water=a.filter(i=>/^(Wasser|Milch) \(in ml\)/.test(i[0])&&!/^Für/.test(i[3])),enabled=hasOilChoice(d)&&(oilChoice==="Ja"||(oilChoice==="Original Rezept"&&original)),multi=water.length===2,phaseFlour=multi?a.filter(i=>/mehl/i.test(i[0])&&i[3]===water[1][3]).reduce((t,i)=>t+i[1],0):flour;let oil=enabled*ratio*(multi?phaseFlour:flour);let existing=a.find(i=>/^(Olivenöl|Rapsöl|Öl) \(in ml\)/.test(i[0]));if(existing)existing[1]=oil;else if(ratio>0){let at=a.indexOf(water[water.length-1]);a.splice(at+1,0,[label+" (in ml)",oil,"",water[water.length-1][3]])}let total=hydration==="Original Rezept"?(base===null?water.reduce((t,i)=>t+i[1],0):flour*base):flour*Number(hydration)/100;if(multi){if(d.name==="Pizza Biga (24h)"){water[0][1]=hydration==="Original Rezept"?flour*.5*(220/485):total*.32352941176470584;water[1][1]=total-water[0][1]-oil}else if(d.name==="Berliner Pfannkuchen (3h45m)"){water[0][1]=hydration==="Original Rezept"?water[0][1]:total*.5;water[1][1]=total-water[0][1]-oil}else{water[0][1]=flour*.7*.28573;water[1][1]=total-water[0][1]-oil}}else if(water.length)water[0][1]=total-oil;if(d.name==="Sauerteigbrot (12-20h)"){let auto=a.find(i=>i[0]==="Autolyse (g)");auto[1]=flour+water[0][1];a.find(i=>i[0]==="Kerne und Saaten")[1]=(auto[1]+a.find(i=>/^Anstellgut/.test(i[0]))[1])*.125}if(d.name==="Sauerteigbrot (15h)"){a.find(i=>i[0]==="Sauerteigansatz (g)")[1]=a.filter(i=>i[3]==="Sauerteigansatz").reduce((sum,i)=>sum+i[1],0);a.find(i=>i[0]==="Kerne und Saaten")[1]=(flour+total+a.find(i=>/^Anstellgut/.test(i[0]))[1])*.125;}return a;}
 
-function ingredientFmt(n,v){let digits=/pfeffer/i.test(n)?3:/hefe/i.test(n)?2:/salz|öl|backpulver|eier|eigelb|gemüsebrühepulver/i.test(n)?1:0;return v.toLocaleString('de-DE',{minimumFractionDigits:/hefe/i.test(n)?2:0,maximumFractionDigits:digits});}
+// Keep recipe proportions exact internally; round only the quantities used in the kitchen.
+function ingredientDigits(name, recipe) {
+  if (/hefe/i.test(name)) return 1;
+  // In savoury dishes tiny seasoning quantities matter; baking salt uses whole grams.
+  if (recipe?.cat === 'Küche') {
+    if (/pfeffer/i.test(name)) return 3;
+    if (/salz|gemüsebrühepulver/i.test(name)) return recipe.pesto ? 2 : 1;
+    if (recipe.pesto && /knoblauch/i.test(name)) return 2;
+  }
+  return 0;
+}
+
+function roundIngredient(value, digits = 0) {
+  // Avoid binary floating-point residue around exact half-way values.
+  const scale = 10 ** digits;
+  return Math.round(Number((value * scale).toPrecision(14))) / scale;
+}
+
+function kitchenIngredientValue(name, value, recipe) {
+  return roundIngredient(value, ingredientDigits(name, recipe));
+}
+
+function ingredientFmt(name, value, recipe) {
+  return kitchenIngredientValue(name, value, recipe).toLocaleString('de-DE', {
+    maximumFractionDigits: ingredientDigits(name, recipe)
+  });
+}
 
 function recipeFactor(recipe, settings) {
   const {qty, weight, paniniWeight} = settings;
@@ -6250,11 +6276,8 @@ const eggGramsPerPiece = 50;
 function eggAmount(name, value) {
   if (typeof value !== 'number' || !/^Eier(?: \((?:in )?g\))?$/.test(name)) return null;
   const grams = name === 'Eier' ? value * eggGramsPerPiece : value;
-  const pieces = grams / eggGramsPerPiece;
-  // Keep the dough proportions exact, including partial eggs after scaling.
-  // Glazes continue to use complete egg batches in scaledIngredients.
-  const fractional = Math.abs(pieces - Math.round(pieces)) > 1e-8;
-  return {grams, pieces, hint: '1 Ei Größe M ≈ 50 g (ohne Schale)' + (fractional ? ' · Bei Bruchteilen verquirlen und anteilig verwenden.' : '')};
+  const pieces = roundIngredient(grams / eggGramsPerPiece);
+  return {grams, pieces, hint: '1 Ei Größe M ≈ 50 g (ohne Schale)'};
 }
 
 // Shared quantity metadata: preserve every explicitly defined unit, and resolve
@@ -6287,11 +6310,9 @@ function recipeIngredientAmount(name, value, recipe, factor, eggs) {
     return fmt(numerator / denominator * factor);
   }
   if (typeof value !== 'number') return esc(value ?? 'nach Bedarf');
-  if (unit === 'Stück' || recipe.pesto || recipe.salad) return fmt(value);
-  if (recipe.udon) return value.toLocaleString('de-DE');
-  if (recipe.bakeTimes) return value.toLocaleString('de-DE',{maximumFractionDigits:value < 10 ? 2 : 1});
-  if (recipe.name === 'Pizza Pan Amerikanisch (4h30m)' && name === 'Honig (in ml)') return value.toLocaleString('de-DE',{maximumFractionDigits:1});
-  return ingredientFmt(name,value);
+  if (unit === 'Stück' && !/^Eigelb$/i.test(ingredientMeasure(name, value, recipe).name) &&
+      recipe.cat !== 'Kuchen' && recipe.cat !== 'Süßes') return fmt(value);
+  return ingredientFmt(name, value, recipe);
 }
 
 function amounts() {
@@ -6317,6 +6338,8 @@ function amounts() {
 }
 
 function shoppingIngredient({name, value, note}, factor, recipe) {
+  const eggs = eggAmount(name, value);
+  const explicitFraction = typeof value === 'string' && /^\d+\/\d+$/.test(value);
   const measure = ingredientMeasure(name, value, recipe);
   name = measure.name;
   let unit = measure.unit;
@@ -6334,9 +6357,14 @@ function shoppingIngredient({name, value, note}, factor, recipe) {
     return {
       name: 'Eier Größe M',
       unit: 'Stück',
-      value: name === 'Eier' && unit === 'g' && typeof value === 'number' ? value / eggGramsPerPiece : value,
+      value: eggs ? eggs.pieces : typeof value === 'number' ? roundIngredient(value) : value,
       note: name === 'Eigelb' ? 'Davon wird nur das Eigelb verwendet.' : unit === 'g' ? '' : note
     };
+  }
+  if (typeof value === 'number' && unit !== 'Prisen' &&
+      (unit !== 'Stück' || recipe.cat === 'Kuchen' || recipe.cat === 'Süßes') &&
+      !explicitFraction) {
+    value = kitchenIngredientValue(name, value, recipe);
   }
   return {name, unit, value, note};
 }
@@ -6351,8 +6379,8 @@ function shoppingWholeAmount(value) {
 
 function shoppingAmount(value, unit) {
   if (typeof value !== 'number') return value ?? 'nach Bedarf';
-  const amount = shoppingWholeAmount(value);
-  return amount.toLocaleString('de-DE') + ' ' + (unit === 'Prisen' && amount === 1 ? 'Prise' : unit);
+  const amount = unit === 'Stück' || unit === 'Prisen' ? shoppingWholeAmount(value) : value;
+  return amount.toLocaleString('de-DE', {maximumFractionDigits: 3}) + ' ' + (unit === 'Prisen' && amount === 1 ? 'Prise' : unit);
 }
 
 function shoppingRow(name, amount, note = '') {
@@ -6446,10 +6474,10 @@ function shoppingPurchaseIngredient(ingredient, original, recipe) {
   if (name.startsWith('Sojasauce Kikkoman 150ml')) name = 'Sojasauce Kikkoman';
   if (recipe.salad && name !== 'Zucker' && name !== 'Salatgurke' && typeof value === 'number' && unit === 'g') unit = 'ml';
   if (name === 'Bio-Zitrone') unit = 'Stück';
-  if (name === 'Olivenöl' && unit === 'g') {value /= 0.92; unit = 'ml';}
-  if (name === 'Honig' && unit === 'ml') {value *= 1.4; unit = 'g';}
-  if (name === 'Butter' && unit === 'ml') {value *= 0.91; unit = 'g';}
-  if (name === 'Marmelade' && unit === 'ml') {value *= 1.3; unit = 'g';}
+  if (name === 'Olivenöl' && unit === 'g') {value = roundIngredient(value / 0.92); unit = 'ml';}
+  if (name === 'Honig' && unit === 'ml') {value = roundIngredient(value * 1.4); unit = 'g';}
+  if (name === 'Butter' && unit === 'ml') {value = roundIngredient(value * 0.91); unit = 'g';}
+  if (name === 'Marmelade' && unit === 'ml') {value = roundIngredient(value * 1.3); unit = 'g';}
   return {name, unit, value};
 }
 
@@ -6467,7 +6495,7 @@ function addShoppingTotal(totals, {name, unit, value}) {
 function shoppingNeed(total) {
   const amounts = [...total.quantities].map(([unit, value]) => {
     const amount = unit === 'Stück' || unit === 'Prisen' ? shoppingWholeAmount(value) : value;
-    return amount.toLocaleString('de-DE', {maximumFractionDigits: 2}) + ' ' + (unit === 'Prisen' && amount === 1 ? 'Prise' : unit);
+    return amount.toLocaleString('de-DE', {maximumFractionDigits: 3}) + ' ' + (unit === 'Prisen' && amount === 1 ? 'Prise' : unit);
   });
   return [...amounts, ...total.notes.keys()].join(' + ');
 }
