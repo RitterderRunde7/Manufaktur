@@ -26,7 +26,7 @@ function observeInView(node,cb,threshold=.2,cleanups=pageCleanups){
 }
 // Only the landing page uses the studio images and the bread film.
 function artwork(art,priority=false){
-  const version=art==='start-herzwaffeln'?'?v=5.3':'';
+  const version=art==='start-herzwaffeln'?'?v=5.4':'';
   return `<span class="product"><img src="assets/${art}.webp${version}" width="1706" height="922" alt="" fetchpriority="${priority?'high':'low'}">${art==='kruste'?
     '<video muted loop playsinline preload="none" poster="assets/kruste.webp" aria-hidden="true" data-movie="assets/kruste.mp4"></video>':''}</span>`;
 }
