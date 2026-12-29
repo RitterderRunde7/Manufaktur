@@ -192,7 +192,7 @@ function meta(item, details = false) {
   return items.map(([id,label])=>`<span>${ico(id)}${esc(label)}</span>`).join('');
 }
 
-// The six studio shots also introduce the corresponding families and recipes.
+// Category covers and defaults for the six slots on the home page.
 const editions = [
   ['napoli','Pizza','Ein Stück Neapel. Frisch aus deinem Ofen.','Pizza Neapolitanisch (24-72h)','Alle Pizzen'],
   ['kruste','Sauerteigbrot','Kräftige Kruste. Luftige Krume.','Sauerteigbrot (15h)','Alle Brote'],
@@ -201,6 +201,19 @@ const editions = [
   ['erdbeere','Erdbeerkuchen','Sommer. Stück für Stück.','Erdbeerkuchen mit klarem Tortenguss','Alle Kuchen'],
   ['basilikum','Pesto','Ein bisschen Genua für zu Hause.','Basilikum-Pesto Genovese Style','Zur Küche']
 ];
+// Keep the collection's covers and category icons independent of the home picks.
+const homePicks = {
+  kruste: {name:'Sauerteigbrot (12-20h)'},
+  buns: {
+    name:'Rosinenbrötchen (2h)', heading:'Rosinenbrötchen', image:'start-rosinen',
+    tagline:'Goldbraun. Butterweich. Ruckzuck weg.'
+  },
+  waffeln: {image:'start-herzwaffeln'},
+  erdbeere: {
+    name:'Mandarinen-Käsekuchen', heading:'Mandarinen-Käsekuchen', image:'start-mandarine',
+    tagline:'Ein Stück Sonnenschein.'
+  }
+};
 const preferredLayout = () => readPreference('layout') === 'list' ? 'list' : 'grid';
 let galleryView = 'cards';
 function openFeature(id) {
@@ -219,7 +232,8 @@ function frontPage(){
   app.className='front';
   app.innerHTML=`<h1 class="sr">Pizza, Brot &amp; mehr von John</h1>
     <div class="ribbon">Pizza, Brot &amp; mehr von John. <button onclick="go('Rezepte')">Alle ${count} Rezepte ${ico('Weiter')}</button></div>
-    <div class="campaigns">${editions.map(([art,heading,tagline,name,link],n)=>{
+    <div class="campaigns">${editions.map(([art,title,caption,recipe,link],n)=>{
+      const {heading=title,tagline=caption,name=recipe,image=art}=homePicks[art] || {};
       const index=data.findIndex(r=>r.name===name);
       if (index<0) return '';
       return `<section class="campaign ${art}" aria-labelledby="headline-${n}">
@@ -232,7 +246,7 @@ function frontPage(){
           </div>
         </div>
         <button class="artwork" tabindex="-1" aria-label="Foto – ${esc(name)} öffnen" onclick="openFeature(${index})">
-          ${artwork(art,n===0)}
+          ${artwork(image,n===0)}
         </button>${movieToggle(art)}
       </section>`;
     }).join('')}</div>`;
