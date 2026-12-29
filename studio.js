@@ -52,6 +52,8 @@ function updateShoppingBadge() {
   button.setAttribute('aria-label','Einkaufsliste, '+label);
   button.title='Einkaufsliste · '+label;
   document.querySelectorAll('.shopping-count').forEach(badge=>{
+    const mark=badge.closest('.shopping-mark');
+    if (mark?.classList.contains('shopping-removing') && mark.dataset.countTo===String(count)) return;
     badge.hidden=count===0;
     badge.textContent=String(count);
   });
@@ -133,9 +135,11 @@ function clearShoppingAnimation() {
   clearTimeout(shoppingAnimationTimer);
   const mark=shoppingAnimationTarget;
   if (mark) {
-    mark.classList.remove('shopping-adding');
+    mark.classList.remove('shopping-adding','shopping-removing','shopping-emptying');
+    delete mark.dataset.countTo;
     mark.querySelector('.shopping-food')?.remove();
     mark.closest('.shopping-feedback')?.remove();
+    updateShoppingBadge();
   }
   shoppingAnimationTarget=null;
 }
@@ -147,34 +151,91 @@ function animateShoppingAdded(recipe) {
   // Wait until the recipe/bookmark dialog has closed before starting the effect.
   shoppingAnimationFrame=requestAnimationFrame(()=>{
     shoppingAnimationFrame=0;
-    const button=document.querySelector('#open-shopping');
-    if (!button) return;
-    const bounds=button.getBoundingClientRect();
-    let mark=button.querySelector('.shopping-mark');
+    const mark=shoppingAnimationMark();
     if (!mark) return;
-    // The recipe header scrolls out of view. Briefly echo the same bag in its usual
-    // top-right position without moving the page or changing the recipe navigation.
-    if (bounds.bottom <= 12 || bounds.top >= window.innerHeight || bounds.top < -8) {
-      const feedback=document.createElement('div');
-      feedback.className='shopping-feedback';
-      feedback.setAttribute('aria-hidden','true');
-      feedback.style.left=Math.max(26,Math.min(window.innerWidth-26,bounds.left+bounds.width/2))+'px';
-      feedback.innerHTML=shoppingMark();
-      document.body.append(feedback);
-      mark=feedback.querySelector('.shopping-mark');
-      updateShoppingBadge();
-    }
-    const token=document.createElement('span');
-    token.className='shopping-food';
-    token.dataset.category=recipe.cat;
-    token.dataset.recipeIcon=icon;
-    token.setAttribute('aria-hidden','true');
-    token.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="${shoppingFoodShapes[icon]}"/>${icon==='ganache'?'<ellipse cx="12" cy="10" rx="8" ry="2.2" fill="currentColor" stroke="none"/>':''}</svg>`;
+    const token=shoppingAnimationFood(recipe,icon);
     mark.append(token);
     shoppingAnimationTarget=mark;
     mark.classList.add('shopping-adding');
     shoppingAnimationTimer=setTimeout(clearShoppingAnimation,1050);
   });
+}
+
+// Keep both directions anchored to the same header bag. The temporary copy
+// is needed on deeply scrolled recipe and saved-list views.
+function shoppingAnimationMark(removing=false) {
+  const button=document.querySelector('#open-shopping');
+  if (!button) return null;
+  const bounds=button.getBoundingClientRect();
+  let mark=button.querySelector('.shopping-mark');
+  if (!mark) return null;
+  if (bounds.bottom <= 12 || bounds.top >= window.innerHeight || bounds.top < -8) {
+    const feedback=document.createElement('div');
+    feedback.className='shopping-feedback'+(removing?' shopping-feedback-removing':'');
+    feedback.setAttribute('aria-hidden','true');
+    feedback.style.left=Math.max(26,Math.min(window.innerWidth-26,bounds.left+bounds.width/2))+'px';
+    feedback.innerHTML=shoppingMark();
+    document.body.append(feedback);
+    mark=feedback.querySelector('.shopping-mark');
+    updateShoppingBadge();
+  }
+  return mark;
+}
+
+function shoppingAnimationFood(recipe,icon) {
+  const token=document.createElement('span');
+  token.className='shopping-food';
+  token.dataset.category=recipe.cat;
+  token.dataset.recipeIcon=icon;
+  token.setAttribute('aria-hidden','true');
+  token.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="${shoppingFoodShapes[icon]}"/>${icon==='ganache'?'<ellipse cx="12" cy="10" rx="8" ry="2.2" fill="currentColor" stroke="none"/>':''}</svg>`;
+  return token;
+}
+
+function animateShoppingRemoved(recipe,previousCount) {
+  clearShoppingAnimation();
+  const count=shoppingRecipeCount();
+  const icon=shoppingFoodIcon(recipe);
+  if (count>=previousCount || !icon || !shoppingFoodShapes[icon] ||
+      matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const mark=shoppingAnimationMark(true);
+  if (!mark) return;
+  const token=shoppingAnimationFood(recipe,icon);
+  const badge=mark.querySelector('.shopping-count');
+  if (!badge) return;
+  badge.hidden=false;
+  // Both numbers occupy the same centered grid cell; the old one rolls down
+  // and the new one arrives from above without changing the badge alignment.
+  badge.innerHTML=`<span class="shopping-old-digit">${previousCount}</span><span class="shopping-new-digit">${count}</span>`;
+  mark.dataset.countTo=String(count);
+  mark.append(token);
+  // Sample the actual drawing's strokes, so the dust starts in the shape
+  // of the removed food rather than a generic burst from the bag.
+  const path=token.querySelector('path');
+  const dust=document.createElement('span');
+  dust.className='shopping-ash';
+  let length=0;
+  try {length=path.getTotalLength();} catch {}
+  for (let i=0;i<48;i++) {
+    const point=length?path.getPointAtLength(length*(i+.5)/48):{x:12+Math.sin(i)*7,y:12+Math.cos(i)*7};
+    const grain=document.createElement('i');
+    const rand=(n)=>((Math.sin((i+1)*n)*43758.5453)%1+1)%1;
+    const size=.7+rand(7.31)*1.3;
+    grain.style.left=(point.x/24*19)+'px';
+    grain.style.top=(point.y/24*19)+'px';
+    grain.style.width=size+'px';
+    grain.style.height=(size*(.6+rand(9.71)*.65))+'px';
+    grain.style.setProperty('--ash-x',(-5-rand(2.17)*29)+'px');
+    grain.style.setProperty('--ash-y',(-9+rand(3.41)*27)+'px');
+    grain.style.setProperty('--ash-turn',(-90+rand(8.13)*180)+'deg');
+    grain.style.setProperty('--ash-delay',(480+rand(4.09)*95)+'ms');
+    dust.append(grain);
+  }
+  token.append(dust);
+  shoppingAnimationTarget=mark;
+  mark.classList.add('shopping-removing');
+  if (count===0) mark.classList.add('shopping-emptying');
+  shoppingAnimationTimer=setTimeout(clearShoppingAnimation,1390);
 }
 
 function readPreference(key) {
