@@ -15,9 +15,20 @@
       if (localStorage.getItem('sandbox:theme') === 'dark')
         document.documentElement.dataset.theme = 'dark';
     } catch {}
+    // Only actual keyboard navigation gets a visual focus treatment.
+    const indicateKeyboard = event => {
+      if ((event.key === 'Tab' || (['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Home','End','PageUp','PageDown'].includes(event.key) && !event.target.matches?.('input,textarea,[contenteditable]'))) &&
+          !event.altKey && !event.ctrlKey && !event.metaKey)
+        document.documentElement.dataset.inputModality = 'keyboard';
+    };
+    const indicatePointer = () => { delete document.documentElement.dataset.inputModality; };
+    document.addEventListener('keydown', indicateKeyboard, true);
+    document.addEventListener('pointerdown', indicatePointer, true);
+    document.addEventListener('touchstart', indicatePointer, {capture:true, passive:true});
+    document.addEventListener('mousedown', indicatePointer, true);
   </script>
-  <link rel="stylesheet" href="studio.css?v=6.4">
-  <link rel="stylesheet" href="recipe.css?v=6.24">
+  <link rel="stylesheet" href="studio.css?v=6.25">
+  <link rel="stylesheet" href="recipe.css?v=6.25">
   <link rel="stylesheet" href="hat-heist.css?v=6.21">
   <link rel="preload" href="assets/napoli.webp?v=6.10" as="image" fetchpriority="high">
   <script defer src="studio.js?v=6.13"></script>
@@ -71,9 +82,9 @@
 <dialog id="bookmark-dialog" aria-labelledby="bookmark-title" autofocus></dialog>
 <div id="timer-overlay"></div>
 <dialog id="baking-help-dialog" aria-labelledby="baking-help-title">
-  <h2 id="baking-help-title"></h2>
+  <h2 id="baking-help-title" tabindex="-1" autofocus></h2>
   <div id="baking-help-content"></div>
-  <form method="dialog"><button type="submit" autofocus>Schließen</button></form>
+  <form method="dialog"><button type="submit">Schließen</button></form>
 </dialog>
 <dialog id="timer-duration-dialog" aria-labelledby="timer-duration-title">
   <form id="timer-duration-form">

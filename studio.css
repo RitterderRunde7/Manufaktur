@@ -42,8 +42,21 @@ button.primary,button.active,.bake-picker form>button,.bake-custom>button,#timer
 }
 button.primary { border-radius:100px; min-height:46px; padding:12px 21px; display:inline-flex; align-items:center; justify-content:center; gap:9px; }
 .circle { display:inline-grid; place-items:center; width:40px; height:40px; padding:0; border-radius:50%; flex:none }
-:focus-visible { outline:3px solid #2388e9; outline-offset:3px }
-[tabindex="-1"]:focus { outline:none }
+/* No extra focus rings anywhere (including programmatically focused controls).
+   Keyboard users still get a distinctly different, ring-free focus state. */
+:focus { outline:none !important; }
+html[data-input-modality="keyboard"] :focus-visible:not(dialog):not([tabindex="-1"]) {
+  opacity:.72;
+}
+html[data-input-modality="keyboard"] :is(button,summary,a[href],[role="button"],[role="tab"],[role="option"]):focus-visible {
+  text-decoration:underline; text-underline-offset:.2em;
+}
+@media (forced-colors:active) {
+  html[data-input-modality="keyboard"] :focus-visible:not(dialog):not([tabindex="-1"]) {
+    forced-color-adjust:none; background-color:Highlight !important; color:HighlightText !important;
+    opacity:1;
+  }
+}
 ::selection { color:#00214d; background:#c8e3ff }
 a { color:var(--accent); text-underline-offset:3px }
 .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
@@ -81,7 +94,7 @@ button.baking-help-button {
   color: var(--muted); font: 700 14px/1 system-ui, sans-serif;
   text-decoration: none; cursor: pointer;
 }
-button.baking-help-button:hover, button.baking-help-button:focus-visible { color: var(--text, #fff); border-color: currentColor; }
+@media (hover:hover) { button.baking-help-button:hover { color: var(--text, #fff); border-color: currentColor; } }
 #baking-help-dialog {
   width: min(calc(100% - 32px), 480px); max-height: 85dvh;
   padding: 18px; border: 1px solid var(--border); border-radius: 16px;
@@ -280,7 +293,6 @@ button.baking-help-button:hover, button.baking-help-button:focus-visible { color
   border-radius: 12px; box-shadow: 0 8px 18px #0008; }
 .quantity-options button { display: block; width: 100%; text-align: left; min-height: 44px; border: 0; border-radius: 0; }
 .quantity-options button[aria-current="true"] { background: var(--ink); }
-.quantity-picker summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .cake-cut { display: block; width: 100%; height: auto; margin-top: 16px; border-radius: 12px; }
 .shopping-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; }
 .shopping-heading button { padding:8px 12px; }
@@ -318,7 +330,6 @@ button.baking-help-button:hover, button.baking-help-button:focus-visible { color
 .iphone-guide .shortcut-actions .shortcut-manual{gap:.3rem;color:var(--ink);border:1px solid var(--border);background:var(--soft)}
 .iphone-guide .shortcut-actions .shortcut-manual:hover{border-color:var(--border);background:var(--well)}
 .iphone-guide .shortcut-actions .shortcut-manual span{color:var(--accent)}
-.iphone-guide .shortcut-actions a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .iphone-guide section { scroll-margin-top:1rem; }
 .iphone-guide ol { padding-inline-start:1.55rem; }
 .iphone-guide li { margin:.6rem 0; }
@@ -388,7 +399,7 @@ html:has(dialog[open]){overflow:hidden}
    The dialog itself receives initial focus; keyboard-focused close buttons
    still have a distinct, ring-free inverted state. */
 #picture:focus,#bookmark-dialog:focus {outline:none}
-dialog .circle.close:focus-visible {outline:none;background:var(--ink);color:var(--surface)}
+html[data-input-modality="keyboard"] dialog .circle.close:focus-visible {background:var(--ink);color:var(--surface)}
 
 #picture img{max-height:88dvh;max-width:100%;object-fit:contain}
 .close{position:absolute;right:13px;top:13px}
