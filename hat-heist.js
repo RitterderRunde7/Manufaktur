@@ -13,33 +13,41 @@
   let considered = false, timer = null, scene = null, cleanupTimer = null;
   let observer = null;
 
-  // Original miniature character, drawn to read clearly at masthead size.
-  const rat = `<svg class="chef-rat-body" viewBox="0 0 94 58" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <defs>
-      <linearGradient id="chef-rat-coat" x1="0" x2=".8" y1="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#a7bacc"/><stop offset=".58" stop-color="#748da5"/><stop offset="1" stop-color="#4f677e"/></linearGradient>
-      <linearGradient id="chef-rat-face" x1=".2" x2=".8" y1="0" y2="1"><stop stop-color="#b9c9d8"/><stop offset="1" stop-color="#7f99ae"/></linearGradient>
-      <linearGradient id="chef-rat-ear" x1="0" x2="1" y1="0" y2=".8"><stop stop-color="#d8a8af"/><stop offset="1" stop-color="#b67e8d"/></linearGradient>
-    </defs>
-    <ellipse cx="46" cy="51" rx="33" ry="3" fill="#222b38" opacity=".16"/>
-    <path class="chef-rat-tail" d="M66 39 C78 40 77 51 84 49 C93 46 92 32 89 30" fill="none" stroke="#b58596" stroke-width="3.1" stroke-linecap="round"/>
-    <path class="chef-rat-foot chef-rat-back" d="M56 42 Q60 44 61 49 L66 50 Q67 53 60 53 L52 51 Q51 47 56 42Z" fill="#8b6677"/>
-    <path class="chef-rat-foot chef-rat-front" d="M26 42 Q30 42 30 48 L23 50 Q18 53 17 51 Q14 49 19 47 L22 42Z" fill="#9d7585"/>
-    <path d="M28 34 Q33 20 48 19 C64 18 73 29 71 40 Q68 50 53 49 C40 49 31 44 28 34Z" fill="url(#chef-rat-coat)" stroke="#4b6176" stroke-width=".8"/>
-    <path d="M34 36 Q44 29 55 33 Q64 38 59 45 Q46 49 35 42Z" fill="#b9c8d3" opacity=".76"/>
-    <g class="chef-rat-head">
-      <path d="M28 18 C24 6 36 4 39 15 Q39 21 32 24Z" fill="#647b91" stroke="#4e657a" stroke-width=".9"/>
-      <path d="M26 15 C21 8 15 10 14 17 Q14 22 21 25Z" fill="#91a8ba" stroke="#587086" stroke-width=".8"/>
-      <path d="M30 18 C26 9 35 9 35 16 Q35 20 31 21Z" fill="url(#chef-rat-ear)"/>
-      <path d="M20 17 C16 13 16 19 21 21Z" fill="#d6a5af"/>
-      <path d="M15 22 Q24 17 35 23 C45 28 40 40 28 43 Q22 44 14 39 L5 32 Q4 30 12 27Z" fill="url(#chef-rat-face)" stroke="#536b81" stroke-width=".85"/>
-      <path d="M6 31 Q13 31 19 35 Q21 39 27 40 L20 40 Q14 39 6 33Z" fill="#d4dfe8" opacity=".8"/>
-      <circle cx="23" cy="28" r="4.65" fill="#eaf1f5" stroke="#688298" stroke-width=".65"/>
-      <circle class="chef-rat-pupil" cx="21.4" cy="28.4" r="2.8" fill="#263642"/><circle cx="20.7" cy="27.15" r=".9" fill="#fff"/>
-      <path d="M5 29 Q1 28 1 32 Q3.8 35 6.7 32.2Z" fill="#c98d9b"/>
-      <path d="M8 36 Q11 38 15 37" stroke="#5b7689" stroke-width=".85" stroke-linecap="round" fill="none"/>
-      <path d="M7.5 34 1 37 M9 35 2 41 M8 32 0 32" stroke="#526c7e" stroke-width=".55" stroke-linecap="round" fill="none" opacity=".9"/>
+  // Custom ink-line character with transparent interiors; only the cloned chef cap has colour.
+  const rat = `<svg class="chef-rat-body" viewBox="0 0 94 76" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round">
+    <g class="chef-rat-figure">
+      <path class="chef-rat-tail" d="M50 62 C63 66 75 68 84 60 C93 53 89 43 82 44 C76 45 77 51 81 51"/>
+      <g class="chef-rat-foot chef-rat-back" transform-origin="45px 60px">
+        <path d="M42 59 Q46 65 51 69 Q57 70 56 73 Q55 75 44 74 Q40 73 38 66"/>
+        <path d="M50 71 L52 73"/>
+      </g>
+      <g class="chef-rat-foot chef-rat-front" transform-origin="33px 60px">
+        <path d="M35 61 Q31 67 25 70 Q19 70 17 73 Q18 75 31 74 Q36 72 39 65"/>
+        <path d="M25 71 L24 74 M29 71 L28 74"/>
+      </g>
+      <path d="M33 37 Q28 43 27 51 C25 62 32 66 40 65 Q54 65 54 54 Q52 44 42 38"/>
+      <path d="M34 44 Q30 54 34 61"/>
+      <g class="chef-rat-head">
+        <path d="M35 20 C31 9 40 3 47 8 C55 14 49 24 41 24"/>
+        <path d="M38 17 C38 12 43 10 46 14 Q48 17 43 20" stroke-width="1.45"/>
+        <path d="M25 18 C24 9 16 6 11 11 C6 17 12 23 20 23"/>
+        <path d="M17 14 C13 12 11 17 16 19" stroke-width="1.45"/>
+        <path d="M19 22 Q26 16 36 21 C45 25 46 34 39 40 Q34 44 26 41 Q20 38 15 37 Q10 35 6 32 L2 30 Q1 26 7 26 Q13 26 19 22Z"/>
+        <path d="M8 32 Q14 39 22 36 Q25 35 27 31" stroke-width="1.75"/>
+        <path d="M9 29 6 30" stroke-width="2.7"/>
+        <path d="M17 23 Q21 19 25 23" stroke-width="1.65"/>
+        <ellipse cx="22" cy="27.5" rx="4.65" ry="5.6" stroke-width="1.6"/>
+        <path class="chef-rat-pupil" d="M20.7 26.4 V29.8" stroke-width="2.8"/>
+        <path d="M30 24 Q35 22 37 27 Q39 31 35 33" stroke-width="1.6"/>
+        <path d="M31.8 28.5 31.7 31.5" stroke-width="2.3"/>
+        <path d="M12 32 3 35 M13 33 8 39" stroke-width="1.3"/>
+      </g>
+      <g class="chef-rat-paw">
+        <path d="M33 43 Q22 45 18 51 Q16 55 21 55 Q25 53 31 51"/>
+        <path d="M18 51 15 51 M18 53 15 54 M20 55 17 57" stroke-width="1.4"/>
+      </g>
+      <path d="M46 46 Q51 50 49 53 Q46 57 42 54" stroke-width="1.8"/>
     </g>
-    <path class="chef-rat-paw" d="M34 35 Q39 37 38 40 L29 46 Q25 46 25 43 L30 37Z" fill="#9e7887" stroke="#866677" stroke-width=".6"/>
   </svg>`;
 
   function clearScheduling() {
@@ -58,6 +66,7 @@
     scene?.remove();
     scene = null;
     home.classList.remove('chef-heist-running', 'chef-heist-stolen');
+    home.style.removeProperty('--chef-heist-steal-delay');
     reduce.removeEventListener?.('change', cancelForMotion);
   }
 
@@ -67,6 +76,7 @@
     // Keep the entire original button (including its invisible hit area) alive.
     home.classList.add('chef-heist-stolen');
     home.classList.remove('chef-heist-running');
+    home.style.removeProperty('--chef-heist-steal-delay');
     scene.remove();
     scene = null;
   }
@@ -88,8 +98,27 @@
     scene.className = 'chef-heist-scene';
     scene.setAttribute('aria-hidden', 'true');
     const size = mark.getBoundingClientRect().width || 25;
+    const center = rect.left + rect.width / 2;
+    const entry = Math.ceil(innerWidth - center + 40);
+    const away = Math.ceil(center + 85);
+    const entryMs = Math.max(1300, Math.round(entry / .40));
+    const pauseMs = 1550;
+    const exitMs = Math.max(650, Math.round(away / .55));
+    const inSteps = Math.max(4, Math.round(entryMs / 245));
+    const outSteps = Math.max(3, Math.round(exitMs / 180));
     scene.style.setProperty('--chef-heist-size', `${size}px`);
-    scene.style.setProperty('--chef-heist-away', `${-Math.ceil(rect.left + rect.width / 2 + 105)}px`);
+    scene.style.setProperty('--chef-heist-entry', `${entry}px`);
+    scene.style.setProperty('--chef-heist-away', `${-away}px`);
+    scene.style.setProperty('--chef-heist-entry-time', `${entryMs}ms`);
+    scene.style.setProperty('--chef-heist-pause-time', `${pauseMs}ms`);
+    scene.style.setProperty('--chef-heist-steal-delay', `${entryMs + 560}ms`);
+    scene.style.setProperty('--chef-heist-exit-delay', `${entryMs + pauseMs}ms`);
+    scene.style.setProperty('--chef-heist-exit-time', `${exitMs}ms`);
+    scene.style.setProperty('--chef-heist-in-steps', inSteps);
+    scene.style.setProperty('--chef-heist-out-steps', outSteps);
+    scene.style.setProperty('--chef-heist-in-step', `${entryMs / inSteps}ms`);
+    scene.style.setProperty('--chef-heist-out-step', `${exitMs / outSteps}ms`);
+    home.style.setProperty('--chef-heist-steal-delay', `${entryMs + 560}ms`);
     scene.innerHTML = rat;
     // The carried cap is an exact clone of the actual Home logo.
     const cap = mark.cloneNode(true);
@@ -98,11 +127,11 @@
     cap.style.color = getComputedStyle(mark).color;
     scene.append(cap);
     scene.addEventListener('animationend', event => {
-      if (event.animationName === 'chef-rat-route') finish();
+      if (event.animationName === 'chef-rat-exit') finish();
     });
     home.append(scene);
     home.classList.add('chef-heist-running');
-    cleanupTimer = setTimeout(finish, 4500);
+    cleanupTimer = setTimeout(finish, entryMs + pauseMs + exitMs + 550);
   }
 
   function arm(delay = 1200) {
