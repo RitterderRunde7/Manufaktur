@@ -194,16 +194,38 @@ function littleChef(header){
   return m;
  }}
 }
-// Demo mode: exactly one heist on the fifth genuine click/tap per document.
+// Production: one independent 0.5% chance per genuine click, at most once per local day.
 const header=document.getElementById('masthead');
 if(!header?.querySelector('#recipe-sound-toggle .chef-mark') || !window.Path2D) return;
-const DEMO_CLICKS=5;
+const HEIST_CHANCE=0.005;
+const HEIST_DAY_KEY='manufaktur:chef-heist-last-local-day';
+const HEIST_LOCK='manufaktur:chef-heist-daily-reservation';
 const MAX_TAP_MOVEMENT=10;
 const reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)');
 if(reduced?.matches)return;
-let clicks=0,activePointer=null,completedPointer=null,armed=false,launched=false,pendingFrame=0,dialogObserver=null;
+let activePointer=null,completedPointer=null,armed=false,launched=false,claiming=false,pendingFrame=0,dialogObserver=null;
 const supportsPointer='PointerEvent' in window;
 const clickOptions={capture:true,passive:true};
+
+// Use local calendar components, not UTC or a rolling 24-hour timer.
+function localCalendarDay(){
+  const now=new Date();
+  return now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');
+}
+function eligibleToday(){
+  try {return window.localStorage.getItem(HEIST_DAY_KEY)!==localCalendarDay();}
+  catch {return false;} // A denied storage area cannot guarantee the daily cap.
+}
+function reserveToday(){
+  // Recheck immediately before the animation starts and write synchronously.
+  // The key is shared by same-origin tabs and survives a normal reload.
+  try {
+    const storage=window.localStorage,day=localCalendarDay();
+    if(storage.getItem(HEIST_DAY_KEY)===day)return false;
+    storage.setItem(HEIST_DAY_KEY,day);
+    return storage.getItem(HEIST_DAY_KEY)===day;
+  } catch {return false;} // Fail closed rather than risk repeated daily heists.
+}
 
 function pointerDown(e){
   if(!e.isTrusted)return;
@@ -236,16 +258,16 @@ function removeClickCounter(){
   document.removeEventListener('click',countClick,true);
 }
 function countClick(e){
-  if(armed || !e.isTrusted || e.button!==0 || e.detail===0)return;
+  if(armed || launched || reduced?.matches || !e.isTrusted || e.button!==0 || e.detail===0)return;
   // Native swipe gestures usually emit no click. This also rejects any
   // click that a pointer drag generated when released (e.g. carousel).
   const valid=!supportsPointer || (completedPointer?.valid&&performance.now()-completedPointer.at<1000);
   completedPointer=null;
   if(!valid)return;
-  if(++clicks<DEMO_CLICKS)return;
+  if(!eligibleToday() || Math.random()>=HEIST_CHANCE)return;
   armed=true;
   removeClickCounter();
-  // Let the fifth click finish its own navigation or dialog action first.
+  // Let the lucky click finish its own navigation or dialog action first.
   // If the header is off-screen/covered, play once as soon as it is visible.
   window.addEventListener('scroll',queueLaunch,{capture:true,passive:true});
   window.addEventListener('resize',queueLaunch,{passive:true});
@@ -257,20 +279,53 @@ function countClick(e){
   }
   queueLaunch();
 }
+function readyToLaunch(){
+  if(document.hidden||reduced?.matches||document.querySelector('dialog[open]'))return false;
+  const rect=header.getBoundingClientRect();
+  return !!rect.width&&rect.top>=-.5&&rect.bottom<=innerHeight+.5;
+}
+function stopWaiting(){
+  window.removeEventListener('scroll',queueLaunch,true);
+  window.removeEventListener('resize',queueLaunch);
+  document.removeEventListener('visibilitychange',queueLaunch);
+  document.removeEventListener('click',queueLaunch,true);
+  dialogObserver?.disconnect();
+  dialogObserver=null;
+}
+function claimAndLaunch(){
+  if(!armed||launched||!readyToLaunch())return;
+  // A lucky click can have been waiting behind a dialog while another tab
+  // already claimed today. Only the successful reservation may show the rat.
+  if(!reserveToday()){
+    armed=false;
+    stopWaiting();
+    attachClickCounter();
+    return;
+  }
+  launched=true;
+  stopWaiting();
+  launch();
+}
 function queueLaunch(){
-  if(!armed||launched||pendingFrame)return;
+  if(!armed||launched||claiming||pendingFrame)return;
   pendingFrame=requestAnimationFrame(()=>{
     pendingFrame=0;
-    if(document.hidden||document.querySelector('dialog[open]'))return;
-    const rect=header.getBoundingClientRect();
-    if(!rect.width||rect.top<-.5||rect.bottom>innerHeight+.5)return;
-    launched=true;
-    window.removeEventListener('scroll',queueLaunch,true);
-    window.removeEventListener('resize',queueLaunch);
-    document.removeEventListener('visibilitychange',queueLaunch);
-    document.removeEventListener('click',queueLaunch,true);
-    dialogObserver?.disconnect();
-    launch();
+    if(!readyToLaunch())return;
+    // Serialize the same-origin reservation across tabs where Web Locks
+    // are supported; otherwise retain the immediate localStorage recheck.
+    let locks;
+    try{locks=window.navigator?.locks;}catch{}
+    if(locks?.request){
+      claiming=true;
+      let entered=false;
+      const settled=()=>{claiming=false;if(armed&&!launched&&readyToLaunch())queueLaunch();};
+      try{
+        Promise.resolve(locks.request(HEIST_LOCK,()=>{
+          entered=true;
+          claimAndLaunch();
+        })).catch(()=>{if(!entered)claimAndLaunch();}).finally(settled);
+      }catch{if(!entered)claimAndLaunch();settled();}
+    }else claimAndLaunch();
   });
 }
 function launch(){
@@ -311,11 +366,15 @@ function launch(){
   document.addEventListener('visibilitychange',wake);
   wake();
 }
-if(supportsPointer){
-  document.addEventListener('pointerdown',pointerDown,clickOptions);
-  document.addEventListener('pointermove',pointerMove,clickOptions);
-  document.addEventListener('pointerup',pointerUp,clickOptions);
-  document.addEventListener('pointercancel',pointerCancel,clickOptions);
+function attachClickCounter(){
+  activePointer=completedPointer=null;
+  if(supportsPointer){
+    document.addEventListener('pointerdown',pointerDown,clickOptions);
+    document.addEventListener('pointermove',pointerMove,clickOptions);
+    document.addEventListener('pointerup',pointerUp,clickOptions);
+    document.addEventListener('pointercancel',pointerCancel,clickOptions);
+  }
+  document.addEventListener('click',countClick,true);
 }
-document.addEventListener('click',countClick,true);
+attachClickCounter();
 })();
