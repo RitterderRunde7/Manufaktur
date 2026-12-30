@@ -152,14 +152,24 @@ function playWaffleIntro(){
     layer?.remove();
     releaseVideo();
   }
-  function finish(){
+  function finish(keepFrame=false){
     if (disposed || finished || !started || !ready) return;
     finished=true;
     clearTimeout(timer);
     cancelAnimationFrame(paint);
-    // Put the already-decoded still underneath, hide the movie BEFORE releasing
-    // its decoder, and leave the final still visible until a new homepage visit.
+    // Put the already-decoded still underneath, ready if the movie surface
+    // ever becomes unavailable. Never bring the original start image back.
     installEnd();
+    // Normal playback ends by pausing the actual decoded video frame.
+    // Switching from video to a WebP changes Safari's colour rendering,
+    // creating a visible brightness jump even though both show the same food.
+    if (keepFrame===true && video && !video.ended && video.currentTime>0) {
+      if (frame!=null && video.cancelVideoFrameCallback) video.cancelVideoFrameCallback(frame);
+      video.onplaying=video.onended=video.onerror=video.ontimeupdate=null;
+      video.pause();
+      return; // Keep the opaque video surface; release only on navigation.
+    }
+    // If playback cannot finish normally, the preloaded still is the fallback.
     if (layer) layer.style.visibility='hidden';
     video?.pause();
     paint=requestAnimationFrame(()=>{
@@ -170,13 +180,13 @@ function playWaffleIntro(){
     });
   }
   function nearEnd(time){
-    return Number.isFinite(video?.duration) && time>=video.duration-.14;
+    return Number.isFinite(video?.duration) && time>=video.duration-.20;
   }
   function watchFrame(_,meta){
     if (disposed || finished || !video) return;
     // The supplied clip is already motionless here. Freeze just before EOF
     // so the iOS video compositor cannot expose the first frame on teardown.
-    if (nearEnd(meta.mediaTime)) return finish();
+    if (nearEnd(meta.mediaTime)) return finish(true);
     frame=video.requestVideoFrameCallback(watchFrame);
   }
   function fallback(){
@@ -224,7 +234,7 @@ function playWaffleIntro(){
       if (video.requestVideoFrameCallback && frame==null)
         frame=video.requestVideoFrameCallback(watchFrame);
     };
-    video.ontimeupdate=()=>{if (nearEnd(video.currentTime)) finish()};
+    video.ontimeupdate=()=>{if (nearEnd(video.currentTime)) finish(true)};
     video.onended=finish;
     video.onerror=fallback;
     timer=setTimeout(finish,10000);
