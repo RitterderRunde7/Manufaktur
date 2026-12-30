@@ -485,7 +485,7 @@ img[src="assets/sauerteig-verhaeltnis.webp"] {object-position:25% center}
 #choices.weight-choice #weight-form .pill {margin-top:20px}
 
 /* Brioche shaping: the same instructional media for both variants. */
-.brioche-form-guide {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,24px);align-items:start;margin:20px 0 30px}
+.brioche-form-guide {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(16px,3vw,24px);align-items:start;margin:20px 0 30px}
 .brioche-form-figure {margin:0;min-width:0}
 .brioche-form-image,.brioche-form-player {display:block;width:100%;border-radius:20px;overflow:hidden}
 .brioche-form-image {height:auto;background:#fff}
