@@ -26,9 +26,10 @@ function observeInView(node,cb,threshold=.2,cleanups=pageCleanups){
 }
 // Only the landing page uses the studio images and films.
 function artwork(art,priority=false){
-  const pizza=art==='napoli';
-  const version=pizza?'?v=6.10':art==='start-herzwaffeln'?'?v=5.4':'';
-  return `<span class="product"><img src="assets/${art}.webp${version}" width="${pizza?930:1706}" height="${pizza?512:922}" alt="" fetchpriority="${priority?'high':'low'}">${art==='kruste'?
+  const pizza=art==='napoli',waffle=art==='start-herzwaffeln';
+  const poster=waffle?'waffel-stibitzen-start':art;
+  const version=pizza?'?v=6.10':waffle?'?v=6.14':'';
+  return `<span class="product"><img src="assets/${poster}.webp${version}" width="${pizza||waffle?930:1706}" height="${pizza||waffle?512:922}" alt="" fetchpriority="${priority?'high':'low'}">${art==='kruste'?
     '<video muted loop playsinline preload="none" poster="assets/kruste.webp" aria-hidden="true" data-movie="assets/kruste.mp4"></video>':''}</span>`;
 }
 const movieToggle=art=>art==='kruste'?`<button class="film-toggle circle play" aria-label="Brotfilm abspielen">${ico('Play')}</button>`:'';
@@ -116,8 +117,92 @@ function playPizzaIntro(){
     else start();
   });
 }
+// The waffle only starts once per homepage visit, when its picture enters view.
+function playWaffleIntro(){
+  const product=app.querySelector('.waffeln .product');
+  const poster=product?.querySelector('img');
+  if (!poster || reducedPanelMotion.matches || navigator.connection?.saveData) return;
+  const endSrc='assets/waffel-stibitzen-ende.webp?v=6.14';
+  let inView=false,started=false,finished=false,disposed=false,layer,video,timer,endImage;
+  function releaseVideo(){
+    if (!video) return;
+    video.onplaying=video.onended=video.onerror=null;
+    video.pause();
+    video.removeAttribute('src');
+    video.load();
+    video=null;
+  }
+  function stop(){
+    disposed=true;
+    clearTimeout(timer);
+    document.removeEventListener('visibilitychange',maybeStart);
+    reducedPanelMotion.removeEventListener('change',finish);
+    releaseVideo();
+    layer?.remove();
+  }
+  function finish(){
+    if (disposed || finished || !started) return;
+    finished=true;
+    clearTimeout(timer);
+    // Keep the video end visible until the matching still is decoded.
+    poster.src=endSrc;
+    const reveal=()=>{
+      if (disposed) return;
+      layer?.remove();
+      releaseVideo();
+    };
+    if (typeof poster.decode==='function') poster.decode().then(reveal,reveal);
+    else reveal();
+  }
+  function fallback(){
+    if (disposed || finished || !video?.parentNode) return;
+    const image=new Image();
+    image.alt='';
+    image.onerror=finish;
+    image.onload=()=>{
+      if(disposed||finished) return;
+      clearTimeout(timer);
+      timer=setTimeout(finish,4040);
+    };
+    video.replaceWith(image);
+    releaseVideo();
+    image.src='assets/waffel-stibitzen.webp?v=6.14';
+  }
+  function maybeStart(){
+    if (disposed || started || !inView || document.hidden || !product.isConnected ||
+        reducedPanelMotion.matches) return;
+    started=true;
+    document.removeEventListener('visibilitychange',maybeStart);
+    endImage=new Image();
+    endImage.src=endSrc;
+    layer=document.createElement('span');
+    layer.className='waffle-intro';
+    layer.setAttribute('aria-hidden','true');
+    video=document.createElement('video');
+    video.muted=true;
+    video.playsInline=true;
+    video.disablePictureInPicture=true;
+    layer.append(video);
+    product.append(layer);
+    video.onplaying=()=>{
+      video.classList.add('rolling');
+      clearTimeout(timer);
+      timer=setTimeout(finish,7000);
+    };
+    video.onended=finish;
+    video.onerror=fallback;
+    timer=setTimeout(finish,10000);
+    video.src='assets/waffel-stibitzen.mp4?v=6.14';
+    video.play().catch(fallback);
+  }
+  pageCleanups.push(stop);
+  document.addEventListener('visibilitychange',maybeStart);
+  reducedPanelMotion.addEventListener('change',finish);
+  observeInView(product,visible=>{inView=visible;maybeStart()},.35);
+}
 function connectMovies(){
   playPizzaIntro();
+  playWaffleIntro();
   app.querySelectorAll('.campaign video[data-movie]').forEach(video=>{
     const button=video.closest('.campaign').querySelector('.film-toggle');
     let hold=reducedPanelMotion.matches || navigator.connection?.saveData, visible=false;
