@@ -499,3 +499,11 @@ img[src="assets/sauerteig-verhaeltnis.webp"] {object-position:25% center}
 @media (max-width:680px) {.brioche-form-guide {grid-template-columns:1fr;gap:20px}.brioche-form-image,.brioche-form-player {border-radius:18px}}
 @media print {.brioche-form-guide{display:block}.brioche-form-film{display:none}.brioche-form-image{max-width:320px}}
 @media (prefers-reduced-motion:reduce) {.brioche-form-play{transition:none}}
+
+/* Compact illustrated ganache troubleshooting, without external assets. */
+#method .ganache-rescue {list-style:none;padding:0;margin:18px 0 28px;display:grid;gap:14px}
+#method .ganache-rescue li {display:grid;grid-template-columns:88px minmax(0,1fr);align-items:center;gap:14px;padding:12px 14px;border-radius:20px;background:var(--soft)}
+#method .ganache-rescue svg {width:88px;height:88px;max-width:100%;display:block}
+#method .ganache-rescue strong {display:block;font-size:17px;font-weight:650;line-height:1.28;letter-spacing:-.02em}
+#method .ganache-rescue p {margin:5px 0 0;font-size:16px;line-height:1.42;letter-spacing:-.012em;text-wrap:pretty}
+@media (max-width:350px) {#method .ganache-rescue li {grid-template-columns:64px minmax(0,1fr);gap:10px;padding:10px}#method .ganache-rescue svg {width:64px;height:64px}}
