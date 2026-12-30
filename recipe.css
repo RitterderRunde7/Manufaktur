@@ -507,3 +507,9 @@ img[src="assets/sauerteig-verhaeltnis.webp"] {object-position:25% center}
 #method .ganache-rescue strong {display:block;font-size:17px;font-weight:650;line-height:1.28;letter-spacing:-.02em}
 #method .ganache-rescue p {margin:5px 0 0;font-size:16px;line-height:1.42;letter-spacing:-.012em;text-wrap:pretty}
 @media (max-width:350px) {#method .ganache-rescue li {grid-template-columns:64px minmax(0,1fr);gap:10px;padding:10px}#method .ganache-rescue svg {width:64px;height:64px}}
+
+/* Keep the ratio bar mounted, animating the same chocolate segment on choice changes. */
+.ganache-ratio-track {display:flex;height:10px;border-radius:8px;overflow:hidden;border:1px solid #b9aa96}
+.ganache-ratio-chocolate {display:block;flex:0 0 auto;transition:width 440ms cubic-bezier(.22,.75,.19,1),background-color 440ms cubic-bezier(.22,.75,.19,1)}
+.ganache-ratio-cream {flex:1;background:#ffffff}
+@media (prefers-reduced-motion:reduce) {.ganache-ratio-chocolate {transition:none}}

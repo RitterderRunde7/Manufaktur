@@ -5226,7 +5226,21 @@ function recipeCategoryPosition(category) {
 
 let chocolate='dark',filling='raisins';function ganacheRatio(kind=chocolate){return kind==='dark'?[3,2]:kind==='milk'?[2,1]:[3,1]}
 
-function ganacheBar(){let a=ganacheRatio();return `<p>Mischverhältnis <strong>${a.join(':')}</strong></p><div style="display:flex;height:10px;border-radius:8px;overflow:hidden;border:1px solid #b9aa96"><span style="width:${100*a[0]/(a[0]+a[1])}%;background:${({dark:'#382019',milk:'#694334',white:'#e5d2a8'})[chocolate]}"></span><span style="flex:1;background:#ffffff"></span></div><div style="display:flex;justify-content:space-between"><small>Schokolade</small><small>Schlagsahne</small></div>`}let saladDressing='original';function hasOilChoice(recipe) {
+const ganacheColors={dark:'#382019',milk:'#694334',white:'#e5d2a8'};
+function ganacheBar(){
+  const ratio=ganacheRatio(), width=100*ratio[0]/(ratio[0]+ratio[1]);
+  return `<p>Mischverhältnis <strong data-ganache-ratio>${ratio.join(':')}</strong></p><div class="ganache-ratio-track"><span class="ganache-ratio-chocolate" style="width:${width}%;background-color:${ganacheColors[chocolate]}"></span><span class="ganache-ratio-cream"></span></div><div style="display:flex;justify-content:space-between"><small>Schokolade</small><small>Schlagsahne</small></div>`;
+}
+function updateGanacheBar(){
+  const bar=document.querySelector('#ganacheRatio');
+  if(!bar) return;
+  const ratio=ganacheRatio(), fill=bar.querySelector('.ganache-ratio-chocolate');
+  if(!fill) return;
+  bar.querySelector('[data-ganache-ratio]').textContent=ratio.join(':');
+  fill.style.width=(100*ratio[0]/(ratio[0]+ratio[1]))+'%';
+  fill.style.backgroundColor=ganacheColors[chocolate];
+}
+let saladDressing='original';function hasOilChoice(recipe) {
   return recipe.oilCfg?.[1] > 0;
 }
 
@@ -6484,7 +6498,7 @@ function recipeIngredientAmount(name, value, recipe, factor, eggs) {
 function amounts() {
   const d = data[idx], settings = currentRecipeSettings(), factor = recipeFactor(d, settings);
   let group = '';
-  let bar=document.querySelector('#ganacheRatio');if(bar)bar.innerHTML=ganacheBar();let hint=document.querySelector('#hydrationHint');if(hint)hint.textContent=({50:'Für Kinder',60:'Classic Pizzen & Calzonen',68:'Sweet Spot',75:'Für Fortgeschrittene',100:'Hardcore'})[hydration]||(hydration==='Original Rezept'?(d.name==='Pizza Biga (24h)'?'(70% Hydration)':d.name==='Sauerteigbrot (15h)'?'fein poriges Brot':''):'');
+  updateGanacheBar();let hint=document.querySelector('#hydrationHint');if(hint)hint.textContent=({50:'Für Kinder',60:'Classic Pizzen & Calzonen',68:'Sweet Spot',75:'Für Fortgeschrittene',100:'Hardcore'})[hydration]||(hydration==='Original Rezept'?(d.name==='Pizza Biga (24h)'?'(70% Hydration)':d.name==='Sauerteigbrot (15h)'?'fein poriges Brot':''):'');
   const savedNotice=document.querySelector('#saveFeedback');
   if (savedNotice) savedNotice.textContent='';
   document.querySelector('#ingredients').innerHTML = scaledIngredients(d, settings, factor)
