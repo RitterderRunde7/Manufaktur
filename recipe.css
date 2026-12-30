@@ -13,7 +13,7 @@ button.text-btn,.crumbs button {padding:0;display:inline-flex;align-items:center
 .napoli .product {--paper:#fff}
 .pizza-intro {
   position:absolute;inset:0;pointer-events:none;
-  background:var(--paper) url("assets/napoli-ganz.webp?v=6.8") center / 100% 100% no-repeat;
+  background:var(--paper) url("assets/napoli-ganz.webp?v=6.9") center / 100% 100% no-repeat;
   transition:opacity .2s ease-out;
 }
 .pizza-intro img,.pizza-intro video {display:block;width:100%;height:100%;object-fit:fill}
