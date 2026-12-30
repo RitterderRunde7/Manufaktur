@@ -33,16 +33,11 @@ function artwork(art,priority=false){
 }
 const movieToggle=art=>art==='kruste'?`<button class="film-toggle circle play" aria-label="Brotfilm abspielen">${ico('Play')}</button>`:'';
 
-// Play once per document, never on a return from a recipe or a restored detail view.
-const initialView=history.state?.manufaktur;
-let pizzaIntroPending=!initialView ||
-  (initialView.mode==='Start' && initialView.index===-1 && !initialView.scroll);
+// Play once per mounted homepage, including after returning from a recipe.
 function playPizzaIntro(){
-  if (!pizzaIntroPending) return;
-  pizzaIntroPending=false;
   if (reducedPanelMotion.matches || navigator.connection?.saveData) return;
   const product=app.querySelector('.napoli .product');
-  if (!product) return;
+  if (!product || product.querySelector('.pizza-intro')) return;
 
   // The final frame stays underneath and determines the layout throughout.
   const layer=document.createElement('span');
@@ -55,7 +50,7 @@ function playPizzaIntro(){
   layer.append(video);
   product.append(layer);
 
-  let timer,started=false,finished=false;
+  let timer,frame,started=false,finished=false;
   function releaseVideo(){
     video.onplaying=video.onended=video.onerror=null;
     video.pause();
@@ -65,6 +60,7 @@ function playPizzaIntro(){
   function remove(){
     finished=true;
     clearTimeout(timer);
+    cancelAnimationFrame(frame);
     document.removeEventListener('visibilitychange',start);
     reducedPanelMotion.removeEventListener('change',remove);
     layer.remove();
@@ -96,7 +92,7 @@ function playPizzaIntro(){
     image.src='assets/napoli-lift.webp?v=6.10';
   }
   function start(){
-    if (document.hidden || finished) return;
+    if (document.hidden || finished || !product.isConnected) return;
     document.removeEventListener('visibilitychange',start);
     timer=setTimeout(finish,10000);
     video.onplaying=()=>{
@@ -112,8 +108,13 @@ function playPizzaIntro(){
   }
   pageCleanups.push(remove);
   reducedPanelMotion.addEventListener('change',remove);
-  if (document.hidden) document.addEventListener('visibilitychange',start);
-  else start();
+  // History restoration can briefly mount the front page before a recipe.
+  // Wait a frame so navigation can dispose it before the video starts.
+  frame=requestAnimationFrame(()=>{
+    if (finished || !product.isConnected) return;
+    if (document.hidden) document.addEventListener('visibilitychange',start);
+    else start();
+  });
 }
 function connectMovies(){
   playPizzaIntro();
