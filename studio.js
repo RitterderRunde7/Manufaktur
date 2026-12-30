@@ -311,7 +311,7 @@ function matchingRecipes(term,category='Alle') {
   const needle=foldSearch(term);
   return recipeTilesInOrder().filter(({d})=>
     (category==='Alle' ? (needle || d.ing.length) : d.cat===category)
-      && foldSearch(d.name+' '+d.cat+(d.waffleVariants?' Waffeln mit Bananen':'' )).includes(needle));
+      && foldSearch(d.name+' '+d.cat+(d.waffleVariants?' Waffeln mit Bananen':d.berlinerVariants?' Berliner Ofen Traditionell frittiert':'')).includes(needle));
 }
 function showSuggestions(term) {
   const list=document.querySelector('#suggestions');
@@ -351,6 +351,7 @@ function titleParts(recipe) {
   const match = recipe.name.match(/\s*(?:\((\d+(?:-\d+)?h(?:\d+m)?(?: & \d+h)?)\)| - (\d+h\d+m))$/);
   let title = match ? recipe.name.slice(0, match.index) : recipe.name;
   let time = match?.[1] || match?.[2];
+  if (recipe.name === 'Berliner Ofen - 2h30m') title = 'Berliner Pfannkuchen';
   if (recipe.name === 'Paninis (Mini-Brötchen 3h)') {
     title = 'Paninis (Mini-Brötchen)';
     time = '3h';

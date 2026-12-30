@@ -588,6 +588,7 @@ function closeChapters(){app.querySelector('.disclose')?.setAttribute('aria-expa
 document.addEventListener('click',e=>{if(!e.target.closest('.sections'))closeChapters()});
 // A saved baked Calzone only changes its own detail view, never the catalogue.
 function recipePhoto(d){
+  if (d.berlinerVariants) return berlinerVariantData(d,berlinerVariant);
   if (d.waffleVariants) return waffleVariantData(d,waffleVariant);
   return d.calzone && calzoneMethod==='baked'
     ? {pic:'assets/calzone-ofen.hd.webp',alt:'Im Ofen gebackene Calzone mit Tomatensauce und geschmolzenem Gouda'}
@@ -970,7 +971,7 @@ function updateLive(){
   });
   const lines=app.querySelectorAll('#ingredients .row');
   const ingredients=lines.length+' Zutaten';
-  const howLong=hasRollStockgareChoice(d)?(rollStockgareCold?'16 h':'9 h'):titleParts(d).time;
+  const howLong=hasRollStockgareChoice(d)?(rollStockgareCold?'16 h':'9 h'):titleParts(berlinerVariantData(d,berlinerVariant)||d).time;
   const unit=hasPortionPresets(d)||d.salad||d.udon||d.pesto?(qty===1?'Portion':'Portionen'):d.cat==='Pizza'&&!d.calzone?(qty===1?'Pizza':'Pizzen'):isLoafBread(d)?(qty===1?'Brot':'Brote'):d.bakeTimes?'Kuchen':d.briocheVariants?(qty===1?'Bun':'Buns'):'Stück';
   const onlyWeight=d.ganache||(d.baseMass&&!d.tzatziki);
   const single=isPanini(d)?fmt(qty)+(qty>1?' Bleche':' Blech'):onlyWeight?fmt(weight)+(d.ganache?' ml':' g'):fmt(qty)+' '+unit;
