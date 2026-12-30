@@ -11,21 +11,26 @@ function littleChef(header){
  const phase=(x,a,b)=>smooth((x-a)/(b-a)), frac=x=>x-Math.floor(x);
  const point=(x,y)=>({x,y}),lerp=(p,q,k)=>point(mix(p.x,q.x,k),mix(p.y,q.y,k));
  function move(o,x,y,r=0){return point(o.x+x*cos(r)-y*sin(r),o.y+y*cos(r)+x*sin(r))}
- let w,s,base,hatW,run,finish,approach,exit,dist,endDist,ratio,offset;
+ let w,s,base,hatW,hatHem,run,finish,approach,exit,dist,endDist,ratio,offset;
  const original=new Path2D(mark.querySelector('path').getAttribute('d'));
  function measure(){
    mark.style.transform='none';
    const a=header.getBoundingClientRect(),b=mark.getBoundingClientRect();
-   w=a.width;hatW=b.width;s=hatW/25;
-   base=b.top+b.height/2-a.top+59*s;
+   const bar=header.querySelector('.bar')?.getBoundingClientRect()||a;
+   const top=max(0,bar.top-a.top), bottom=min(a.height,bar.bottom-a.top);
+   // The existing drawing has ~84 units of vertical extent (including the cap).
+   // Fit that entire drawing in the actual navigation row, not below the header.
+   w=a.width;hatW=b.width;s=min(hatW/25,max(.18,(bottom-top-4)/84));
+   base=bottom-2;
+   hatHem=b.top+b.height*(32.5/36)-a.top;
    offset=b.left+b.width/2-a.left;
    dist=(w-offset)/s+26;endDist=offset/s+53+117;
-   const speed=86+min(34,max(0,w-380)*.044);
+   const speed=(86+min(34,max(0,w-380)*.044))*(hatW/25)/s;
    approach=dist/speed+.35;exit=endDist/(speed*.92)+.30;
    run=.42+approach;finish=run+4.72+exit;
    ratio=Math.min(8192/w,Math.max(2,Math.min(4,devicePixelRatio*2)));
-   layer.width=Math.ceil(w*ratio);layer.height=Math.ceil((base+5)*ratio);
-   layer.style.width=w+'px';layer.style.height=base+5+'px';
+   layer.width=Math.ceil(w*ratio);layer.height=Math.ceil(a.height*ratio);
+   layer.style.width=w+'px';layer.style.height=a.height+'px';
    return finish;
  }
  function state(t){
@@ -47,8 +52,10 @@ function littleChef(header){
    const head=point(-38.5+26*up-2.6*bend+1.6*duck+3.1*wave-2*walk+walk*v*.7*sin(beat),
       -24.9-20*up+3.2*bend+6*duck+v*.62*sin(beat*2-.5)*(1-walk)+.46*breathe-1.6*check-1.1*wave-1.72*walk+.65*bob);
    let angle=.022*sin(beat*2-.8)*v+.08*phase(z,-.53,.39)*(1-phase(z,1.2,1.7))-.105*duck+.085*check+.105*wave-.026*walk;
-   const seat=move(head,-3,-12.72,angle), size=mix(25,22.8,phase(z,1.35,2.10));
-   let pivot=point(-53,-59+14.5*25/36);
+   const seat=move(head,-3,-12.72,angle), size=mix(hatW/s,22.8,phase(z,1.35,2.10));
+   // Before lifting, the unscaled original logo's real hem is the grip point.
+   // Preserve the exact logo at handoff; then let it smoothly fit the smaller head.
+   let pivot=point(-53,(hatHem-base)/s);
    const grip=phase(z,1.12,1.33),arc=phase(z,1.65,2.20);
    pivot.x+=.8*grip;
    pivot.y+=1.25*grip;
@@ -178,7 +185,7 @@ function littleChef(header){
   let m=state(t);ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,layer.width,layer.height);
   ctx.setTransform(s*ratio,0,0,s*ratio,m.origin.x*ratio,m.origin.y*ratio);
   // The real logo stays inside the original hit target. Transform its lower hem.
-  let scale=m.size/25,x=m.origin.x+m.pivot.x*s-offset,y=m.origin.y+m.pivot.y*s-base+59*s-14.5*hatW/36;
+  let scale=m.size*s/hatW,x=m.origin.x+m.pivot.x*s-offset,y=m.origin.y+m.pivot.y*s-hatHem;
   mark.style.transformOrigin='50% 90.2777778%';
   mark.style.pointerEvents='none';
   mark.style.transform=t>=finish||m.z<1.12?'none':'translate('+x+'px,'+y+'px) rotate('+m.rot+'rad) scale('+scale+')';
@@ -187,48 +194,128 @@ function littleChef(header){
   return m;
  }}
 }
-// One visit per page load, independent of in-app navigation.
+// Demo mode: exactly one heist on the fifth genuine click/tap per document.
 const header=document.getElementById('masthead');
 if(!header?.querySelector('#recipe-sound-toggle .chef-mark') || !window.Path2D) return;
-const thief=littleChef(header);
-let elapsed=0,previous=null,frame;
-function resize(){
-  const old=thief.timing;
-  thief.measure();
-  const next=thief.timing;
-  if(old.finish){
-    const z=elapsed-old.run;
-    elapsed=z<0?elapsed*next.run/old.run:next.run+(z<=4.72?z:4.72+(z-4.72)*next.exit/old.exit);
+const DEMO_CLICKS=5;
+const MAX_TAP_MOVEMENT=10;
+const reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)');
+if(reduced?.matches)return;
+let clicks=0,activePointer=null,completedPointer=null,armed=false,launched=false,pendingFrame=0,dialogObserver=null;
+const supportsPointer='PointerEvent' in window;
+const clickOptions={capture:true,passive:true};
+
+function pointerDown(e){
+  if(!e.isTrusted)return;
+  completedPointer=null;
+  if(e.isPrimary===false || e.button!==0){
+    if(activePointer)activePointer.dragged=true;
+    return;
   }
-  paint();
+  activePointer={id:e.pointerId,x:e.clientX,y:e.clientY,dragged:false};
 }
-function paint(){
-  const pose=thief.paint(elapsed);
-  document.getElementById('app')?.style.setProperty('--chef-x',pose.origin.x+'px');
+function pointerMove(e){
+  if(activePointer?.id!==e.pointerId)return;
+  if(Math.hypot(e.clientX-activePointer.x,e.clientY-activePointer.y)>MAX_TAP_MOVEMENT)activePointer.dragged=true;
 }
-function animate(now){
-  if(document.hidden)return;
-  if(previous!==null)elapsed+=Math.min(.075,(now-previous)/1000);
-  previous=now;
-  paint();
-  if(elapsed<thief.timing.finish)frame=requestAnimationFrame(animate);
-  else {
-    header.classList.add('chef-gone');
-    header.classList.remove('chef-visit');
-    document.getElementById('app')?.style.removeProperty('--chef-x');
-    thief.remove();
-    window.removeEventListener('resize',resize);
-    document.removeEventListener('visibilitychange',wake);
+function pointerUp(e){
+  if(activePointer?.id!==e.pointerId)return;
+  pointerMove(e);
+  completedPointer={valid:!activePointer.dragged&&e.isTrusted,at:performance.now()};
+  activePointer=null;
+}
+function pointerCancel(e){
+  if(activePointer?.id===e.pointerId)activePointer=null;
+  completedPointer=null;
+}
+function removeClickCounter(){
+  document.removeEventListener('pointerdown',pointerDown,true);
+  document.removeEventListener('pointermove',pointerMove,true);
+  document.removeEventListener('pointerup',pointerUp,true);
+  document.removeEventListener('pointercancel',pointerCancel,true);
+  document.removeEventListener('click',countClick,true);
+}
+function countClick(e){
+  if(armed || !e.isTrusted || e.button!==0 || e.detail===0)return;
+  // Native swipe gestures usually emit no click. This also rejects any
+  // click that a pointer drag generated when released (e.g. carousel).
+  const valid=!supportsPointer || (completedPointer?.valid&&performance.now()-completedPointer.at<1000);
+  completedPointer=null;
+  if(!valid)return;
+  if(++clicks<DEMO_CLICKS)return;
+  armed=true;
+  removeClickCounter();
+  // Let the fifth click finish its own navigation or dialog action first.
+  // If the header is off-screen/covered, play once as soon as it is visible.
+  window.addEventListener('scroll',queueLaunch,{capture:true,passive:true});
+  window.addEventListener('resize',queueLaunch,{passive:true});
+  document.addEventListener('visibilitychange',queueLaunch);
+  document.addEventListener('click',queueLaunch,true);
+  if(window.MutationObserver){
+    dialogObserver=new MutationObserver(queueLaunch);
+    for(const d of document.querySelectorAll('dialog'))dialogObserver.observe(d,{attributes:true,attributeFilter:['open']});
   }
+  queueLaunch();
 }
-function wake(){
-  cancelAnimationFrame(frame);
-  previous=null;
-  if(!document.hidden)frame=requestAnimationFrame(animate);
+function queueLaunch(){
+  if(!armed||launched||pendingFrame)return;
+  pendingFrame=requestAnimationFrame(()=>{
+    pendingFrame=0;
+    if(document.hidden||document.querySelector('dialog[open]'))return;
+    const rect=header.getBoundingClientRect();
+    if(!rect.width||rect.top<-.5||rect.bottom>innerHeight+.5)return;
+    launched=true;
+    window.removeEventListener('scroll',queueLaunch,true);
+    window.removeEventListener('resize',queueLaunch);
+    document.removeEventListener('visibilitychange',queueLaunch);
+    document.removeEventListener('click',queueLaunch,true);
+    dialogObserver?.disconnect();
+    launch();
+  });
 }
-header.classList.add('chef-visit');
-resize();
-window.addEventListener('resize',resize);
-document.addEventListener('visibilitychange',wake);
-wake();
+function launch(){
+  const thief=littleChef(header);
+  let elapsed=0,previous=null,frame;
+  function resize(){
+    const old=thief.timing;
+    thief.measure();
+    const next=thief.timing;
+    if(old.finish){
+      const z=elapsed-old.run;
+      elapsed=z<0?elapsed*next.run/old.run:next.run+(z<=4.72?z:4.72+(z-4.72)*next.exit/old.exit);
+    }
+    thief.paint(elapsed);
+  }
+  function animate(now){
+    if(document.hidden)return;
+    if(previous!==null)elapsed+=Math.min(.075,(now-previous)/1000);
+    previous=now;
+    thief.paint(elapsed);
+    if(elapsed<thief.timing.finish)frame=requestAnimationFrame(animate);
+    else {
+      header.classList.add('chef-gone');
+      header.classList.remove('chef-visit');
+      thief.remove();
+      window.removeEventListener('resize',resize);
+      document.removeEventListener('visibilitychange',wake);
+    }
+  }
+  function wake(){
+    cancelAnimationFrame(frame);
+    previous=null;
+    if(!document.hidden)frame=requestAnimationFrame(animate);
+  }
+  header.classList.add('chef-visit');
+  resize();
+  window.addEventListener('resize',resize);
+  document.addEventListener('visibilitychange',wake);
+  wake();
+}
+if(supportsPointer){
+  document.addEventListener('pointerdown',pointerDown,clickOptions);
+  document.addEventListener('pointermove',pointerMove,clickOptions);
+  document.addEventListener('pointerup',pointerUp,clickOptions);
+  document.addEventListener('pointercancel',pointerCancel,clickOptions);
+}
+document.addEventListener('click',countClick,true);
 })();
