@@ -4737,7 +4737,7 @@ data.push({
     [
       "Teiglinge formen",
       "15min",
-      "Rundschleifen, flach drücken"
+      "Rundschleifen, bei 105 g auf ca. 8 cm Breite drücken"
     ],
     [
       "Stückgare",
@@ -4758,7 +4758,7 @@ data.push({
   "notes": [
     "Wasser und Milch handwarm (ca. 25–30 °C) mit Hefe und Zucker verrühren. Mehl, Ei und Salz zugeben. 5–7 Minuten langsam bis mittel kneten, dann zimmerwarme Butter in kleinen Portionen einkneten. Weitere 7–10 Minuten kneten, bis ein elastischer, glatter Teig entsteht. Fensterprobe: vorsichtig zu einer dünnen Membran ausziehen; nicht mit Mehl trocken machen.",
     "Teig abgedeckt etwa eine Stunde bei 24–26 °C gehen lassen. Er sollte sichtbar luftig sein und sich dem doppelten Volumen nähern. Ist die Küche kühler, braucht er länger: lieber die Gare verlängern als zu früh backen.",
-    "In die eingestellte Stückzahl gleich schwerer Teiglinge teilen (Standard: 4 × 105 g). Die Ränder jedes Stücks zur Mitte einschlagen, mit Schluss nach unten rundschleifen, dann mit der flachen Hand auf etwa 8 cm drücken. Mit genügend Abstand aufs Backpapier legen; optional 10–11-cm-Burgerringe nutzen.",
+    "Den Teig in die eingestellte Anzahl gleich schwerer Stücke teilen (Standard: 4 × 105 g). Die Ränder jedes Stücks zur Mitte einschlagen und mit dem Schluss nach unten rundschleifen, bis eine glatte, gespannte Oberfläche entsteht. Jeden Teigling mit der flachen Hand sanft flach drücken: Bei 105 g soll er etwa 8 cm breit sein (Durchmesser) und etwa 2 cm hoch bleiben. So entsteht die typische breite Burger-Bun-Form. Mit genügend Abstand auf Backpapier legen; optional 10–11-cm-Burgerringe nutzen.",
     "Die Stückgare endet, wenn die Teiglinge deutlich aufgegangen sind und ein leichter Fingerdruck langsam zurückfedert. In den letzten 20 Minuten den Ofen vorheizen.",
     "Für die glänzende goldene Kruste das separate Ei mit der Milch glatt verquirlen. Beides zimmerwarm verwenden. Erst nach der Stückgare mit einem weichen Pinsel dünn auftragen, ohne Druck; sofort mit weißem oder schwarzem Sesam bestreuen. Kein zusätzlicher Dampf nötig.",
     "Mittig bei 190 °C Ober-/Unterhitze 16–20 Minuten backen, bis satt goldbraun und durchgebacken (Kerntemperatur ca. 90–93 °C). Aus dem Ofen nehmen und auf einem Gitter auskühlen lassen.",
@@ -4851,7 +4851,7 @@ data.push({
         [
           "Teiglinge formen",
           "15min",
-          "Rundschleifen, flach drücken"
+          "Rundschleifen, bei 105 g auf ca. 8 cm Breite drücken"
         ],
         [
           "Stückgare",
@@ -4872,7 +4872,7 @@ data.push({
       "notes": [
         "Wasser und Milch handwarm (ca. 25–30 °C) mit Hefe und Zucker verrühren. Mehl, Ei und Salz zugeben. 5–7 Minuten langsam bis mittel kneten, dann zimmerwarme Butter in kleinen Portionen einkneten. Weitere 7–10 Minuten kneten, bis ein elastischer, glatter Teig entsteht. Fensterprobe: vorsichtig zu einer dünnen Membran ausziehen; nicht mit Mehl trocken machen.",
         "Teig abgedeckt etwa eine Stunde bei 24–26 °C gehen lassen. Er sollte sichtbar luftig sein und sich dem doppelten Volumen nähern. Ist die Küche kühler, braucht er länger: lieber die Gare verlängern als zu früh backen.",
-        "In die eingestellte Stückzahl gleich schwerer Teiglinge teilen (Standard: 4 × 105 g). Die Ränder jedes Stücks zur Mitte einschlagen, mit Schluss nach unten rundschleifen, dann mit der flachen Hand auf etwa 8 cm drücken. Mit genügend Abstand aufs Backpapier legen; optional 10–11-cm-Burgerringe nutzen.",
+        "Den Teig in die eingestellte Anzahl gleich schwerer Stücke teilen (Standard: 4 × 105 g). Die Ränder jedes Stücks zur Mitte einschlagen und mit dem Schluss nach unten rundschleifen, bis eine glatte, gespannte Oberfläche entsteht. Jeden Teigling mit der flachen Hand sanft flach drücken: Bei 105 g soll er etwa 8 cm breit sein (Durchmesser) und etwa 2 cm hoch bleiben. So entsteht die typische breite Burger-Bun-Form. Mit genügend Abstand auf Backpapier legen; optional 10–11-cm-Burgerringe nutzen.",
         "Die Stückgare endet, wenn die Teiglinge deutlich aufgegangen sind und ein leichter Fingerdruck langsam zurückfedert. In den letzten 20 Minuten den Ofen vorheizen.",
         "Für die glänzende goldene Kruste das separate Ei mit der Milch glatt verquirlen. Beides zimmerwarm verwenden. Erst nach der Stückgare mit einem weichen Pinsel dünn auftragen, ohne Druck; sofort mit weißem oder schwarzem Sesam bestreuen. Kein zusätzlicher Dampf nötig.",
         "Mittig bei 190 °C Ober-/Unterhitze 16–20 Minuten backen, bis satt goldbraun und durchgebacken (Kerntemperatur ca. 90–93 °C). Aus dem Ofen nehmen und auf einem Gitter auskühlen lassen.",
@@ -4952,7 +4952,7 @@ data.push({
         [
           "Teiglinge formen",
           "15min",
-          "Rundschleifen, flach drücken"
+          "Rundschleifen, bei 105 g auf ca. 8 cm Breite drücken"
         ],
         [
           "Stückgare",
@@ -4973,7 +4973,7 @@ data.push({
       "notes": [
         "Sojamilch und Wasser handwarm (ca. 25–30 °C) mit Hefe und Zucker verrühren. Mehl und Salz zugeben; 5–7 Minuten kneten, bis sich der Teig verbindet. Weiche vegane Butter portionsweise zugeben und weitere 7–10 Minuten zu einem glatten, elastischen Teig kneten. Sojamilch unterstützt die Struktur; kein Ei oder tierische Milch notwendig.",
         "Teig 65 Minuten bei 24–26 °C abgedeckt gehen lassen, bis er deutlich gewachsen ist und sich dem doppelten Volumen nähert. Wenn nötig länger gehen lassen.",
-        "Die eingestellte Stückzahl gleich schwerer Teiglinge portionieren (Standard: 4 × 105 g), rundschleifen und auf etwa 8 cm drücken. Mit genügend Abstand auf Backpapier setzen; optional 10–11-cm-Burgerringe nutzen.",
+        "Den Teig in die eingestellte Anzahl gleich schwerer Stücke teilen (Standard: 4 × 105 g). Die Ränder jedes Stücks zur Mitte einschlagen und mit dem Schluss nach unten rundschleifen, bis eine glatte, gespannte Oberfläche entsteht. Jeden Teigling mit der flachen Hand sanft flach drücken: Bei 105 g soll er etwa 8 cm breit sein (Durchmesser) und etwa 2 cm hoch bleiben. So entsteht die typische breite Burger-Bun-Form. Mit genügend Abstand auf Backpapier legen; optional 10–11-cm-Burgerringe nutzen.",
         "Die Teiglinge 45 Minuten abgedeckt gehen lassen, bis sie sich luftig anfühlen; bei Bedarf die Zeit anpassen. Ofen in den letzten 20 Minuten vorheizen.",
         "Für die vegane Glanzschicht Sojasahne (optional mit einer kleinen Prise Kurkuma für wärmeren Goldton) dünn aufstreichen. Sofort mit Sesam bestreuen. Die Sojasahne ersetzt hier die Ei-Milch-Glasur vollständig.",
         "Bei 180 °C Ober-/Unterhitze 25–30 Minuten backen, ab Minute 25 prüfen: Die Buns sollen goldbraun und durchgebacken sein (Kerntemperatur ca. 90–93 °C). Aus dem Ofen nehmen und auf einem Gitter auskühlen lassen.",
@@ -6145,13 +6145,50 @@ function iphoneGuideMarkup(photos) {
   </div>`;
 }
 
+function briocheFormGuideMarkup() {
+  return `<div class="brioche-form-guide" aria-label="Brioche-Teiglinge richtig formen">
+    <figure class="brioche-form-figure">
+      <img class="brioche-form-image" src="assets/brioche-formanleitung.webp?v=6.23" width="1254" height="1254" loading="lazy" decoding="async" alt="105-Gramm-Teigkugel, mit der flachen Hand auf 8 cm Durchmesser gedrückt; darunter neun geformte Teiglinge auf einem Backblech.">
+      <figcaption>8 cm Durchmesser. Beispiel mit 9 Teiglingen.</figcaption>
+    </figure>
+    <figure class="brioche-form-figure brioche-form-film">
+      <div class="brioche-form-player" data-state="paused">
+        <video width="736" height="416" src="assets/brioche-formen.mp4?v=6.23" poster="assets/brioche-formen-poster.webp?v=6.23" preload="none" muted playsinline aria-label="Teigkugel flach drücken und auf das Blech legen" onplay="syncBriocheFormVideo(this)" onpause="syncBriocheFormVideo(this)" onended="syncBriocheFormVideo(this)"></video>
+        <button class="brioche-form-play" type="button" aria-label="Formvideo abspielen" onclick="toggleBriocheFormVideo(this)">
+          <svg class="brioche-icon-play" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13c0 .7.7 1.1 1.3.8l10-6.5a.9.9 0 0 0 0-1.6l-10-6.5c-.6-.3-1.3.1-1.3.8Z"/></svg>
+          <svg class="brioche-icon-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"/></svg>
+          <svg class="brioche-icon-replay" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 11a7.5 7.5 0 1 1 2.2 6.4M4.5 11V5m0 6h6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+      <figcaption>Formen im Video · 12 Sek.</figcaption>
+    </figure>
+  </div>`;
+}
+
+function syncBriocheFormVideo(video) {
+  const player=video.closest('.brioche-form-player');
+  if (!player) return;
+  const state=video.ended?'ended':video.paused?'paused':'playing';
+  player.dataset.state=state;
+  player.querySelector('button').setAttribute('aria-label',state==='ended'?'Formvideo erneut abspielen':state==='playing'?'Formvideo pausieren':'Formvideo abspielen');
+}
+
+function toggleBriocheFormVideo(button) {
+  const video=button.closest('.brioche-form-player').querySelector('video');
+  if (!video.paused && !video.ended) { video.pause(); return; }
+  if (video.ended) video.currentTime=0;
+  video.muted=true;
+  const playing=video.play();
+  if (playing && typeof playing.catch==='function') playing.catch(()=>{video.controls=true;button.hidden=true;});
+}
+
 function recipeNotesMarkup(recipe) {
   if (recipe.waffleVariants) recipe=waffleVariantData(recipe,waffleVariant);
   if (recipe.iphoneGuide) return iphoneGuideMarkup(recipe.iphoneGuide);
   if (recipe.briocheVariants) {
     const variant = briocheVariantData(recipe,briocheVariant);
     const headings = ['Teig','Stockgare','Formen','Stückgare','Glanz & Sesam','Backen','Passend für 150-g-Pattys'];
-    return variant.notes.map((note,index) => `<h3>${esc(headings[index])}</h3><p class="note">${esc(note)}</p>`).join('');
+    return variant.notes.map((note,index) => `<h3>${esc(headings[index])}</h3><p class="note">${esc(note)}</p>${index===2?briocheFormGuideMarkup():''}`).join('');
   }
   return recipe.notes.map((note, index) => {
     if (recipe.filling && index === 0 && recipeFilling(filling) !== recipeFillings.raisins) return '';
