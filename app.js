@@ -5404,6 +5404,7 @@ function animateRecipeScenes(grid, hero, returning) {
   image.loading = 'eager';
   image.alt = '';
   image.className = 'moving-image';
+  if (!returning) image.classList.add('moving-to-cover');
   const frame = ({rect,radius})=>({
     left: rect.left+'px', top:rect.top+'px', width:rect.width+'px', height:rect.height+'px',
     borderRadius: radius
@@ -5537,6 +5538,7 @@ function openRecipe(i, settings, savedEntry = null, recordHistory = true, fromFe
   window.scrollTo({top: 0, behavior: 'instant'});
   const hero = app.querySelector('.hero');
   if (grid && hero && canAnimateRecipe()) {
+    hero.classList.add('shared-recipe-cover');
     animateRecipeScenes(grid, captureRecipeScene(hero), false);
   }
   if (recordHistory) writeRecipeHistory(true);

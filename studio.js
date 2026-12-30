@@ -396,8 +396,55 @@ const homePicks = {
 };
 const preferredLayout = () => readPreference('layout') === 'list' ? 'list' : 'grid';
 let galleryView = 'cards';
+let featureCoverTransition = null;
 function openFeature(id) {
-  openRecipe(id, undefined, null, true, true);
+  if (featureCoverTransition) return;
+  const card = idx < 0 && ['Rezepte','Tipps'].includes(mode)
+    ? app.querySelector(`.recipe-feature[data-recipe-index="${id}"]`) : null;
+  const open = () => openRecipe(id, undefined, null, true, true);
+  if (!card || !canAnimateRecipe()) return open();
+  const bounds = card.getBoundingClientRect();
+  if (!bounds.width || bounds.bottom <= 0 || bounds.top >= innerHeight ||
+      bounds.right <= 0 || bounds.left >= innerWidth) return open();
+
+  // A single shared-element expansion carries the selected card into the cover.
+  // The destination is static during the transition; no second image zoom.
+  const reveal = () => {
+    open();
+    const hero = app.querySelector('.hero');
+    hero?.classList.add('shared-recipe-cover');
+    return hero;
+  };
+  if (typeof document.startViewTransition === 'function') {
+    card.style.viewTransitionName = 'recipe-cover';
+    let hero, opened = false, transition;
+    try {
+      transition = document.startViewTransition(() => {
+        opened = true;
+        hero = reveal();
+        if (hero) hero.style.viewTransitionName = 'recipe-cover';
+      });
+    } catch {
+      card.style.viewTransitionName = '';
+      return reveal();
+    }
+    featureCoverTransition = transition;
+    transition.updateCallbackDone.catch(()=>{
+      if (!opened && card.isConnected) { opened = true; hero = reveal(); }
+    });
+    const clean = () => {
+      card.style.viewTransitionName = '';
+      if (hero) hero.style.viewTransitionName = '';
+      if (featureCoverTransition === transition) featureCoverTransition = null;
+    };
+    transition.finished.then(clean, clean);
+    return;
+  }
+
+  // Older browsers keep the same photo movement, but without a second zoom.
+  const origin = {selected:captureRecipeScene(card),cards:[]};
+  const hero = reveal();
+  if (hero) animateRecipeScenes(origin,captureRecipeScene(hero),false);
 }
 function credits() {
   return `<footer class="signature"><div class="frame"><div class="signature-top">

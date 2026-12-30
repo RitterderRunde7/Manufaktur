@@ -260,7 +260,7 @@ function galleryCards(entries,family){
   const cards=items.map(({d,i,caption},position)=>{
     const c=d.cat, title=family?familyNames[c]:titleParts(d).title;
     const goRecipe=`openFeature(${i})`,quantity=matchingRecipes('',c).length;
-    if (!family) return `<article class="feature-card recipe-feature editorial" onclick="if(!event.target.closest('button'))${goRecipe}">
+    if (!family) return `<article class="feature-card recipe-feature editorial" data-recipe-index="${i}" onclick="if(!event.target.closest('button'))${goRecipe}">
       <div class="feature-copy"><h2>${esc(title)}</h2><p>${esc(shortFacts(d))}</p></div>
       <button type="button" class="feature-image" aria-label="${esc(title)} öffnen" onclick="${goRecipe}">
         <img src="${d.pic}" loading="${Math.abs(position-shelfIndex)<=1?'eager':'lazy'}" alt="">
