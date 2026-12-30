@@ -20,6 +20,7 @@ button.text-btn,.crumbs button {padding:0;display:inline-flex;align-items:center
 .pizza-intro.finished {opacity:0}
 .waffle-intro {position:absolute;inset:0;pointer-events:none}
 .waffle-intro img,.waffle-intro video {display:block;width:100%;height:100%;object-fit:fill}
+.waffle-intro video {transition:none}
 /* Match the supplied film's measured edge colour at both the start and end. */
 .campaign.waffeln {--waffle-rose:#fadbe0;background:var(--waffle-rose)}
 .waffeln .product {--paper:var(--waffle-rose,#fadbe0)}

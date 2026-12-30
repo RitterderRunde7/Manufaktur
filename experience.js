@@ -123,10 +123,21 @@ function playWaffleIntro(){
   const poster=product?.querySelector('img');
   if (!poster || reducedPanelMotion.matches || navigator.connection?.saveData) return;
   const endSrc='assets/waffel-stibitzen-ende.webp?v=6.14';
-  let inView=false,started=false,finished=false,disposed=false,layer,video,timer,endImage;
+  let inView=false,started=false,finished=false,disposed=false,ready=false,hasPlayed=false,layer,video,timer,frame,paint;
+  // Decode the final still BEFORE playback. Never reload the visible start image
+  // at the end: Safari can briefly paint the old image or reset the movie surface.
+  const endImage=new Image();
+  endImage.alt=poster.alt;
+  endImage.width=poster.width;
+  endImage.height=poster.height;
+  endImage.decoding='async';
+  function installEnd(){
+    if (poster.parentNode===product) poster.replaceWith(endImage);
+  }
   function releaseVideo(){
     if (!video) return;
-    video.onplaying=video.onended=video.onerror=null;
+    if (frame!=null && video.cancelVideoFrameCallback) video.cancelVideoFrameCallback(frame);
+    video.onplaying=video.onended=video.onerror=video.ontimeupdate=null;
     video.pause();
     video.removeAttribute('src');
     video.load();
@@ -135,32 +146,49 @@ function playWaffleIntro(){
   function stop(){
     disposed=true;
     clearTimeout(timer);
+    cancelAnimationFrame(paint);
     document.removeEventListener('visibilitychange',maybeStart);
     reducedPanelMotion.removeEventListener('change',finish);
-    releaseVideo();
     layer?.remove();
+    releaseVideo();
   }
   function finish(){
-    if (disposed || finished || !started) return;
+    if (disposed || finished || !started || !ready) return;
     finished=true;
     clearTimeout(timer);
-    // Keep the video end visible until the matching still is decoded.
-    poster.src=endSrc;
-    const reveal=()=>{
-      if (disposed) return;
-      layer?.remove();
-      releaseVideo();
-    };
-    if (typeof poster.decode==='function') poster.decode().then(reveal,reveal);
-    else reveal();
+    cancelAnimationFrame(paint);
+    // Put the already-decoded still underneath, hide the movie BEFORE releasing
+    // its decoder, and leave the final still visible until a new homepage visit.
+    installEnd();
+    if (layer) layer.style.visibility='hidden';
+    video?.pause();
+    paint=requestAnimationFrame(()=>{
+      paint=requestAnimationFrame(()=>{
+        layer?.remove();
+        releaseVideo();
+      });
+    });
+  }
+  function nearEnd(time){
+    return Number.isFinite(video?.duration) && time>=video.duration-.14;
+  }
+  function watchFrame(_,meta){
+    if (disposed || finished || !video) return;
+    // The supplied clip is already motionless here. Freeze just before EOF
+    // so the iOS video compositor cannot expose the first frame on teardown.
+    if (nearEnd(meta.mediaTime)) return finish();
+    frame=video.requestVideoFrameCallback(watchFrame);
   }
   function fallback(){
     if (disposed || finished || !video?.parentNode) return;
+    if (hasPlayed) return finish();
+    cancelAnimationFrame(paint);
     const image=new Image();
     image.alt='';
     image.onerror=finish;
     image.onload=()=>{
       if(disposed||finished) return;
+      installEnd();
       clearTimeout(timer);
       timer=setTimeout(finish,4040);
     };
@@ -169,12 +197,10 @@ function playWaffleIntro(){
     image.src='assets/waffel-stibitzen.webp?v=6.14';
   }
   function maybeStart(){
-    if (disposed || started || !inView || document.hidden || !product.isConnected ||
+    if (disposed || started || !ready || !inView || document.hidden || !product.isConnected ||
         reducedPanelMotion.matches) return;
     started=true;
     document.removeEventListener('visibilitychange',maybeStart);
-    endImage=new Image();
-    endImage.src=endSrc;
     layer=document.createElement('span');
     layer.className='waffle-intro';
     layer.setAttribute('aria-hidden','true');
@@ -185,20 +211,39 @@ function playWaffleIntro(){
     layer.append(video);
     product.append(layer);
     video.onplaying=()=>{
+      if (finished || disposed) return;
+      hasPlayed=true;
       video.classList.add('rolling');
+      // Once the first movie frame is painted, replace the underlay with the
+      // final still. The start image is no longer present when the clip ends.
+      paint=requestAnimationFrame(()=>{
+        paint=requestAnimationFrame(()=>{if(!disposed&&!finished) installEnd()});
+      });
       clearTimeout(timer);
       timer=setTimeout(finish,7000);
+      if (video.requestVideoFrameCallback && frame==null)
+        frame=video.requestVideoFrameCallback(watchFrame);
     };
+    video.ontimeupdate=()=>{if (nearEnd(video.currentTime)) finish()};
     video.onended=finish;
     video.onerror=fallback;
     timer=setTimeout(finish,10000);
     video.src='assets/waffel-stibitzen.mp4?v=6.14';
     video.play().catch(fallback);
   }
+  function decoded(){
+    if(disposed||ready) return;
+    ready=true;
+    maybeStart();
+  }
   pageCleanups.push(stop);
   document.addEventListener('visibilitychange',maybeStart);
   reducedPanelMotion.addEventListener('change',finish);
   observeInView(product,visible=>{inView=visible;maybeStart()},.35);
+  endImage.src=endSrc;
+  if (typeof endImage.decode==='function') endImage.decode().then(decoded,()=>{});
+  else if (endImage.complete && endImage.naturalWidth) decoded();
+  else endImage.onload=decoded;
 }
 function connectMovies(){
   playPizzaIntro();
