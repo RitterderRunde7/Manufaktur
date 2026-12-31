@@ -4798,7 +4798,7 @@ data.push({
     [
       "Stückgare",
       "60min",
-      "24–26 °C"
+      "Auf dem Backblech, abgedeckt · 24–26 °C"
     ],
     [
       "Glasieren",
@@ -4814,8 +4814,8 @@ data.push({
   "notes": [
     "Wasser und Milch handwarm (ca. 25–30 °C) mit Hefe und Zucker verrühren. Mehl, Ei und Salz zugeben. 5–7 Minuten langsam bis mittel kneten, dann zimmerwarme Butter in kleinen Portionen einkneten. Weitere 7–10 Minuten kneten, bis ein elastischer, glatter Teig entsteht. Fensterprobe: vorsichtig zu einer dünnen Membran ausziehen; nicht mit Mehl trocken machen.",
     "Teig abgedeckt etwa eine Stunde bei 24–26 °C gehen lassen. Er sollte sichtbar luftig sein und sich dem doppelten Volumen nähern. Ist die Küche kühler, braucht er länger: lieber die Gare verlängern als zu früh backen.",
-    "Den Teig in die eingestellte Anzahl gleich schwerer Stücke teilen (Standard: 4 × 105 g). Die Ränder jedes Stücks zur Mitte einschlagen und mit dem Schluss nach unten rundschleifen, bis eine glatte, gespannte Oberfläche entsteht. Jeden Teigling mit der flachen Hand sanft flach drücken: Bei 105 g soll er etwa 8 cm breit sein (Durchmesser) und etwa 2 cm hoch bleiben. So entsteht die typische breite Burger-Bun-Form. Mit genügend Abstand auf Backpapier legen; optional 10–11-cm-Burgerringe nutzen.",
-    "Die Stückgare endet, wenn die Teiglinge deutlich aufgegangen sind und ein leichter Fingerdruck langsam zurückfedert. In den letzten 20 Minuten den Ofen vorheizen.",
+    "Den Teig in die eingestellte Anzahl gleich schwerer Stücke teilen (Standard: 4 × 105 g). Die Ränder jedes Stücks zur Mitte einschlagen und mit dem Schluss nach unten rundschleifen, bis eine glatte, gespannte Oberfläche entsteht. Jeden Teigling mit der flachen Hand sanft flach drücken: Bei 105 g soll er etwa 8 cm breit sein (Durchmesser) und etwa 2 cm hoch bleiben. So entsteht die typische breite Burger-Bun-Form. Mit genügend Abstand auf ein mit Backpapier belegtes Backblech legen; optional 10–11-cm-Burgerringe nutzen.",
+    "Die Teiglinge auf dem Backblech abgedeckt etwa 60 Minuten bei 24–26 °C gehen lassen. Sie sind bereit zum Backen, wenn sie deutlich aufgegangen sind und ein leichter Fingerdruck langsam zurückfedert. In den letzten 20 Minuten den Ofen vorheizen.",
     "Für die glänzende goldene Kruste das separate Ei mit der Milch glatt verquirlen. Beides zimmerwarm verwenden. Erst nach der Stückgare mit einem weichen Pinsel dünn auftragen, ohne Druck; sofort mit weißem oder schwarzem Sesam bestreuen. Kein zusätzlicher Dampf nötig.",
     "Mittig bei 190 °C Ober-/Unterhitze 16–20 Minuten backen, bis satt goldbraun und durchgebacken (Kerntemperatur ca. 90–93 °C). Aus dem Ofen nehmen und auf einem Gitter auskühlen lassen.",
     "Für ein 150-g-Patty sind etwa 10–11 cm fertiger Bun-Durchmesser sinnvoll. Das rohe Patty ungefähr 11–12 cm breit formen, da es beim Grillen schrumpft. Die Schnittflächen vor dem Belegen rösten: Das hält Feuchtigkeit von der Krume fern."
@@ -4912,7 +4912,7 @@ data.push({
         [
           "Stückgare",
           "60min",
-          "24–26 °C"
+          "Auf dem Backblech, abgedeckt · 24–26 °C"
         ],
         [
           "Glasieren",
@@ -4928,8 +4928,8 @@ data.push({
       "notes": [
         "Wasser und Milch handwarm (ca. 25–30 °C) mit Hefe und Zucker verrühren. Mehl, Ei und Salz zugeben. 5–7 Minuten langsam bis mittel kneten, dann zimmerwarme Butter in kleinen Portionen einkneten. Weitere 7–10 Minuten kneten, bis ein elastischer, glatter Teig entsteht. Fensterprobe: vorsichtig zu einer dünnen Membran ausziehen; nicht mit Mehl trocken machen.",
         "Teig abgedeckt etwa eine Stunde bei 24–26 °C gehen lassen. Er sollte sichtbar luftig sein und sich dem doppelten Volumen nähern. Ist die Küche kühler, braucht er länger: lieber die Gare verlängern als zu früh backen.",
-        "Den Teig in die eingestellte Anzahl gleich schwerer Stücke teilen (Standard: 4 × 105 g). Die Ränder jedes Stücks zur Mitte einschlagen und mit dem Schluss nach unten rundschleifen, bis eine glatte, gespannte Oberfläche entsteht. Jeden Teigling mit der flachen Hand sanft flach drücken: Bei 105 g soll er etwa 8 cm breit sein (Durchmesser) und etwa 2 cm hoch bleiben. So entsteht die typische breite Burger-Bun-Form. Mit genügend Abstand auf Backpapier legen; optional 10–11-cm-Burgerringe nutzen.",
-        "Die Stückgare endet, wenn die Teiglinge deutlich aufgegangen sind und ein leichter Fingerdruck langsam zurückfedert. In den letzten 20 Minuten den Ofen vorheizen.",
+        "Den Teig in die eingestellte Anzahl gleich schwerer Stücke teilen (Standard: 4 × 105 g). Die Ränder jedes Stücks zur Mitte einschlagen und mit dem Schluss nach unten rundschleifen, bis eine glatte, gespannte Oberfläche entsteht. Jeden Teigling mit der flachen Hand sanft flach drücken: Bei 105 g soll er etwa 8 cm breit sein (Durchmesser) und etwa 2 cm hoch bleiben. So entsteht die typische breite Burger-Bun-Form. Mit genügend Abstand auf ein mit Backpapier belegtes Backblech legen; optional 10–11-cm-Burgerringe nutzen.",
+        "Die Teiglinge auf dem Backblech abgedeckt etwa 60 Minuten bei 24–26 °C gehen lassen. Sie sind bereit zum Backen, wenn sie deutlich aufgegangen sind und ein leichter Fingerdruck langsam zurückfedert. In den letzten 20 Minuten den Ofen vorheizen.",
         "Für die glänzende goldene Kruste das separate Ei mit der Milch glatt verquirlen. Beides zimmerwarm verwenden. Erst nach der Stückgare mit einem weichen Pinsel dünn auftragen, ohne Druck; sofort mit weißem oder schwarzem Sesam bestreuen. Kein zusätzlicher Dampf nötig.",
         "Mittig bei 190 °C Ober-/Unterhitze 16–20 Minuten backen, bis satt goldbraun und durchgebacken (Kerntemperatur ca. 90–93 °C). Aus dem Ofen nehmen und auf einem Gitter auskühlen lassen.",
         "Für ein 150-g-Patty sind etwa 10–11 cm fertiger Bun-Durchmesser sinnvoll. Das rohe Patty ungefähr 11–12 cm breit formen, da es beim Grillen schrumpft. Die Schnittflächen vor dem Belegen rösten: Das hält Feuchtigkeit von der Krume fern."
@@ -5013,7 +5013,7 @@ data.push({
         [
           "Stückgare",
           "45min",
-          "24–26 °C"
+          "Auf dem Backblech, abgedeckt · 24–26 °C"
         ],
         [
           "Glasieren",
@@ -5029,8 +5029,8 @@ data.push({
       "notes": [
         "Sojamilch und Wasser handwarm (ca. 25–30 °C) mit Hefe und Zucker verrühren. Mehl und Salz zugeben; 5–7 Minuten kneten, bis sich der Teig verbindet. Weiche vegane Butter portionsweise zugeben und weitere 7–10 Minuten zu einem glatten, elastischen Teig kneten. Sojamilch unterstützt die Struktur.",
         "Teig 65 Minuten bei 24–26 °C abgedeckt gehen lassen, bis er deutlich gewachsen ist und sich dem doppelten Volumen nähert. Wenn nötig länger gehen lassen.",
-        "Den Teig in die eingestellte Anzahl gleich schwerer Stücke teilen (Standard: 4 × 105 g). Die Ränder jedes Stücks zur Mitte einschlagen und mit dem Schluss nach unten rundschleifen, bis eine glatte, gespannte Oberfläche entsteht. Jeden Teigling mit der flachen Hand sanft flach drücken: Bei 105 g soll er etwa 8 cm breit sein (Durchmesser) und etwa 2 cm hoch bleiben. So entsteht die typische breite Burger-Bun-Form. Mit genügend Abstand auf Backpapier legen; optional 10–11-cm-Burgerringe nutzen.",
-        "Die Teiglinge 45 Minuten abgedeckt gehen lassen, bis sie sich luftig anfühlen; bei Bedarf die Zeit anpassen. Ofen in den letzten 20 Minuten vorheizen.",
+        "Den Teig in die eingestellte Anzahl gleich schwerer Stücke teilen (Standard: 4 × 105 g). Die Ränder jedes Stücks zur Mitte einschlagen und mit dem Schluss nach unten rundschleifen, bis eine glatte, gespannte Oberfläche entsteht. Jeden Teigling mit der flachen Hand sanft flach drücken: Bei 105 g soll er etwa 8 cm breit sein (Durchmesser) und etwa 2 cm hoch bleiben. So entsteht die typische breite Burger-Bun-Form. Mit genügend Abstand auf ein mit Backpapier belegtes Backblech legen; optional 10–11-cm-Burgerringe nutzen.",
+        "Die Teiglinge auf dem Backblech abgedeckt etwa 45 Minuten bei 24–26 °C gehen lassen, bis sie sich luftig anfühlen; bei Bedarf die Zeit anpassen. Ofen in den letzten 20 Minuten vorheizen.",
         "Für die vegane Glanzschicht Sojasahne (optional mit einer kleinen Prise Kurkuma für wärmeren Goldton) dünn aufstreichen. Sofort mit Sesam bestreuen. Die Sojasahne ersetzt hier die Ei-Milch-Glasur vollständig.",
         "Bei 180 °C Ober-/Unterhitze 25–30 Minuten backen, ab Minute 25 prüfen: Die Buns sollen goldbraun und durchgebacken sein (Kerntemperatur ca. 90–93 °C). Aus dem Ofen nehmen und auf einem Gitter auskühlen lassen.",
         "Für ein 150-g-Patty sind etwa 10–11 cm fertiger Bun-Durchmesser sinnvoll. Das rohe Patty ca. 11–12 cm breit formen; es schrumpft beim Braten. Die Schnittflächen vor dem Belegen rösten, damit die Krume nicht sofort durchweicht."
