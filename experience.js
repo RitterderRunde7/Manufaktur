@@ -914,6 +914,18 @@ function presetTitle(group){
   const title=group.getAttribute('aria-label')||'';
   return title.replace(' auswählen','').replace('Pesto zubereiten','Zubereitung').replace('Calzone zubereiten','Zubereitung');
 }
+function muffinPanIcon(pan){
+  const paper = `<path d="M11 17 Q7 16 8.5 12 Q9 9 12 8.5 Q13 4.5 18 5 Q21 1 26 4 Q31 3.8 32 8 Q36 9 36 13 Q37 16 33 17 C30 17 30 19 26 17.5 Q22 20 18 17.5 Q15 19 11 17 Z"/>
+    <path d="M11 17 L14 28 Q22 31 30 28 L33 17 M15 18.2 L17 27 M19.7 19 L20.3 27.8 M24.3 19 L23.7 27.8 M29 18.2 L27 27 M14 12 Q15 10 17 10 M22 7 L23 7.5 M26 11 Q28 10 29 12 M20 14 L21 13"/>`;
+  const svg = paths => `<svg class="ico" aria-hidden="true" viewBox="0 0 44 32" fill="none" stroke="black" style="stroke-width:1.15" stroke-linecap="round" stroke-linejoin="round">${paths}</svg>`;
+  if(pan === 'paper') return svg(paper);
+  const rows = [0,1,2].map(row => [0,1,2,3].map(col =>
+    `<path transform="translate(${12+8*col-2.8*row} ${7+7.8*row})" d="M-3.1 0 C-3.1 -4.7 3.1 -4.7 3.1 0 Q3.1 1.35 0 1.05 Q-3.1 1.35 -3.1 0 Z M-2.2 1 L-1.6 2.55 Q0 3.05 1.6 2.55 L2.2 1"/>`
+  ).join('')).join('');
+  return svg(`<g transform="rotate(6 22 16)">
+    <path d="M7.8 4 Q8.7 1.6 11.6 1.6 H38 Q43 1.6 41.3 6 L34.7 24.5 Q33.8 27 30.5 27 H4.7 Q.6 27 2 23 Z M2 25 Q2.2 29 6 29 H30 Q34 29 35.4 26 L41.3 9"/>
+    ${rows}</g>`);
+}
 function enhanceOptions(){
   const controls=app.querySelector('#options');
   const field=controls.querySelector('.quantity-field');
@@ -939,8 +951,9 @@ function enhanceOptions(){
     const d=data[idx];
     group.querySelectorAll('button').forEach((b,i)=>{
       const symbol=d.bakeTimes?'Kuchen':isLoafBread(d)?'Brot':d.cat==='Pizza'?'Pizza':d.cat==='Küche'?'Küche':'Maß';
-      b.insertAdjacentHTML('afterbegin',ico(symbol));
-      b.style.setProperty('--icon-size',(22+i*4)+'px');
+      const pan=b.dataset.muffinPan;
+      b.insertAdjacentHTML('afterbegin',pan ? muffinPanIcon(pan) : ico(symbol));
+      b.style.setProperty('--icon-size',pan ? '44px' : (22+i*4)+'px');
       // Keep original labels and units intact, even on a narrow phone.
       const label=b.querySelector('strong');
       label.innerHTML=label.innerHTML.replace(' · ','<br>');
