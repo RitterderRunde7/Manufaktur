@@ -1945,8 +1945,8 @@ const data=[
       "Im vorgeheizten Backofen bei 180 °C Ober-/Unterhitze auf der mittleren Schiene etwa 20 Minuten backen. Gegen Ende mit einem Einstichthermometer von oben bis zur halben Höhe eines Muffins messen: 93–96 °C Kerntemperatur. Stäbchenprobe: Einen Zahnstocher von oben bis zur Mitte stechen; einige feuchte Krümel sind in Ordnung, roher Teig nicht. Wähle für die Stäbchenprobe eine Stelle ohne Füllstückchen, damit geschmolzene Füllung das Ergebnis nicht verfälscht.",
       "Die Muffins abkühlen lassen und nach Belieben mit Zuckerguss, Ganache oder anderen Toppings verzieren."
     ],
-    "pic": "assets/muffins-ganache-john-schraeg.jpg",
-    "alt": "Zwölf Muffins mit glänzender Ganache und Schokostreuseln in der roten Coox-Muffinform, schräg aufgenommen",
+    "pic": "assets/muffins.webp",
+    "alt": "Bunte Muffins mit Zuckerstreuseln in einer roten Muffinform",
     "hint": "",
     "hyd": "Original Rezept",
     "oilCfg": [

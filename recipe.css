@@ -550,15 +550,19 @@ img[src="assets/sauerteig-verhaeltnis.webp"] {object-position:25% center}
 .recipe-photo-gallery .recipe-photo-open img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;user-select:none;-webkit-user-drag:none}
 .recipe-photo-gallery.hero-art::after {pointer-events:none;z-index:1}
 .recipe-photo-gallery .zoom {z-index:2}
-.recipe-photo-navigation {position:absolute;top:15px;right:15px;z-index:4;display:flex;align-items:center;gap:0;padding:2px 3px;border-radius:999px;background:rgba(30,30,32,.68);color:white;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 2px 8px #0001}
-.recipe-photo-navigation button {height:34px;width:30px;display:grid;place-items:center;padding:0;border:0;background:transparent;color:inherit;border-radius:999px;touch-action:manipulation;transform:none!important}
-.recipe-photo-navigation .photo-arrow svg {width:14px;height:14px}
-.recipe-photo-navigation .photo-dot {width:26px}
+.recipe-photo-navigation {position:absolute;bottom:15px;right:15px;z-index:4;display:flex;align-items:center;gap:0;height:28px;padding:0 3px;border-radius:12px;background:rgba(30,30,32,.68);color:white;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 2px 8px #0001}
+.recipe-photo-navigation button {height:28px;width:25px;display:grid;place-items:center;padding:0;border:0;background:transparent;color:inherit;border-radius:999px;touch-action:manipulation;transform:none!important}
+.recipe-photo-navigation .photo-arrow svg {width:12px;height:12px}
+.recipe-photo-navigation .photo-dot {width:20px}
 .photo-dot span {width:6px;height:6px;border-radius:999px;background:rgba(255,255,255,.55);transition:width .22s ease,background .22s ease}
 .photo-dot[aria-pressed=true] span {width:14px;background:white}
 .recipe-photo-navigation button:hover {background:#ffffff20}
 #method .ganache-application {margin:30px 0 8px}
 #method .ganache-application img {width:100%;height:auto;border-radius:18px;cursor:zoom-in}
 #method .ganache-application figcaption {color:var(--muted);font-size:14px;margin-top:8px;line-height:1.4;text-align:center}
-@media (max-width:480px){.recipe-photo-navigation{right:12px;top:12px}.recipe-photo-navigation button{height:36px;width:32px}.recipe-photo-navigation .photo-dot{width:26px}}
+@media (max-width:480px){.recipe-photo-navigation{right:12px;bottom:12px}.side-photo.recipe-photo-gallery .zoom {right:12px;top:12px}}
 @media (prefers-reduced-motion:reduce){.photo-dot span{transition:none}}
+
+/* Place both photo badges along the same edge with enough room even on small iPhones. */
+.recipe-photo-gallery .recipe-photo-notice {max-width:calc(100% - 126px);min-height:28px;display:flex;align-items:center}
+.side-photo.recipe-photo-gallery .zoom {top:15px;bottom:auto}

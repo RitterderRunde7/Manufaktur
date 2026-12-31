@@ -600,7 +600,8 @@ const muffinOverheadPhoto={pic:'assets/muffins-ganache-john-oben.jpg',alt:'Zwöl
 function recipePhotos(d){
   const first=recipePhoto(d);
   if(d.briocheVariants && briocheVariant!=='vegan') return [first,{...first,pic:'assets/brioche-traditionell-john-oben.jpg',alt:'Drei grünlich eingefärbte traditionelle Brioche-Burgerbrötchen mit Sesam, von oben aufgenommen'}];
-  if(isMuffin(d)||d.ganache) return [first,muffinOverheadPhoto];
+  if(isMuffin(d)) return [first,{pic:'assets/muffins-ganache-john-schraeg.jpg',alt:'Zwölf Muffins mit glänzender Ganache und Schokostreuseln in der roten Coox-Muffinform, schräg aufgenommen'},muffinOverheadPhoto];
+  if(d.ganache) return [first,muffinOverheadPhoto];
   return [first];
 }
 function recipePhotoMarkup(d,kind){
