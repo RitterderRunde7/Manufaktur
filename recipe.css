@@ -533,3 +533,7 @@ img[src="assets/sauerteig-verhaeltnis.webp"] {object-position:25% center}
 .bake-event-step .mixer-tool {width:25px;height:25px}
 .recipe-photo-notice {position:absolute;z-index:2;bottom:15px;left:15px;max-width:calc(100% - 86px);background:rgba(255,255,255,.92);color:#242424;padding:6px 10px;border-radius:12px;font-size:12px;font-weight:600;line-height:1.28;text-align:left;pointer-events:none;box-shadow:0 2px 8px #0001}
 @media (max-width:480px){.recipe-photo-notice{bottom:12px;left:12px;font-size:11px}.mixer-tool{width:29px;height:29px}}
+
+/* Accurate, theme-aware cutaway of a filled muffin liner. */
+#method .muffin-fill-guide {margin:8px auto 28px;width:min(100%,360px)}
+#method .muffin-fill-guide svg {display:block;width:100%;height:auto;overflow:visible}

@@ -6332,11 +6332,46 @@ function mixerToolMarkup(keys) {
 }
 function mixerNoteMarkup(recipe,index) {return mixerToolMarkup(mixerNoteTools[recipe.name]?.[index]);}
 function mixerStepMarkup(recipe,name) {return mixerToolMarkup(mixerStepTools[recipe.name]?.[name]);}
+function muffinFillDiagram() {
+  // A cutaway with a geometrically exact two-thirds height guide: y=48 to 192, batter level y=96.
+  return `<figure class="muffin-fill-guide">
+    <svg viewBox="0 0 318 218" role="img" aria-labelledby="muffin-fill-title muffin-fill-desc" xmlns="http://www.w3.org/2000/svg">
+      <title id="muffin-fill-title">Papierförmchen mit Teig bis zu zwei Dritteln der Höhe</title>
+      <desc id="muffin-fill-desc">Seitlicher Querschnitt eines einzelnen Muffin-Papierförmchens. Der Teig reicht bis zur blauen Fülllinie. Das obere Drittel bleibt zum Aufgehen frei.</desc>
+      <g stroke-linecap="round" stroke-linejoin="round">
+        <!-- Back of crimped paper rim, visible above raw batter. -->
+        <path d="M25 48 Q109 8 193 48 L173 192 Q109 208 45 192 Z" fill="var(--soft)" stroke="var(--muted)" stroke-width="1.6"/>
+        <ellipse cx="109" cy="48" rx="84" ry="15" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.8"/>
+        <path d="M25 48 L45 192 Q109 208 173 192 L193 48" fill="none" stroke="var(--ink)" stroke-width="2.1"/>
+        <!-- Flutes in the empty upper portion of the paper. -->
+        <path d="M34 53l6 43m15-37 4 37m15-33 3 33m15-31 1 31m16-30v30m17-31-1 31m15-33-3 33m15-37-4 37m15-43-6 43" fill="none" stroke="var(--muted)" stroke-opacity=".48" stroke-width="1.5"/>
+        <!-- Raw batter, shown in a cutaway (not a baked muffin). -->
+        <path d="M32 96 Q109 105 186 96 L173 192 Q109 208 45 192 Z" fill="#eac88d" stroke="#9e7547" stroke-width="1.4"/>
+        <ellipse cx="109" cy="96" rx="77" ry="9.5" fill="#f3dcac" stroke="#9e7547" stroke-width="1.4"/>
+        <g fill="#cfa870" opacity=".65"><circle cx="72" cy="129" r="2"/><circle cx="134" cy="142" r="2.4"/><circle cx="91" cy="169" r="1.7"/><circle cx="151" cy="174" r="1.5"/><circle cx="113" cy="119" r="1.3"/></g>
+        <!-- The folded sides of the cutaway paper cup. -->
+        <path d="M25 48 L45 192 Q52 197 61 197 L50 59 M193 48 L173 192 Q166 197 157 197 L168 59" fill="var(--soft)" fill-opacity=".92" stroke="var(--ink)" stroke-width="1.5"/>
+        <path d="M35 55l20 139m128-139-20 139 M61 197Q109 209 157 197" fill="none" stroke="var(--muted)" stroke-opacity=".7" stroke-width="1.4"/>
+        <path d="M25 48Q109 78 193 48" fill="none" stroke="var(--ink)" stroke-width="1.8"/>
+        <!-- Level and bracket; the lower 96 pixels of the 144-pixel height are filled. -->
+        <path d="M23 96H205" stroke="var(--accent)" stroke-width="1.6" stroke-dasharray="4 4"/>
+        <path d="M210 96h7v96h-7" stroke="var(--accent)" stroke-width="2" fill="none"/>
+        <path d="M210 48h7v48h-7" stroke="var(--muted)" stroke-opacity=".65" stroke-width="1.5" fill="none"/>
+      </g>
+      <g font-family="system-ui, -apple-system, sans-serif">
+        <text x="226" y="71" font-size="12" font-weight="550" fill="var(--muted)">frei lassen</text>
+        <text x="226" y="137" font-size="17" font-weight="700" fill="var(--accent)">ca. ⅔</text>
+        <text x="226" y="153" font-size="11.5" font-weight="550" fill="var(--muted)">Füllhöhe</text>
+      </g>
+    </svg>
+  </figure>`;
+}
 function recipeNotesMarkup(recipe) {
   if (recipe.ganache) return ganachePreparation(recipe);
   if (isMuffin(recipe)) {
-    const fill=muffinPan==='paper'?'Papierförmchen in ein Muffinblech stellen. Pro Förmchen etwa 60 g Teig einfüllen (ca. zwei Drittel).':muffinPan==='coox'?'Die Coox-Mulden ausklappen. Pro Mulde etwa 75 g Teig einfüllen (ca. zwei Drittel).':`Pro Förmchen etwa ${fmt(weight)} g Teig einfüllen. Die Form sollte zu etwa zwei Dritteln gefüllt sein.`;
-    return recipe.notes.map((note,index)=>`<p class="note">${mixerNoteMarkup(recipe,index)}${esc(index===1?fill:note)}</p>`).join('');
+    const fill=muffinPan==='paper'?'Papierförmchen in ein Muffinblech stellen. Pro Förmchen etwa 60 g Teig einfüllen.':muffinPan==='coox'?'Die Coox-Mulden ausklappen. Pro Mulde etwa 75 g Teig einfüllen.':`Pro Förmchen etwa ${fmt(weight)} g Teig einfüllen.`;
+    const fillHint = ' Die Form höchstens bis etwa zwei Drittel ihrer Höhe füllen. Das obere Drittel bleibt frei, damit der Teig beim Backen aufgehen kann.';
+    return recipe.notes.map((note,index)=>`<p class="note">${mixerNoteMarkup(recipe,index)}${esc(index===1?fill+fillHint:note)}</p>${index===1?muffinFillDiagram():''}`).join('');
   }
   if (recipe.waffleVariants) recipe=waffleVariantData(recipe,waffleVariant);
   if (recipe.iphoneGuide) return iphoneGuideMarkup(recipe.iphoneGuide);
