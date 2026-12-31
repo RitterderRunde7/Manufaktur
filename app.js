@@ -5877,7 +5877,7 @@ function kitchenNotesMarkup() {
       <h3>Vom Löffel zur Grammangabe</h3>
       <p>Ein Messlöffel ist praktisch, wenn es schnell gehen soll. Bei trockenen Zutaten kommt es darauf an, ob du ihn glatt abstreifst oder einen kleinen Hügel stehen lässt. Die Grammwerte hier sind Küchenrichtwerte.</p>
       <figure class="wissen-figure">
-        <div class="wissen-bild"><img src="assets/anleitung/loeffel.webp" width="1774" height="887" alt="Zwei gleiche Löffel Mehl, links bis zum Rand glatt abgestrichen und rechts mit einem deutlichen Hügel." loading="lazy"></div>
+        <div class="wissen-bild"><img src="assets/anleitung/loeffel.webp?v=6.38" width="2172" height="724" alt="Zwei Teelöffel von der Seite. Links schließt das Mehl mit dem Rand ab, rechts bildet es einen deutlichen Hügel." loading="lazy"></div>
         <div class="wissen-paar"><strong>Gestrichen</strong><strong>Gehäuft</strong></div>
         <figcaption>Links ist der Löffel bis zur Kante gefüllt. Rechts bleibt ein Hügel stehen. Wie viel mehr draufpasst, hängt von der Zutat und davon ab, wie hoch du häufst.</figcaption>
       </figure>
