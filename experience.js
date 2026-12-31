@@ -872,7 +872,7 @@ function enhanceSelect(select){
   const long=labels.some(text=>text.length>17);
   if(compact){
     group.innerHTML=`<h3>${esc(title)}</h3><div role="group" aria-label="${esc(title)}" class="segments ${long?'stacked':''}">
-      ${labels.map((n,i)=>`<button type="button" data-option="${i}">${select.hasAttribute('data-muffin-filling')&&select.options[i].value==='chocolate'?`<span>${esc(n)}<small style="display:block;font-size:12px;font-weight:400;margin-top:3px;color:var(--muted)">Backfeste Schokolade verwenden.</small></span>`:esc(n)}${long?ico('Haken'):''}</button>`).join('')}</div>`;
+      ${labels.map((n,i)=>`<button type="button" data-option="${i}">${select.hasAttribute('data-muffin-filling')&&select.options[i].value==='chocolate'?`<span>${esc(n)}<small style="display:block;font-size:12px;font-weight:400;margin-top:3px;color:var(--muted)">backfeste Schokolade</small></span>`:esc(n)}${long?ico('Haken'):''}</button>`).join('')}</div>`;
     group.querySelectorAll('[data-option]').forEach(b=>b.onclick=()=>{
       const option=select.options[+b.dataset.option];
       if(!option.selected)dispatchChoice(select,option.value);
