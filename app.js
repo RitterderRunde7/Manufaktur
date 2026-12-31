@@ -403,8 +403,8 @@ const data=[
       "Stückgare 4-6 Stunden bei einer Raumtemperatur von 22°C",
       "Die Temperatur des Pizzasteins darf niemals 380°C überschreiten!"
     ],
-    "pic": "assets/pizza-biga-john.jpg",
-    "alt": "Biga-Pizza mit luftigem gebräuntem Rand, Salami und roten Zwiebeln in Nahaufnahme",
+    "pic": "assets/pizza-biga-kuechentisch.jpg",
+    "alt": "Biga-Pizza mit luftigem gebräuntem Rand, Salami und Basilikum auf weißem Teller und dunkler Arbeitsplatte",
     "hint": "300g = Normalgewicht",
     "hyd": "Original Rezept",
     "oilCfg": [
