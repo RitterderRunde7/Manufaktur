@@ -12,3 +12,10 @@
 #heist-diagnostics:not([hidden]) {display:block;margin:10px 0 0;padding:14px;border:1px solid var(--border);border-radius:14px}
 #heist-diagnostics pre {white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;font:12px/1.55 ui-monospace,monospace;margin:8px 0 14px}
 #heist-diagnostics button {color:var(--accent);font-size:14px;padding:8px 12px;border:1px solid var(--border);border-radius:12px;margin:4px 4px 0 0}
+
+/* Password-protected local diagnostic view; does not affect the ordinary menu. */
+#heist-password-form:not([hidden]) {display:block;margin:10px 0 0;padding:14px;border:1px solid var(--border);border-radius:14px}
+#heist-password-form label {display:block;font-weight:600;margin-bottom:8px}
+#heist-password-form input {display:block;width:min(100%,180px);height:44px;padding:8px 12px;border:1px solid var(--border);border-radius:12px;background:var(--paper);color:var(--ink);font-family:inherit;font-size:20px;line-height:1.3;letter-spacing:.3em}
+#heist-password-status {font-size:13px;color:var(--muted);margin:7px 0}
+#heist-password-form button {color:var(--accent);font-size:14px;padding:8px 12px;border:1px solid var(--border);border-radius:12px;margin:4px 4px 0 0}

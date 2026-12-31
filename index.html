@@ -27,14 +27,14 @@
     document.addEventListener('touchstart', indicatePointer, {capture:true, passive:true});
     document.addEventListener('mousedown', indicatePointer, true);
   </script>
-  <link rel="stylesheet" href="studio.css?v=6.74">
-  <link rel="stylesheet" href="recipe.css?v=6.74">
-  <link rel="stylesheet" href="hat-heist.css?v=6.74">
+  <link rel="stylesheet" href="studio.css?v=1.0&amp;build=20261231">
+  <link rel="stylesheet" href="recipe.css?v=1.0&amp;build=20261231">
+  <link rel="stylesheet" href="hat-heist.css?v=1.0&amp;build=20261231">
   <link rel="preload" href="assets/napoli.webp?v=6.10" as="image" fetchpriority="high">
-  <script defer src="studio.js?v=6.39"></script>
-  <script defer src="experience.js?v=6.74"></script>
-  <script defer src="app.js?v=6.74"></script>
-  <script defer src="hat-heist.js?v=6.74"></script>
+  <script defer src="studio.js?v=1.0&amp;build=20261231"></script>
+  <script defer src="experience.js?v=1.0&amp;build=20261231"></script>
+  <script defer src="app.js?v=1.0&amp;build=20261231"></script>
+  <script defer src="hat-heist.js?v=1.0&amp;build=20261231"></script>
 </head>
 <body>
 <header id="masthead">
@@ -60,7 +60,14 @@
       <button id="timer-new" onclick="closeFlyouts();newTimer()">Timer einstellen</button>
       <button id="theme" onclick="setTheme(document.documentElement.dataset.theme!=='dark')"></button>
     </div>
-    <button id="heist-version" type="button">Version 6.74</button>
+    <button id="heist-version" type="button">Version 1.0</button>
+    <form id="heist-password-form" hidden aria-label="Passwortabfrage">
+      <label for="heist-password">Passwort</label>
+      <input id="heist-password" name="passwort" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" required>
+      <p id="heist-password-status" role="status"></p>
+      <button type="submit">Öffnen</button>
+      <button type="button" id="heist-password-cancel">Abbrechen</button>
+    </form>
     <section id="heist-diagnostics" hidden aria-label="Lokaler Funktionstest">
       <strong>Lokaler Funktionstest</strong>
       <pre id="heist-diagnostic-output"></pre>
