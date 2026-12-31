@@ -1945,8 +1945,8 @@ const data=[
       "Im vorgeheizten Backofen bei 180 °C Ober-/Unterhitze auf der mittleren Schiene etwa 20 Minuten backen. Gegen Ende mit einem Einstichthermometer von oben bis zur halben Höhe eines Muffins messen: 93–96 °C Kerntemperatur. Stäbchenprobe: Einen Zahnstocher von oben bis zur Mitte stechen; einige feuchte Krümel sind in Ordnung, roher Teig nicht. Wähle für die Stäbchenprobe eine Stelle ohne Füllstückchen, damit geschmolzene Füllung das Ergebnis nicht verfälscht.",
       "Die Muffins abkühlen lassen und nach Belieben mit Zuckerguss, Ganache oder anderen Toppings verzieren."
     ],
-    "pic": "assets/muffins.webp",
-    "alt": "Bunte Muffins mit Zuckerstreuseln in einer roten Muffinform",
+    "pic": "assets/muffins-ganache-john-schraeg.jpg",
+    "alt": "Zwölf Muffins mit glänzender Ganache und Schokostreuseln in der roten Coox-Muffinform, schräg aufgenommen",
     "hint": "",
     "hyd": "Original Rezept",
     "oilCfg": [
@@ -4985,8 +4985,8 @@ data.push({
     "Mittig bei 190 °C Ober-/Unterhitze 16–20 Minuten backen. Gegen Ende der Backzeit seitlich mit einem Einstichthermometer bis zur Mitte eines Buns messen. Ziel: 90–95 °C Kerntemperatur. Stäbchenprobe: Einen Zahnstocher seitlich bis zur Mitte stechen. Kein roher, klebriger Teig darf anhaften; bei Hefeteig ist die Temperaturmessung zuverlässiger. Aus dem Ofen nehmen und auf einem Gitter auskühlen lassen.",
     "Für ein 150-g-Patty sind etwa 10–11 cm fertiger Bun-Durchmesser sinnvoll. Das rohe Patty ungefähr 11–12 cm breit formen, da es beim Grillen schrumpft. Die Schnittflächen vor dem Belegen rösten: Das hält Feuchtigkeit von der Krume fern."
   ],
-  "pic": "assets/brioche-buns.jpg",
-  "alt": "Neun glänzende goldbraune Brioche-Burgerbrötchen mit hellem und schwarzem Sesam auf dem Backblech",
+  "pic": "assets/brioche-traditionell-john-schraeg.jpg",
+  "alt": "Drei traditionelle Brioche-Burgerbrötchen mit Sesam, grünlich durch Lebensmittelfarbe eingefärbt",
   "hint": "105 g Teigling = ca. 10–11 cm Bun · ideal für ein 150-g-Patty. 3 h bis zur Ofenentnahme bei warmer Gare; Abkühlen nicht eingerechnet.",
   "briocheVariants": {
     "traditional": {
@@ -5919,6 +5919,7 @@ function openRecipe(i, settings, savedEntry = null, recordHistory = true, fromFe
   const grid = fromTiles ? captureRecipeTile(i) : null;
   recipeReturn = grid ? {mode, index: i, scroll: window.scrollY} : null;
   idx = i;
+  recipePhotoIndex=0;
   settings=normalizeCoatingSettings(data[i],settings);
   withGanache=ganacheSelected(data[i],settings);
   openSavedEntry = savedEntry;
@@ -6598,6 +6599,9 @@ function ganacheRescue() {
   return `<h3>Grieselige Ganache retten</h3>${ganacheStepList('ganache-retten', steps, 'Ganache in vier Schritten retten')}`;
 }
 
+function ganacheApplicationPhoto() {
+  return `<figure class="ganache-application"><img src="assets/muffins-ganache-john-oben.jpg" alt="Muffins mit glänzender Ganache und Schokostreuseln in der Coox-Muffinform, von oben fotografiert" width="1536" height="1152" loading="lazy"><figcaption>Anwendungsbeispiel: Muffins mit Ganache und Schokostreuseln</figcaption></figure>`;
+}
 function ganachePreparation(recipe) {
   return `<h3>Ganache zum Einstreichen</h3>
     <p class="note">Für diese Ganache brauchst du nur Schokolade, Sahne und zum Rühren einen <strong>Silikon-Teigschaber</strong>. Je mehr Schokolade du im Verhältnis zur Sahne nimmst, desto fester wird die Creme beim Abkühlen.</p>
@@ -6775,7 +6779,7 @@ function render(){
     <div><strong>Glatt und glänzend</strong>Der Teigschaber hinterlässt glatte, glänzende Bahnen. Die Ganache ist gleichmäßig cremig.</div>
     <div><strong>Grieselig und getrennt</strong>Die Masse wirkt körnig und uneben. Manchmal tritt auch Fett aus. So kannst du sie retten.</div>
   </figcaption>
-</figure>`:""}${d.ganache?ganacheRescue():""}</section>
+</figure>`:""}${d.ganache?ganacheRescue()+ganacheApplicationPhoto():""}</section>
   ${workEnd(d,readOnly)}`;
   if (d.ing.length) amounts();
   bindDetailView();

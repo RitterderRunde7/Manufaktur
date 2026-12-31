@@ -528,7 +528,7 @@ const headlines={
   tzatziki:'Schön kühl.', 'paprika-hackpfanne':'Alles in einer Pfanne.', gurkensalat:'Wie bei Mama.', 'russischer-zupfkuchen':'Dunkel trifft hell.',
   erdbeerkuchen:'Stück für Stück Sommer.', 'mandarinen-kaesekuchen':'Frucht trifft Creme.', marmorkuchen:'Hell. Dunkel. Beides.',
   schokokuchen:'Schokolade auf Schokolade.', bienenstich:'Knusprig trifft cremig.',zitronenkuchen:'Zitrone bis zum Guss.',
-  calzone:'Alles drin.',pesto:'Ein bisschen Genua.',kaesekuchen:'Wie bei Mama.', 'brioche-buns':'Goldbraun. Butterweich.'
+  calzone:'Alles drin.',pesto:'Ein bisschen Genua.',kaesekuchen:'Wie bei Mama.', 'brioche-buns':'Goldbraun. Butterweich.', 'brioche-traditionell-john-schraeg':'Luftig. Butterweich.', 'muffins-ganache-john-schraeg':'Kleine Kuchen.'
 };
 const recipePanels=d=>[
   ...(d.ing.length?[['options','Anpassen','Setup'],['supply','Zutaten','Zutaten']]:[]),
@@ -549,9 +549,7 @@ function coverMarkup(d,readOnly){
       <div class="hero-title">
         <h1 tabindex="-1">${title}</h1>${line?`<p>${esc(line)}</p>`:''}
       </div>
-      <button class="hero-art" aria-label="Originalfoto vergrößern" onclick="showOriginal()">
-        <img src="${photo.pic}" fetchpriority="high" alt="${esc(photo.alt||d.name)}">${recipePhotoNotice(photo)}
-      </button>
+      ${recipePhotoMarkup(d,"hero")}
     </div>
     <div class="dock-origin"></div>
     <nav class="sections" aria-label="Im Rezept">
@@ -589,6 +587,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('.sections'))closeCha
 // A saved baked Calzone only changes its own detail view, never the catalogue.
 function recipePhoto(d){
   if(d.briocheVariants && briocheVariant==='vegan') return {...d,pic:'assets/brioche-vegan-john.jpg',alt:'Veganes Brioche-Bun, mit blauer Lebensmittelfarbe eingefärbt und mit Sesam bestreut',colorNotice:'Mit blauer Lebensmittelfarbe eingefärbt'};
+  if(d.briocheVariants) return {...d,colorNotice:'Grünlich durch Lebensmittelfarbe'};
   if (d.berlinerVariants) return berlinerVariantData(d,berlinerVariant);
   if (d.waffleVariants) return waffleVariantData(d,waffleVariant);
   return d.calzone && calzoneMethod==='baked'
@@ -596,17 +595,89 @@ function recipePhoto(d){
     : d;
 }
 function recipePhotoNotice(photo){return photo.colorNotice?`<span class="recipe-photo-notice">${esc(photo.colorNotice)}</span>`:'';}
-function updateBriochePhoto(){
-  const photo=recipePhoto(data[idx]);
-  app.querySelectorAll('.hero-art,.side-photo').forEach(button=>{
-    const img=button.querySelector('img');
-    if(img){img.src=photo.pic;img.alt=photo.alt;}
-    button.querySelector('.recipe-photo-notice')?.remove();
-    if(photo.colorNotice)button.insertAdjacentHTML('beforeend',recipePhotoNotice(photo));
+let recipePhotoIndex=0;
+const muffinOverheadPhoto={pic:'assets/muffins-ganache-john-oben.jpg',alt:'Zwölf Muffins mit glänzender Ganache und Schokostreuseln in der roten Coox-Muffinform, von oben aufgenommen'};
+function recipePhotos(d){
+  const first=recipePhoto(d);
+  if(d.briocheVariants && briocheVariant!=='vegan') return [first,{...first,pic:'assets/brioche-traditionell-john-oben.jpg',alt:'Drei grünlich eingefärbte traditionelle Brioche-Burgerbrötchen mit Sesam, von oben aufgenommen'}];
+  if(isMuffin(d)||d.ganache) return [first,muffinOverheadPhoto];
+  return [first];
+}
+function recipePhotoMarkup(d,kind){
+  const photos=recipePhotos(d), photo=photos[recipePhotoIndex]||photos[0], hero=kind==='hero';
+  const style=hero?'hero-art':'side-photo editorial';
+  const image=`<img src="${photo.pic}" ${hero?'fetchpriority="high"':'loading="lazy"'} alt="${esc(photo.alt||d.name)}" draggable="false">`;
+  const zoom=hero?'':`<span class="zoom">${ico('Zoom')}</span>`;
+  if(photos.length===1) return `<button class="${style}" type="button" aria-label="Originalfoto ${hero?'vergrößern':'ansehen'}" onclick="showOriginal()">${image}${recipePhotoNotice(photo)}${zoom}</button>`;
+  const dots=photos.map((_,i)=>`<button type="button" class="photo-dot" data-photo-select="${i}" aria-label="Foto ${i+1} von ${photos.length}" aria-pressed="${i===recipePhotoIndex}"><span></span></button>`).join('');
+  return `<div class="${style} recipe-photo-gallery" data-photo-gallery="${kind}" role="group" aria-label="Rezeptfotos">
+    <button class="recipe-photo-open" type="button" aria-label="Originalfoto vergrößern" onclick="showOriginal()">${image}${zoom}</button>${recipePhotoNotice(photo)}
+    <div class="recipe-photo-navigation" role="group" aria-label="Fotos wechseln">
+      <button type="button" class="photo-arrow" data-photo-move="-1" aria-label="Vorheriges Foto"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m10 3-5 5 5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      ${dots}<button type="button" class="photo-arrow" data-photo-move="1" aria-label="Nächstes Foto"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div><span class="sr" data-photo-status role="status">Foto ${recipePhotoIndex+1} von ${photos.length}</span></div>`;
+}
+function setRecipePhoto(index){
+  if(idx<0) return;
+  const photos=recipePhotos(data[idx]), next=(index+photos.length)%photos.length;
+  if(photos.length<2||next===recipePhotoIndex)return;
+  recipePhotoIndex=next;const photo=photos[next];
+  app.querySelectorAll('[data-photo-gallery]').forEach(gallery=>{
+    const img=gallery.querySelector('img');
+    img.src=photo.pic;img.alt=photo.alt;
+    if(canAnimateRecipe())img.animate([{opacity:.55},{opacity:1}],{duration:240,easing:'ease-out'});
+    gallery.querySelector('.recipe-photo-notice')?.remove();
+    if(photo.colorNotice)gallery.insertAdjacentHTML('beforeend',recipePhotoNotice(photo));
+    gallery.querySelectorAll('[data-photo-select]').forEach(dot=>dot.setAttribute('aria-pressed',String(Number(dot.dataset.photoSelect)===next)));
+    gallery.querySelector('[data-photo-status]').textContent='Foto '+(next+1)+' von '+photos.length;
   });
 }
+function bindRecipePhotoGalleries(){
+  if(idx<0)return;
+  const photos=recipePhotos(data[idx]);
+  if(photos.length<2)return;
+  photos.slice(1).forEach(photo=>{const preload=new Image();preload.src=photo.pic;});
+  app.querySelectorAll('[data-photo-gallery]').forEach(gallery=>{
+    if(gallery.dataset.bound==='true')return;
+    gallery.dataset.bound='true';
+    gallery.querySelectorAll('[data-photo-select]').forEach(dot=>dot.addEventListener('click',()=>setRecipePhoto(Number(dot.dataset.photoSelect))));
+    gallery.querySelectorAll('[data-photo-move]').forEach(button=>button.addEventListener('click',()=>setRecipePhoto(recipePhotoIndex+Number(button.dataset.photoMove))));
+    gallery.addEventListener('keydown',event=>{
+      if(!['ArrowLeft','ArrowRight'].includes(event.key))return;
+      event.preventDefault();setRecipePhoto(recipePhotoIndex+(event.key==='ArrowRight'?1:-1));
+    });
+    const target=gallery.querySelector('.recipe-photo-open');
+    let gesture=null,suppressUntil=0;
+    target.addEventListener('pointerdown',event=>{
+      if(!event.isPrimary||event.button!==0)return;
+      gesture={id:event.pointerId,x:event.clientX,y:event.clientY};
+      if(event.pointerType==='mouse')target.setPointerCapture?.(event.pointerId);
+    });
+    target.addEventListener('pointerup',event=>{
+      if(!gesture||gesture.id!==event.pointerId)return;
+      const dx=event.clientX-gesture.x,dy=event.clientY-gesture.y;gesture=null;
+      if(Math.abs(dx)>=42&&Math.abs(dx)>Math.abs(dy)*1.3){
+        suppressUntil=performance.now()+500;
+        setRecipePhoto(recipePhotoIndex+(dx<0?1:-1));
+      }
+    });
+    target.addEventListener('pointercancel',()=>{gesture=null;});
+    target.addEventListener('lostpointercapture',()=>{gesture=null;});
+    target.addEventListener('click',event=>{
+      if(performance.now()<suppressUntil){event.preventDefault();event.stopImmediatePropagation();suppressUntil=0;}
+    },true);
+  });
+}
+function updateBriochePhoto(){
+  recipePhotoIndex=0;
+  app.querySelectorAll('.hero-art,.side-photo').forEach(element=>{
+    const kind=element.classList.contains('hero-art')?'hero':'side';
+    element.outerHTML=recipePhotoMarkup(data[idx],kind);
+  });
+  bindRecipePhotoGalleries();
+}
 function showOriginal(){
-  const item=recipePhoto(data[idx]);
+  const item=recipePhotos(data[idx])[recipePhotoIndex]||recipePhoto(data[idx]);
   fullPhoto({src:item.pic,alt:item.alt||item.name});
 }
 function workStart(d,readOnly){
@@ -614,9 +685,7 @@ function workStart(d,readOnly){
   if(readOnly)return '<div id="work" class="frame reading-inner" tabindex="-1">';
   return `<div id="work" class="frame" tabindex="-1">
     <div class="work-art">
-      <button class="side-photo editorial" onclick="showOriginal()" aria-label="Originalfoto ansehen">
-        <img src="${photo.pic}" loading="lazy" alt="${esc(photo.alt||d.name)}">${recipePhotoNotice(photo)}<span class="zoom">${ico('Zoom')}</span>
-      </button>
+      ${recipePhotoMarkup(d,"side")}
       <h2>${esc(titleParts(d.waffleVariants ? photo : d).title)}</h2><p data-live="summary"></p>
     </div>
     <div class="work-body">
@@ -1084,6 +1153,7 @@ function bindDetailView(){
     });
   }
   choosePanel(activePanel,false);
+  bindRecipePhotoGalleries();
   app.querySelectorAll('.task-switch,.segments,.sizes').forEach(bindGlider);
   connectScroll();
   if(d.ing.length) designNotes();
