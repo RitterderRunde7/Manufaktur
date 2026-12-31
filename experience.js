@@ -919,12 +919,11 @@ function muffinPanIcon(pan){
     <path d="M11 17 L14 28 Q22 31 30 28 L33 17 M15 18.2 L17 27 M19.7 19 L20.3 27.8 M24.3 19 L23.7 27.8 M29 18.2 L27 27 M14 12 Q15 10 17 10 M22 7 L23 7.5 M26 11 Q28 10 29 12 M20 14 L21 13"/>`;
   const svg = paths => `<svg class="ico" aria-hidden="true" viewBox="0 0 44 32" fill="none" stroke="black" style="stroke-width:1.15" stroke-linecap="round" stroke-linejoin="round">${paths}</svg>`;
   if(pan === 'paper') return svg(paper);
+  // Three clearly separated rows of four muffins, seen from above.
   const rows = [0,1,2].map(row => [0,1,2,3].map(col =>
-    `<path transform="translate(${12+8*col-2.8*row} ${7+7.8*row})" d="M-3.1 0 C-3.1 -4.7 3.1 -4.7 3.1 0 Q3.1 1.35 0 1.05 Q-3.1 1.35 -3.1 0 Z M-2.2 1 L-1.6 2.55 Q0 3.05 1.6 2.55 L2.2 1"/>`
+    `<path data-muffin="true" transform="translate(${7.7+9.5*col} ${7+9*row})" d="M-3.1 0 C-3.5 -1.65 -2.05 -3.1 0 -3.1 C2.05 -3.1 3.5 -1.65 3.1 0 C3.3 1.8 1.8 3.1 0 3.1 C-1.8 3.1 -3.3 1.8 -3.1 0 Z M-0.9 0.2 Q-0.25 -1.05 0.9 -0.55"/>`
   ).join('')).join('');
-  return svg(`<g transform="rotate(6 22 16)">
-    <path d="M7.8 4 Q8.7 1.6 11.6 1.6 H38 Q43 1.6 41.3 6 L34.7 24.5 Q33.8 27 30.5 27 H4.7 Q.6 27 2 23 Z M2 25 Q2.2 29 6 29 H30 Q34 29 35.4 26 L41.3 9"/>
-    ${rows}</g>`);
+  return svg(`<rect x="1.5" y="1.2" width="41" height="29.6" rx="3"/> ${rows}`);
 }
 function enhanceOptions(){
   const controls=app.querySelector('#options');

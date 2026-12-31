@@ -4163,11 +4163,19 @@ let muffinPan = 'coox';
 function muffinForm(pan) {
   return pan === 'paper' ? {label:'Papierförmchen', grams:60} : {label:'Coox Muffinform', grams:75};
 }
+function savedMuffinWeight(settings) {
+  const grams=Number(settings?.weight);
+  if (Number.isFinite(grams) && grams>0) return Math.max(1,Math.round(grams));
+  return muffinForm(settings?.muffinPan==='paper'?'paper':'coox').grams;
+}
+function muffinPanForWeight(grams) {
+  return grams===75?'coox':grams===60?'paper':'custom';
+}
 function savedMuffinPan(settings) {
-  return settings?.muffinPan === 'paper' || (settings && !settings.muffinPan) ? 'paper' : 'coox';
+  return muffinPanForWeight(savedMuffinWeight(settings));
 }
 function muffinControls() {
-  return `<div class="controls">${quantityPicker()}</div>
+  return `<div class="controls">${quantityPicker()}<label>Wunschgewicht (g)<input id="muffinWeight" type="number" inputmode="numeric" min="1" step="1" value="${weight}" onchange="setMuffinWeight(this.value)"></label></div>
   <fieldset class="stockgare-controls"><legend>Muffinform</legend>
     <div class="cake-presets pizza-presets" role="group" aria-label="Muffinform auswählen">${['coox','paper'].map(pan => {
       const form=muffinForm(pan), active=pan===muffinPan;
@@ -4176,6 +4184,8 @@ function muffinControls() {
   </fieldset>`;
 }
 function refreshMuffinControls() {
+  const field=document.querySelector('#muffinWeight');
+  if(field) field.value=weight;
   document.querySelectorAll('[data-muffin-pan]').forEach(button => {
     const active=button.dataset.muffinPan===muffinPan;
     button.classList.toggle('active',active);
@@ -4184,9 +4194,14 @@ function refreshMuffinControls() {
   });
 }
 function setMuffinPan(pan) {
-  if (!isMuffin(data[idx]) || !['coox','paper'].includes(pan) || pan===muffinPan) return;
-  muffinPan=pan;
-  weight=muffinForm(pan).grams;
+  if (!isMuffin(data[idx]) || !['coox','paper'].includes(pan)) return;
+  setMuffinWeight(muffinForm(pan).grams);
+}
+function setMuffinWeight(value) {
+  if (!isMuffin(data[idx])) return;
+  const grams=Number(value);
+  if (Number.isFinite(grams) && grams>0) weight=Math.max(1,Math.round(grams));
+  muffinPan=muffinPanForWeight(weight);
   refreshMuffinControls();
   const notes=document.querySelector('#muffin-notes');
   if (notes) notes.innerHTML=recipeNotesMarkup(data[idx]);
@@ -5144,8 +5159,8 @@ function savedSummary(recipe, settings, format = value => value.toLocaleString('
   }
   if (isMuffin(recipe)) {
     const selected=settings || defaultRecipeSettings(recipe);
-    const form=muffinForm(savedMuffinPan(selected));
-    return format(selected.qty)+' × '+format(form.grams)+' g · '+form.label;
+    const grams=savedMuffinWeight(selected), pan=savedMuffinPan(selected);
+    return format(selected.qty)+' × '+format(grams)+' g' + (pan==='custom'?' · Wunschgewicht':' · '+muffinForm(pan).label);
   }
   if (!settings && (recipe.waffleVariants || recipe.berlinerVariants)) settings = defaultRecipeSettings(recipe);
   if (!settings) return 'Originalrezept';
@@ -5651,7 +5666,7 @@ function openRecipe(i, settings, savedEntry = null, recordHistory = true, fromFe
   waffleVariant = settings?.waffleVariant === 'banana' ? 'banana' : 'buttermilk';
   berlinerVariant = settings?.berlinerVariant === 'oven' ? 'oven' : 'traditional';
   crepeDiameter = settings ? savedCrepeDiameter(settings) : 27;
-  if (isMuffin(data[i])) { muffinPan = savedMuffinPan(settings); weight = muffinForm(muffinPan).grams; }
+  if (isMuffin(data[i])) { weight = savedMuffinWeight(settings); muffinPan = muffinPanForWeight(weight); }
   const savedChecks = Array.isArray(savedEntry?.checks) ? savedEntry.checks : [];
   checks = new Set(savedChecks.filter(step => Number.isInteger(step) && step >= 0 && step < data[i].steps.length));
   render();
@@ -6326,7 +6341,7 @@ function ganachePreparation(recipe) {
 function recipeNotesMarkup(recipe) {
   if (recipe.ganache) return ganachePreparation(recipe);
   if (isMuffin(recipe)) {
-    const fill=muffinPan==='paper'?'Papierförmchen in ein Muffinblech stellen. Pro Förmchen etwa 60 g Teig einfüllen (ca. zwei Drittel).':'Die Coox-Mulden ausklappen. Pro Mulde etwa 75 g Teig einfüllen (ca. zwei Drittel).';
+    const fill=muffinPan==='paper'?'Papierförmchen in ein Muffinblech stellen. Pro Förmchen etwa 60 g Teig einfüllen (ca. zwei Drittel).':muffinPan==='coox'?'Die Coox-Mulden ausklappen. Pro Mulde etwa 75 g Teig einfüllen (ca. zwei Drittel).':`Pro Förmchen etwa ${fmt(weight)} g Teig einfüllen. Die Form sollte zu etwa zwei Dritteln gefüllt sein.`;
     return recipe.notes.map((note,index)=>`<p class="note">${esc(index===1?fill:note)}</p>`).join('');
   }
   if (recipe.waffleVariants) recipe=waffleVariantData(recipe,waffleVariant);
@@ -6515,7 +6530,7 @@ function recipeFactor(recipe, settings) {
   // John's kitchen test: 400 g flour yielded 14 crêpes at 30 cm.
   // Area-based estimates: 17 at 27 cm and 12 at 33 cm. Base ingredient data uses 200 g flour.
   if (recipe.waffleVariants) return qty / waffleVariantData(recipe,settings.waffleVariant).n;
-  if (isMuffin(recipe)) return qty * muffinForm(savedMuffinPan(settings)).grams / muffinDoughMass(recipe,settings);
+  if (isMuffin(recipe)) return qty * savedMuffinWeight(settings) / muffinDoughMass(recipe,settings);
   if (isCrepe(recipe)) return qty * 2 / ({27:17,30:14,33:12}[savedCrepeDiameter(settings)]);
   if (isLoafBread(recipe)) return qty * breadRecipeWeight(recipe, settings) / breadBaseMass(recipe, settings);
   if (isPanini(recipe)) return qty * (paniniWeight ?? paniniTrayWeight) / paniniTrayWeight;
