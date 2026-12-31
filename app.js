@@ -3853,8 +3853,8 @@ data.push({
   name: 'Calzone',
   calzone: true,
   hint: '',
-  pic: "assets/calzone-frittiert-john-v2.jpg",
-  alt: 'Drei goldbraune, frittierte Calzonen mit Gabelrand auf einem Teller',
+  pic: "assets/calzone-frittiert-john-v3.jpg",
+  alt: 'Mehrere goldbraun frittierte Calzonen auf einem Teller',
   steps: [...calzoneBase.steps.slice(0, -1), calzoneFryStep],
   notes: [
     'Mehl, Wasser, Salz, Hefe und nach Wunsch Olivenöl etwa 14 Minuten kneten. Den Teig ein paar Mal dehnen und falten, rund schleifen und abgedeckt 60 Minuten bei 22 °C gehen lassen.',
