@@ -194,16 +194,17 @@ function littleChef(header){
   return m;
  }}
 }
-// Production: one independent 0.5% chance per genuine click, at most once per local day.
+// Production: one randomly selected tap milestone per local day, at most one successful heist.
 const header=document.getElementById('masthead');
 if(!header?.querySelector('#recipe-sound-toggle .chef-mark') || !window.Path2D) return;
-const HEIST_CHANCE=0.005;
+const HEIST_MIN_TAPS=40,HEIST_MAX_TAPS=120;
+const HEIST_PROGRESS_KEY='manufaktur:chef-heist-daily-progress';
 const HEIST_DAY_KEY='manufaktur:chef-heist-last-local-day';
 const HEIST_LOCK='manufaktur:chef-heist-daily-reservation';
 const MAX_TAP_MOVEMENT=10;
 const reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)');
 if(reduced?.matches)return;
-let activePointer=null,completedPointer=null,armed=false,launched=false,claiming=false,pendingFrame=0,dialogObserver=null;
+let activePointer=null,completedPointer=null,armed=false,armedDay=null,launched=false,claiming=false,pendingFrame=0,dialogObserver=null;
 const supportsPointer='PointerEvent' in window;
 const clickOptions={capture:true,passive:true};
 
@@ -215,6 +216,22 @@ function localCalendarDay(){
 function eligibleToday(){
   try {return window.localStorage.getItem(HEIST_DAY_KEY)!==localCalendarDay();}
   catch {return false;} // A denied storage area cannot guarantee the daily cap.
+}
+function countTowardHeist(){
+  // Choose the daily milestone once. Persist every genuine tap, including
+  // across Home Screen web-app suspends and reloads. Keep yesterday separate.
+  try{
+    const storage=window.localStorage,day=localCalendarDay();
+    if(storage.getItem(HEIST_DAY_KEY)===day)return false;
+    let progress;
+    try{progress=JSON.parse(storage.getItem(HEIST_PROGRESS_KEY)||'null');}catch{}
+    if(!progress||progress.day!==day||!Number.isInteger(progress.target)||progress.target<HEIST_MIN_TAPS||progress.target>HEIST_MAX_TAPS||!Number.isInteger(progress.count)||progress.count<0){
+      progress={day,target:HEIST_MIN_TAPS+Math.floor(Math.random()*(HEIST_MAX_TAPS-HEIST_MIN_TAPS+1)),count:0};
+    }
+    progress.count=Math.min(progress.target,progress.count+1);
+    storage.setItem(HEIST_PROGRESS_KEY,JSON.stringify(progress));
+    return progress.count>=progress.target;
+  }catch{return false;}
 }
 function reserveToday(){
   // Recheck immediately before the animation starts and write synchronously.
@@ -234,7 +251,7 @@ function pointerDown(e){
     if(activePointer)activePointer.dragged=true;
     return;
   }
-  activePointer={id:e.pointerId,x:e.clientX,y:e.clientY,dragged:false};
+  activePointer={id:e.pointerId,x:e.clientX,y:e.clientY,type:e.pointerType,at:performance.now(),dragged:false};
 }
 function pointerMove(e){
   if(activePointer?.id!==e.pointerId)return;
@@ -243,8 +260,15 @@ function pointerMove(e){
 function pointerUp(e){
   if(activePointer?.id!==e.pointerId)return;
   pointerMove(e);
-  completedPointer={valid:!activePointer.dragged&&e.isTrusted,at:performance.now()};
+  const pointer=activePointer;
   activePointer=null;
+  const valid=!pointer.dragged&&e.isTrusted;
+  // iOS does not reliably dispatch click on every non-interactive element.
+  // Count a completed, stationary touch directly, never its compatibility click.
+  if(pointer.type==='touch'||pointer.type==='pen'){
+    completedPointer=null;
+    if(valid&&performance.now()-pointer.at<750)recordTap();
+  }else completedPointer={valid,at:performance.now()};
 }
 function pointerCancel(e){
   if(activePointer?.id===e.pointerId)activePointer=null;
@@ -264,8 +288,18 @@ function countClick(e){
   const valid=!supportsPointer || (completedPointer?.valid&&performance.now()-completedPointer.at<1000);
   completedPointer=null;
   if(!valid)return;
-  if(!eligibleToday() || Math.random()>=HEIST_CHANCE)return;
-  armed=true;
+  recordTap();
+}
+function recordTap(){
+  if(armed||launched||reduced?.matches||!eligibleToday())return;
+  // Restore the ordinary logo on the next local day, even without a reload.
+  if(header.classList.contains('chef-gone')){
+    header.classList.remove('chef-gone');
+    const mark=header.querySelector('.chef-mark');
+    mark.style.opacity='';mark.style.transform='';mark.style.pointerEvents='';
+  }
+  if(!countTowardHeist())return;
+  armed=true;armedDay=localCalendarDay();
   removeClickCounter();
   // Let the lucky click finish its own navigation or dialog action first.
   // If the header is off-screen/covered, play once as soon as it is visible.
@@ -294,10 +328,13 @@ function stopWaiting(){
 }
 function claimAndLaunch(){
   if(!armed||launched||!readyToLaunch())return;
+  if(armedDay!==localCalendarDay()){
+    armed=false;armedDay=null;stopWaiting();attachClickCounter();return;
+  }
   // A lucky click can have been waiting behind a dialog while another tab
   // already claimed today. Only the successful reservation may show the rat.
   if(!reserveToday()){
-    armed=false;
+    armed=false;armedDay=null;
     stopWaiting();
     attachClickCounter();
     return;
@@ -310,6 +347,9 @@ function queueLaunch(){
   if(!armed||launched||claiming||pendingFrame)return;
   pendingFrame=requestAnimationFrame(()=>{
     pendingFrame=0;
+    if(armedDay!==localCalendarDay()){
+      armed=false;armedDay=null;stopWaiting();attachClickCounter();return;
+    }
     if(!readyToLaunch())return;
     // Serialize the same-origin reservation across tabs where Web Locks
     // are supported; otherwise retain the immediate localStorage recheck.
@@ -353,6 +393,9 @@ function launch(){
       thief.remove();
       window.removeEventListener('resize',resize);
       document.removeEventListener('visibilitychange',wake);
+      // Remain alive overnight in an installed web app, without allowing
+      // another heist today; reserveToday/eligibleToday enforce the cap.
+      armed=false;armedDay=null;launched=false;attachClickCounter();
     }
   }
   function wake(){

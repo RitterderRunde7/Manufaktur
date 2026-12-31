@@ -1,8 +1,8 @@
 /* Only the existing chef mark and contained animation canvas travel.
    The original button remains in the normal navigation layout. */
-#recipe-sound-toggle {overflow:visible}
+#recipe-sound-toggle {overflow:visible;color:var(--ink)}
 #recipe-sound-toggle .chef-mark {transform-box:view-box;pointer-events:none}
 #masthead.chef-visit {overflow:hidden;overflow:clip}
-#masthead.chef-visit #recipe-sound-toggle {position:relative;z-index:2;color:var(--accent)}
+#masthead.chef-visit #recipe-sound-toggle {position:relative;z-index:2;color:var(--ink)}
 #masthead.chef-visit .chef-mark {will-change:transform}
 #masthead.chef-gone .chef-mark {opacity:0}

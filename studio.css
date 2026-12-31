@@ -499,7 +499,7 @@ body:has(main.detail) #masthead {position:relative}
 }
 #expand-menu .ico {width:21px;height:21px}
 .chef-mark {width:24px;height:24px}
-#recipe-sound-toggle[aria-pressed=true],.bar button[aria-current] {color:var(--accent)}
+.bar button[aria-current] {color:var(--accent)}
 dialog.flyout {background:var(--surface);inset:0 0 auto;margin:0;width:100%;max-width:none;max-height:100dvh;border-radius:0;box-shadow:none;overscroll-behavior:contain}
 dialog.flyout::backdrop {background:#15151a42;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
 .flyout[open] {animation:open-nav .32s var(--ease)}
