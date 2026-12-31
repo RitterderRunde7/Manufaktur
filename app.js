@@ -6801,7 +6801,7 @@ const cakeGuideStepPhotos = {
     ],
     "1": [
       {
-        "src": "assets/kuchenguide-22-bienenstich-mandeln.webp",
+        "src": "assets/kuchenguide-22-bienenstich-mandeln-fix.webp",
         "alt": "Mandelmasse kurz aufkochen, Mandelblättchen einrühren und handwarm in kleinen Portionen auf dem Hefeteig verteilen."
       },
       {
@@ -6815,7 +6815,7 @@ const cakeGuideStepPhotos = {
         "alt": "Puddingpulver kalt anrühren, in heiße Milch einrühren und aufkochen."
       },
       {
-        "src": "assets/kuchenguide-23-bienenstich-creme.webp",
+        "src": "assets/kuchenguide-23-bienenstich-creme-fix.webp",
         "alt": "Pudding direkt auf der Oberfläche abdecken und auskühlen lassen, kalte Sahne mit Sahnesteif schlagen und Pudding glatt rühren."
       },
       null
