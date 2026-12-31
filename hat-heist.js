@@ -456,7 +456,7 @@ function setupDiagnostic(){
   window.visualViewport?.addEventListener('scroll',positionAuth,{passive:true});
   window.addEventListener('resize',positionAuth,{passive:true});
   async function checkPassword(pin){
-    if(!/^\d{4}$/.test(pin)||!window.crypto?.subtle)return false;
+    if(!window.crypto?.subtle)return false;
     const bytes=await window.crypto.subtle.digest('SHA-256',new TextEncoder().encode('manufaktur-local-diagnostic-v1:'+pin));
     return Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,'0')).join('')===PIN_HASH;
   }
