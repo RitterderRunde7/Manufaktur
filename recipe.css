@@ -566,3 +566,8 @@ img[src="assets/sauerteig-verhaeltnis.webp"] {object-position:25% center}
 /* Place both photo badges along the same edge with enough room even on small iPhones. */
 .recipe-photo-gallery .recipe-photo-notice {max-width:calc(100% - 126px);min-height:28px;display:flex;align-items:center}
 .side-photo.recipe-photo-gallery .zoom {top:15px;bottom:auto}
+
+/* Finger- and mouse-driven strip: neighbouring photographs are already present at either edge. */
+.recipe-photo-track {position:absolute;inset:0;display:block;will-change:transform;pointer-events:none;transform:translate3d(0,0,0)}
+.recipe-photo-gallery .recipe-photo-open .recipe-photo-slide {right:auto;animation:none!important;transition:none!important}
+.recipe-photo-gallery .recipe-photo-open.is-dragging {cursor:grabbing}

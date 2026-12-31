@@ -610,23 +610,29 @@ function recipePhotoMarkup(d,kind){
   const image=`<img src="${photo.pic}" ${hero?'fetchpriority="high"':'loading="lazy"'} alt="${esc(photo.alt||d.name)}" draggable="false">`;
   const zoom=hero?'':`<span class="zoom">${ico('Zoom')}</span>`;
   if(photos.length===1) return `<button class="${style}" type="button" aria-label="Originalfoto ${hero?'vergrößern':'ansehen'}" onclick="showOriginal()">${image}${recipePhotoNotice(photo)}${zoom}</button>`;
+  const track=`<span class="recipe-photo-track">${[-1,0,1].map(offset=>{
+    const item=photos[(recipePhotoIndex+offset+photos.length)%photos.length];
+    return `<img class="recipe-photo-slide" style="left:${offset*100}%" src="${item.pic}" ${offset===0?('alt="'+esc(item.alt||d.name)+'"'):'alt="" aria-hidden="true"'} draggable="false">`;
+  }).join('')}</span>`;
   const dots=photos.map((_,i)=>`<button type="button" class="photo-dot" data-photo-select="${i}" aria-label="Foto ${i+1} von ${photos.length}" aria-pressed="${i===recipePhotoIndex}"><span></span></button>`).join('');
   return `<div class="${style} recipe-photo-gallery" data-photo-gallery="${kind}" role="group" aria-label="Rezeptfotos">
-    <button class="recipe-photo-open" type="button" aria-label="Originalfoto vergrößern" onclick="showOriginal()">${image}${zoom}</button>${recipePhotoNotice(photo)}
+    <button class="recipe-photo-open" type="button" aria-label="Originalfoto vergrößern" onclick="showOriginal()">${track}${zoom}</button>${recipePhotoNotice(photo)}
     <div class="recipe-photo-navigation" role="group" aria-label="Fotos wechseln">
       <button type="button" class="photo-arrow" data-photo-move="-1" aria-label="Vorheriges Foto"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m10 3-5 5 5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       ${dots}<button type="button" class="photo-arrow" data-photo-move="1" aria-label="Nächstes Foto"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </div><span class="sr" data-photo-status role="status">Foto ${recipePhotoIndex+1} von ${photos.length}</span></div>`;
 }
-function setRecipePhoto(index){
+// Three live slides move as one strip; the arriving image stays in place when the strip resets.
+function setRecipePhoto(index,direction){
   if(idx<0) return;
   const photos=recipePhotos(data[idx]), next=(index+photos.length)%photos.length;
   if(photos.length<2||next===recipePhotoIndex)return;
-  recipePhotoIndex=next;const photo=photos[next];
+  const previous=recipePhotoIndex;
+  const step=direction||((next-previous+photos.length)%photos.length<=photos.length/2?1:-1);
+  recipePhotoIndex=next;
   app.querySelectorAll('[data-photo-gallery]').forEach(gallery=>{
-    const img=gallery.querySelector('img');
-    img.src=photo.pic;img.alt=photo.alt;
-    if(canAnimateRecipe())img.animate([{opacity:.55},{opacity:1}],{duration:240,easing:'ease-out'});
+    gallery.photoStrip?.slideTo(previous,next,step);
+    const photo=photos[next];
     gallery.querySelector('.recipe-photo-notice')?.remove();
     if(photo.colorNotice)gallery.insertAdjacentHTML('beforeend',recipePhotoNotice(photo));
     gallery.querySelectorAll('[data-photo-select]').forEach(dot=>dot.setAttribute('aria-pressed',String(Number(dot.dataset.photoSelect)===next)));
@@ -637,33 +643,101 @@ function bindRecipePhotoGalleries(){
   if(idx<0)return;
   const photos=recipePhotos(data[idx]);
   if(photos.length<2)return;
-  photos.slice(1).forEach(photo=>{const preload=new Image();preload.src=photo.pic;});
+  photos.forEach(photo=>{const preload=new Image();preload.src=photo.pic;});
   app.querySelectorAll('[data-photo-gallery]').forEach(gallery=>{
     if(gallery.dataset.bound==='true')return;
     gallery.dataset.bound='true';
     gallery.querySelectorAll('[data-photo-select]').forEach(dot=>dot.addEventListener('click',()=>setRecipePhoto(Number(dot.dataset.photoSelect))));
-    gallery.querySelectorAll('[data-photo-move]').forEach(button=>button.addEventListener('click',()=>setRecipePhoto(recipePhotoIndex+Number(button.dataset.photoMove))));
+    gallery.querySelectorAll('[data-photo-move]').forEach(button=>button.addEventListener('click',()=>{const step=Number(button.dataset.photoMove);setRecipePhoto(recipePhotoIndex+step,step);}));
     gallery.addEventListener('keydown',event=>{
       if(!['ArrowLeft','ArrowRight'].includes(event.key))return;
-      event.preventDefault();setRecipePhoto(recipePhotoIndex+(event.key==='ArrowRight'?1:-1));
+      event.preventDefault();const step=event.key==='ArrowRight'?1:-1;setRecipePhoto(recipePhotoIndex+step,step);
     });
-    const target=gallery.querySelector('.recipe-photo-open');
+    const target=gallery.querySelector('.recipe-photo-open'),track=target.querySelector('.recipe-photo-track');
+    let slots=Array.from(track.querySelectorAll('img')), displayed=recipePhotoIndex, offset=0, motion=null, finishMotion=null;
+    const photoAt=i=>photos[(i+photos.length)%photos.length];
+    const transform=x=>'translate3d('+x+'px,0,0)';
+    function move(x){offset=x;track.style.transform=transform(x);}
+    function arrange(index){
+      displayed=index;
+      slots.forEach((img,i)=>{
+        const photo=photoAt(index+i-1);
+        img.style.left=(i-1)*100+'%';
+        if(img.getAttribute('src')!==photo.pic)img.src=photo.pic;
+        img.alt=i===1?(photo.alt||data[idx].name):'';
+        if(i===1)img.removeAttribute('aria-hidden');else img.setAttribute('aria-hidden','true');
+      });
+      move(0);
+    }
+    function settle(){
+      if(finishMotion)finishMotion();
+    }
+    function glide(x,done){
+      if(!canAnimateRecipe()||typeof track.animate!=='function'||Math.abs(x-offset)<1){move(x);done();return;}
+      const animation=track.animate([{transform:transform(offset)},{transform:transform(x)}],{duration:280,easing:'cubic-bezier(.22,.75,.22,1)',fill:'forwards'});
+      motion=animation;
+      finishMotion=()=>{
+        if(motion!==animation)return;
+        animation.onfinish=null;
+        motion=null;finishMotion=null;
+        // Update the underlying track before cancelling the filled animation.
+        move(x);done();animation.cancel();
+      };
+      animation.onfinish=finishMotion;
+    }
+    gallery.photoStrip={
+      slideTo(previous,next,step){
+        settle();
+        if(displayed!==previous)arrange(previous);
+        const entering=step>0?slots[2]:slots[0], photo=photos[next];
+        if(entering.getAttribute('src')!==photo.pic)entering.src=photo.pic;
+        glide(-step*target.clientWidth,()=>{
+          slots=step>0?[slots[1],slots[2],slots[0]]:[slots[2],slots[0],slots[1]];
+          arrange(next);
+        });
+      }
+    };
     let gesture=null,suppressUntil=0;
+    function drag(event){
+      if(!gesture||gesture.id!==event.pointerId)return;
+      const dx=event.clientX-gesture.x,dy=event.clientY-gesture.y;
+      if(!gesture.axis&&Math.max(Math.abs(dx),Math.abs(dy))>=5){
+        gesture.axis=Math.abs(dx)>Math.abs(dy)*1.15?'x':Math.abs(dy)>Math.abs(dx)?'y':null;
+        if(gesture.axis==='x')target.classList.add('is-dragging');
+      }
+      if(gesture.axis==='x'){
+        const width=target.clientWidth;
+        move(Math.max(-width,Math.min(width,dx)));
+      }
+    }
+    function end(event,cancelled=false){
+      if(!gesture||gesture.id!==event.pointerId)return;
+      if(!cancelled)drag(event);
+      const g=gesture;gesture=null;
+      target.classList.remove('is-dragging');
+      if(g.axis){
+        suppressUntil=performance.now()+500;
+      }
+      if(g.axis!=='x')return;
+      const threshold=Math.min(90,Math.max(28,target.clientWidth*.16));
+      if(!cancelled&&Math.abs(offset)>=threshold){
+        const step=offset<0?1:-1;setRecipePhoto(recipePhotoIndex+step,step);
+      }else{
+        glide(0,()=>move(0));
+      }
+    }
     target.addEventListener('pointerdown',event=>{
       if(!event.isPrimary||event.button!==0)return;
-      gesture={id:event.pointerId,x:event.clientX,y:event.clientY};
+      settle();if(displayed!==recipePhotoIndex)arrange(recipePhotoIndex);
+      gesture={id:event.pointerId,x:event.clientX,y:event.clientY,axis:null};
+      suppressUntil=0;
       if(event.pointerType==='mouse')target.setPointerCapture?.(event.pointerId);
     });
-    target.addEventListener('pointerup',event=>{
-      if(!gesture||gesture.id!==event.pointerId)return;
-      const dx=event.clientX-gesture.x,dy=event.clientY-gesture.y;gesture=null;
-      if(Math.abs(dx)>=42&&Math.abs(dx)>Math.abs(dy)*1.3){
-        suppressUntil=performance.now()+500;
-        setRecipePhoto(recipePhotoIndex+(dx<0?1:-1));
-      }
-    });
-    target.addEventListener('pointercancel',()=>{gesture=null;});
-    target.addEventListener('lostpointercapture',()=>{gesture=null;});
+    target.addEventListener('pointermove',drag);
+    target.addEventListener('pointerup',event=>end(event));
+    target.addEventListener('pointercancel',event=>end(event,true));
+    target.addEventListener('lostpointercapture',event=>end(event,true));
+    target.addEventListener('dragstart',event=>event.preventDefault());
     target.addEventListener('click',event=>{
       if(performance.now()<suppressUntil){event.preventDefault();event.stopImmediatePropagation();suppressUntil=0;}
     },true);
