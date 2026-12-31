@@ -5163,7 +5163,9 @@ let wakeRetryAfter = 0;
 
 function shouldKeepScreenAwake() {
   return document.visibilityState === 'visible' &&
-    (idx >= 0 ? data[idx]?.ing.length > 0 : mode === 'Einkaufsliste' || mode === 'Backplan');
+    (idx >= 0 ? Boolean(data[idx]) :
+      mode === 'Einkaufsliste' || mode === 'Backplan' || mode === 'Tipps' ||
+      (mode === 'Rezepte' && ['Wissen','Setup'].includes(cat)));
 }
 
 async function syncScreenWakeLock() {
@@ -5202,6 +5204,7 @@ async function syncScreenWakeLock() {
 
 document.addEventListener('visibilitychange', syncScreenWakeLock);
 window.addEventListener('pageshow', syncScreenWakeLock);
+window.addEventListener('focus', syncScreenWakeLock);
 function retryWakeLock() {
   if (!screenWakeLock && shouldKeepScreenAwake() && Date.now() >= wakeRetryAfter) syncScreenWakeLock();
 }
@@ -6268,7 +6271,7 @@ function ganachePreparation(recipe) {
   return `<h3>Ganache zum Einstreichen</h3>
     <p class="note">Für diese Ganache brauchst du nur Schokolade, Sahne und zum Rühren einen <strong>Silikon-Teigschaber</strong>. Je mehr Schokolade du im Verhältnis zur Sahne nimmst, desto fester wird die Creme beim Abkühlen.</p>
     ${ganacheStepList('ganache', recipe.ganacheSteps.map(([title,alt],i) => [title,alt,recipe.notes[i]]), 'Ganache in vier Schritten zubereiten')}
-    <p class="note"><strong>Wann hilft ein Pürierstab?</strong> Wenn die Schokolade ganz geschmolzen ist, die Mischung aber noch feine Schlieren zeigt, kannst du sie in einem schmalen Becher kurz glatt mixen. Halte den Mixkopf vollständig unter der Oberfläche. Ist die Menge dafür zu klein, bleib beim Teigschaber.</p>
+    <p class="note"><strong>Wann hilft ein Pürierstab?</strong> Sind nach dem vollständigen Schmelzen der Schokolade noch helle Sahnespuren oder ölige Fettstreifen sichtbar (Schlieren), ist die Ganache noch nicht gleichmäßig vermischt. Mixe die Ganache in einem schmalen Becher kurz glatt. Halte den Mixkopf vollständig unter der Oberfläche. Ist die Menge dafür zu klein, bleib beim Teigschaber.</p>
     <p class="note"><strong>Wann kann ich die Torte einstreichen?</strong> Lass die glatte Ganache abkühlen, bis sie sich wie weiche Butter verstreichen lässt und an der Torte hält.</p>
     <h3>So erkennst du den Unterschied</h3>`;
 }

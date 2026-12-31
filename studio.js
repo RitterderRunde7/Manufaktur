@@ -517,6 +517,7 @@ function home(){
   stopRecipeTransition();
   // Keep the mounted category header, search field and layout controls intact.
   if(idx<0 && ['Rezepte','Tipps'].includes(mode) && app.querySelector('.discovery')){
+    syncScreenWakeLock();
     navUI();
     bakePlanner.refreshReminder();
     renderCollection();
