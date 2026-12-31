@@ -7,8 +7,10 @@ Die sichtbare Versionsnummer im Menü ist die offizielle Version. Die erste Stel
 | Stelle | Verwendung | Beispiel |
 | --- | --- | --- |
 | 1. Stelle | Nur auf ausdrückliche Anweisung von John | 1.0 → 2.0 |
-| 2. Stelle | Nur größere Änderungen, umfangreiche neue Funktionen, bedeutende Neuheiten oder größere Umbauten | 1.0 → 1.1 |
-| 3. Stelle | Kleinere Änderungen, Minor Fixes, neue Gerichte/Rezepte, Textüberarbeitungen und Detailanpassungen | 1.1 → 1.1.1 |
-| 4. Stelle | Ausschließlich Schreibfehlerkorrekturen | 1.1.1 → 1.1.1.1 |
+| 2. Stelle | Nur große Änderungen, umfangreiche neue Funktionen, bedeutende Neuheiten oder größere Umbauten | 1.0 → 1.1 |
+| 3. Stelle | Neue Gerichte/Rezepte, kleinere neue Funktionen und inhaltliche Überarbeitungen | 1.0 → 1.0.1 |
+| 4. Stelle | Kleine Fehlerkorrekturen vorhandener Funktionen oder reine Schreibfehlerkorrekturen (Minor Fixes) | 1.0 → 1.0.0.1 |
 
-Die normale Versionsnummer hat zwei oder drei Stellen; nur bei reinen Schreibfehlerkorrekturen kommt die vierte Stelle hinzu. Falls die dritte Stelle vorher fehlt, wird für eine reine Schreibfehlerkorrektur die Null eingesetzt (z. B. 1.1 → 1.1.0.1). Eine Erhöhung an einer höheren Stelle setzt die nachgeordneten Stellen zurück. Bei gemischten Änderungen bestimmt die größte Änderung die Versionsstufe.
+Beispiele: Ein neu eingeführtes Passwort-Popup wäre 1.0.1. Die Korrektur des bereits vorhandenen Passwortdialogs, damit die iPhone-Tastatur die Eingabe nicht verdeckt, ist 1.0.0.1. Ein neues Gericht danach wäre 1.0.1.1.
+
+Nur die jeweils relevante Stelle wird erhöht. Bereits vorhandene andere Zähler bleiben erhalten; bei noch nicht vorhandenen Zwischenstellen wird eine Null eingesetzt. Bei gemischten Änderungen bestimmt die größte Änderung die Versionsstufe. Die erste Stelle und eine eventuelle Neuinitialisierung der Zähler werden ausschließlich nach Johns ausdrücklicher Anweisung geändert.
