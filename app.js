@@ -6335,12 +6335,12 @@ function mixerStepMarkup(recipe,name) {return mixerToolMarkup(mixerStepTools[rec
 function muffinFillDiagram() {
   // A cutaway with a geometrically exact two-thirds height guide: y=48 to 192, batter level y=96.
   return `<figure class="muffin-fill-guide">
-    <svg viewBox="0 0 318 218" role="img" aria-labelledby="muffin-fill-title muffin-fill-desc" xmlns="http://www.w3.org/2000/svg">
+    <svg viewBox="0 0 318 155" role="img" aria-labelledby="muffin-fill-title muffin-fill-desc" xmlns="http://www.w3.org/2000/svg">
       <title id="muffin-fill-title">Papierförmchen mit Teig bis zu zwei Dritteln der Höhe</title>
       <desc id="muffin-fill-desc">Seitlicher Querschnitt eines einzelnen Muffin-Papierförmchens. Der Teig reicht bis zur blauen Fülllinie. Das obere Drittel bleibt zum Aufgehen frei.</desc>
-      <g stroke-linecap="round" stroke-linejoin="round">
+      <g transform="scale(1 .68)" stroke-linecap="round" stroke-linejoin="round">
         <!-- Back of crimped paper rim, visible above raw batter. -->
-        <path d="M25 48 Q109 8 193 48 L173 192 Q109 208 45 192 Z" fill="var(--soft)" stroke="var(--muted)" stroke-width="1.6"/>
+        <path d="M25 48 L193 48 L173 192 Q109 208 45 192 Z" fill="var(--soft)" stroke="var(--muted)" stroke-width="1.6"/>
         <ellipse cx="109" cy="48" rx="84" ry="15" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.8"/>
         <path d="M25 48 L45 192 Q109 208 173 192 L193 48" fill="none" stroke="var(--ink)" stroke-width="2.1"/>
         <!-- Flutes in the empty upper portion of the paper. -->
@@ -6359,9 +6359,9 @@ function muffinFillDiagram() {
         <path d="M210 48h7v48h-7" stroke="var(--muted)" stroke-opacity=".65" stroke-width="1.5" fill="none"/>
       </g>
       <g font-family="system-ui, -apple-system, sans-serif">
-        <text x="226" y="71" font-size="12" font-weight="550" fill="var(--muted)">frei lassen</text>
-        <text x="226" y="137" font-size="17" font-weight="700" fill="var(--accent)">ca. ⅔</text>
-        <text x="226" y="153" font-size="11.5" font-weight="550" fill="var(--muted)">Füllhöhe</text>
+        <text x="226" y="51" font-size="12" font-weight="550" fill="var(--muted)">frei lassen</text>
+        <text x="226" y="96" font-size="17" font-weight="700" fill="var(--accent)">ca. ⅔</text>
+        <text x="226" y="111" font-size="11.5" font-weight="550" fill="var(--muted)">Füllhöhe</text>
       </g>
     </svg>
   </figure>`;
