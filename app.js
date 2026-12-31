@@ -3853,7 +3853,7 @@ data.push(...[
       "Die Hefe in lauwarmer Milch auflösen. Mit Mehl, Zucker, Vanillezucker, Salz und Ei verkneten. Weiche Butter portionsweise einkneten. Den glatten Teig abgedeckt gehen lassen, bis das Volumen sichtbar zugenommen hat. Gleichmäßig in die vorbereitete Springform drücken und nochmals gehen lassen. Die Form ist bereit für den Ofen, sobald der Teig nach der zweiten Gare sichtbar aufgepolstert und weich wirkt.",
       "Butter, Zucker, Honig und Sahne kurz aufkochen. Die Mandelblättchen einrühren und die Masse handwarm abkühlen lassen. Vorsichtig auf dem gegangenen Teig verteilen. Backen, bis die Mandeln goldbraun und der Hefeboden durch ist. Bei kräftiger Bräunung die Oberfläche gegen Ende locker abdecken. Gegen Ende der Backzeit mit einem Einstichthermometer von oben an der dicksten Stelle bis in die Mitte des Hefebodens messen, ohne die Form zu berühren: 90–93 °C Kerntemperatur. Für die Stäbchenprobe zwischen den Mandeln in den Hefeteig stechen. Kein roher Teig darf anhaften; der Mandelbelag ist kein Indikator. Den Boden ganz auskühlen lassen. Backe bei 180 °C Ober-/Unterhitze auf mittlerer Schiene. Gib die Mandelmasse in kleinen Klecksen auf den Teig, dann lässt sie sich verteilen, ohne ihn plattzudrücken.",
       "Puddingpulver und Zucker mit etwas kalter Milch glatt rühren. Restliche Milch aufkochen, die Mischung einrühren und nach Packungsangabe kochen. Abgedeckt vollständig abkühlen lassen. Kalte Sahne mit Sahnesteif schlagen, den kalten Pudding glatt rühren und die Sahne in Portionen unterheben. Drück die Abdeckung direkt auf den Pudding, damit sich beim Auskühlen keine Haut bildet. Sahne erst unterheben, wenn der Pudding komplett kalt ist.",
-      "Den kalten Hefeboden waagerecht halbieren. Die untere Hälfte in einen Torten- oder Springformring setzen und die Vanillecreme glatt darauf verteilen. Den Mandeldeckel vorab in Tortenstücke schneiden und einzeln auf die Creme setzen. So bleibt die Füllung später beim Schneiden an Ort und Stelle. Vor dem Servieren gut kühlen."
+      "Den kalten Hefeboden waagerecht halbieren. Die untere Hälfte in einen Torten- oder Springformring setzen. Die fertige Vanillecreme aus Schritt 9 auf dem unteren Hefeboden glatt streichen. Den Mandeldeckel vorab in Tortenstücke schneiden und einzeln auf die Creme setzen. So bleibt die Füllung später beim Schneiden an Ort und Stelle. Vor dem Servieren gut kühlen."
     ],
     "cat": "Kuchen",
     "n": 1,
@@ -6821,6 +6821,10 @@ const cakeGuideStepPhotos = {
       {
         "src": "assets/kuchenguide-bienenstich-creme-7-8.webp",
         "alt": "Schritte 7 und 8: Die geschlagene Sahne auf den kalten Pudding geben und mit dem Teigschaber vorsichtig unterheben."
+      },
+      {
+        "src": "assets/kuchenguide-31-bienenstich-vanillecreme-fertig.webp",
+        "alt": "Schritt 9: Die fertige Vanillecreme ist gleichmäßig hellgelb, luftig und ohne sichtbare Sahneschlieren."
       }
     ],
     "3": [
@@ -6908,8 +6912,10 @@ function bienenstichCreamMarkup(recipe) {
     ${photo(0)}
     <p class="note"><strong>Schritte 4–6 · Pudding abkühlen, Sahne separat schlagen</strong><br>Den gekochten Pudding in eine Schüssel geben und vollständig abkühlen lassen. Die Folie direkt auf die Puddingoberfläche legen, damit sich keine Haut bildet. ${mixerNoteMarkup(recipe,2)} In einer zweiten Schüssel die kalte Sahne mit Sahnesteif schlagen. Anschließend den vollständig abgekühlten Pudding aus der ersten Schüssel separat glatt rühren.</p>
     ${photo(1)}
-    <p class="note"><strong>Schritte 7–8 · Vanillecreme fertigstellen</strong><br>Die separat geschlagene Sahne portionsweise auf den kalten Pudding geben. Mit dem Teigschaber am Schüsselrand nach unten fahren und die Masse von unten über die Mitte heben. Vorsichtig wiederholen, bis die Vanillecreme gleichmäßig ist.</p>
-    ${photo(2)}`;
+    <p class="note"><strong>Schritte 7–8 · Vanillecreme fertigstellen</strong><br>Die separat geschlagene Sahne portionsweise auf den kalten Pudding geben. Mit dem Teigschaber am Schüsselrand nach unten fahren und die Masse von unten über die Mitte heben.</p>
+    ${photo(2)}
+    <p class="note"><strong>Schritt 9 · Fertige Vanillecreme</strong><br>Die Sahne vorsichtig unterheben, bis keine weißen Schlieren mehr sichtbar sind und eine gleichmäßige, luftige Vanillecreme entstanden ist. Nicht kräftig rühren.</p>
+    ${photo(3)}`;
 }
 function recipeNotesMarkup(recipe) {
   if (recipe.ganache) return ganachePreparation(recipe);
