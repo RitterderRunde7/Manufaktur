@@ -6627,6 +6627,12 @@ function muffinFillDiagram() {
 }
 const cakeGuideStepPhotos = {
   "Russischer Zupfkuchen": {
+    "0": [
+      {
+        "src": "assets/kuchenguide-01-zupf-teig-fix2.webp",
+        "alt": "Dunklen Kakaoteig kurz verkneten, flach drücken und in verschlossener Vorratsdose kühlen."
+      }
+    ],
     "1": [
       {
         "src": "assets/kuchenguide-02-zupf-form.webp",
@@ -6691,6 +6697,12 @@ const cakeGuideStepPhotos = {
     ]
   },
   "Mandarinen-Käsekuchen": {
+    "0": [
+      {
+        "src": "assets/kuchenguide-10-muerbeteig-kalt-fix2.webp",
+        "alt": "Kalte Butter verreiben, Ei kurz einkneten, Teig flach drücken und in verschlossener Vorratsdose kühlen."
+      }
+    ],
     "1": [
       {
         "src": "assets/kuchenguide-11-mandarinen-vorbereiten.webp",
@@ -6781,6 +6793,12 @@ const cakeGuideStepPhotos = {
     ]
   },
   "Bienenstich mit Vanillecreme": {
+    "0": [
+      {
+        "src": "assets/kuchenguide-21-bienenstich-gare-fix3.webp",
+        "alt": "Abgedeckte Stockgare, Teig in Springform andrücken, zweite Gare unter passendem Deckel bis weich und aufgepolstert."
+      }
+    ],
     "1": [
       {
         "src": "assets/kuchenguide-22-bienenstich-mandeln.webp",
@@ -6847,6 +6865,12 @@ const cakeGuideStepPhotos = {
     ]
   },
   "Käsekuchen - Mama‘s Art": {
+    "0": [
+      {
+        "src": "assets/kuchenguide-10-muerbeteig-kalt-fix2.webp",
+        "alt": "Kalte Butter verreiben, Ei kurz einkneten, Teig flach drücken und in verschlossener Vorratsdose kühlen."
+      }
+    ],
     "1": [
       {
         "src": "assets/kuchenguide-28-mama-teigrand.webp",
@@ -6855,6 +6879,10 @@ const cakeGuideStepPhotos = {
       null
     ],
     "3": [
+      {
+        "src": "assets/kuchenguide-29-mama-fuellung-eingiessen-fix.webp",
+        "alt": "Flüssige Quarkfüllung langsam in die vorbereitete Silikonform auf einem stabilen Blech eingießen."
+      },
       {
         "src": "assets/kuchenguide-30-kaesekuchen-kerntemperatur.webp",
         "alt": "Bei allen drei Käsekuchen mit dem Einstichthermometer mittig in der Quarkfüllung 82 bis 85 Grad Celsius messen."
