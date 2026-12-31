@@ -250,7 +250,7 @@ function reserveToday(){
   } catch {return false;} // Fail closed rather than risk repeated daily heists.
 }
 
-function isDiagnosticTarget(e){return !!e.target?.closest?.('#heist-version,#heist-password-form,#heist-diagnostics');}
+function isDiagnosticTarget(e){return !!e.target?.closest?.('#heist-version,#heist-auth-dialog,#heist-diagnostics');}
 function touchStart(e){
   if(!e.isTrusted||isDiagnosticTarget(e))return;
   lastNativeTouchAt=performance.now();
@@ -430,16 +430,31 @@ function attachClickCounter(){
 }
 function setupDiagnostic(){
   const version=document.getElementById('heist-version'),panel=document.getElementById('heist-diagnostics'),output=document.getElementById('heist-diagnostic-output');
-  const menu=document.getElementById('global-menu'),form=document.getElementById('heist-password-form'),input=document.getElementById('heist-password'),errorMessage=document.getElementById('heist-password-status');
-  if(!version||!panel||!output||!menu||!form||!input||!errorMessage)return;
+  const menu=document.getElementById('global-menu'),auth=document.getElementById('heist-auth-dialog'),form=document.getElementById('heist-password-form'),input=document.getElementById('heist-password'),errorMessage=document.getElementById('heist-password-status');
+  if(!version||!panel||!output||!menu||!auth||!form||!input||!errorMessage)return;
   // This is a local visibility gate for the owner, not server authentication.
   // Never publish the passcode as clear text or persist an unlocked session.
   const PIN_HASH='389d8bcec7ea4fb654da9d09ed66910e0c9994c83b75a4dc1f55f2892aad2456';
   let taps=0,last=0,unlocked=false,generation=0;
   function lock(){
     generation++;unlocked=false;taps=0;last=0;
-    panel.hidden=true;form.hidden=true;output.textContent='';input.value='';errorMessage.textContent='';
+    panel.hidden=true;output.textContent='';input.value='';errorMessage.textContent='';
+    if(auth.open)auth.close();
   }
+  function positionAuth(){
+    if(!auth.open)return;
+    const viewport=window.visualViewport;
+    const visibleHeight=viewport?.height||window.innerHeight;
+    const top=viewport?.offsetTop||0;
+    const left=viewport?.offsetLeft||0;
+    const visibleWidth=viewport?.width||window.innerWidth;
+    auth.style.setProperty('--auth-top',(top+visibleHeight/2)+'px');
+    auth.style.setProperty('--auth-left',(left+visibleWidth/2)+'px');
+    auth.style.setProperty('--auth-max-height',Math.max(100,visibleHeight-24)+'px');
+  }
+  window.visualViewport?.addEventListener('resize',positionAuth,{passive:true});
+  window.visualViewport?.addEventListener('scroll',positionAuth,{passive:true});
+  window.addEventListener('resize',positionAuth,{passive:true});
   async function checkPassword(pin){
     if(!/^\d{4}$/.test(pin)||!window.crypto?.subtle)return false;
     const bytes=await window.crypto.subtle.digest('SHA-256',new TextEncoder().encode('manufaktur-local-diagnostic-v1:'+pin));
@@ -477,19 +492,21 @@ function setupDiagnostic(){
   version.addEventListener('click',()=>{
     const now=performance.now();if(now-last>1200)taps=0;last=now;
     if(++taps<5)return;
-    const wasOpen=unlocked||!form.hidden;
+    const wasOpen=unlocked||auth.open;
     lock();if(wasOpen)return;
-    form.hidden=false;input.focus({preventScroll:true});
+    auth.showModal();positionAuth();input.focus({preventScroll:true});
   });
   form.addEventListener('submit',async e=>{
     e.preventDefault();
     const pin=input.value,attempt=++generation;input.value='';
     let valid=false;try{valid=await checkPassword(pin);}catch{}
-    if(attempt!==generation||form.hidden||!menu.open)return;
-    if(!valid){errorMessage.textContent='Passwort falsch.';input.focus({preventScroll:true});return;}
-    unlocked=true;form.hidden=true;errorMessage.textContent='';panel.hidden=false;update();
+    if(attempt!==generation||!auth.open||!menu.open)return;
+    if(!valid){errorMessage.textContent='Passwort falsch.';input.focus({preventScroll:true});positionAuth();return;}
+    unlocked=true;errorMessage.textContent='';input.blur();auth.close();panel.hidden=false;update();
+    requestAnimationFrame(()=>{if(unlocked&&menu.open)panel.scrollIntoView({block:'nearest',behavior:'instant'});});
   });
   document.getElementById('heist-password-cancel')?.addEventListener('click',lock);
+  auth.addEventListener('close',()=>{if(!auth.open&&!unlocked)lock();});
   menu.addEventListener('close',lock);
   document.addEventListener('visibilitychange',()=>{if(document.hidden)lock();});
   document.getElementById('heist-diagnostic-refresh')?.addEventListener('click',update);
