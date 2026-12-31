@@ -149,7 +149,7 @@ const data=[
       "W-Wert (Backstärke): 260-280",
       "P/L-Wert (Elastizität): 0,70-0,80"
     ],
-    "pic": "assets/pizza-neapolitanisch.webp",
+    "pic": "assets/pizza-neapolitanisch-john.jpg",
     "alt": "Neapolitanische Pizza mit Tomatensauce, Mozzarella und luftigem Rand",
     "hint": "220g = ~ Ø 26cm (Normal)\n300g = ~ Ø 33cm (Groß)",
     "hyd": "Original Rezept",
@@ -403,7 +403,7 @@ const data=[
       "Stückgare 4-6 Stunden bei einer Raumtemperatur von 22°C",
       "Die Temperatur des Pizzasteins darf niemals 380°C überschreiten!"
     ],
-    "pic": "assets/pizza-biga.webp",
+    "pic": "assets/pizza-biga-krume.jpg",
     "alt": "Aufgeschnittener Rand einer Biga-Pizza mit großen Luftblasen",
     "hint": "300g = Normalgewicht",
     "hyd": "Original Rezept",
