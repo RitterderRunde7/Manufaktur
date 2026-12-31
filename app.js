@@ -55,7 +55,7 @@ const data=[
       [
         "Backen",
         "8min",
-        "Backstein + 275°C + Heißluft/Umluft"
+        "Backstein + 275°C + Heißluft/Umluft · Rand und Boden prüfen"
       ]
     ],
     "notes": [
@@ -102,7 +102,7 @@ const data=[
       "24h-48h (Kühlschrank) + 3h (Raumtemperatur)",
       "Oder",
       "6h (Raumtemperatur)",
-      "Bei 250 °C Ober-/Unterhitze oberste Etage für etwa 5-6 Minuten backen.",
+      "Bei 250 °C Ober-/Unterhitze oberste Etage für etwa 5-6 Minuten backen. Bei dünner Pizza ist die Sichtprobe aussagekräftiger als eine Kerntemperatur- oder Stäbchenprobe: Rand aufgegangen, Boden fest und gebräunt; im dicksten Randstück darf kein roher Teig mehr sein.",
       "Die Temperatur des Pizzasteins darf niemals 380°C überschreiten!",
       "Hohe Hydration (70-80%): Ideal für neapolitanische Pizzen mit einer weichen und luftigen Kruste.",
       "Mittlere Hydration (60-70%): Geeignet für die meisten hausgemachten Pizzen.",
@@ -216,7 +216,7 @@ const data=[
       [
         "Backen",
         "8min",
-        "Backstein + 275°C + Heißluft/Umluft"
+        "Backstein + 275°C + Heißluft/Umluft · Rand und Boden prüfen"
       ]
     ],
     "notes": [
@@ -250,7 +250,7 @@ const data=[
       "9 g frische Hefe = 3 g Trockenhefe",
       "2,5% Salz im Verhältnis zum Mehlgewicht.",
       "Der Teig sollte um die 10-12 Minuten maschinell geknetet werden.",
-      "Bei 250 °C Ober-/Unterhitze oberste Etage für etwa 5-6 Minuten backen.",
+      "Bei 250 °C Ober-/Unterhitze oberste Etage für etwa 5-6 Minuten backen. Bei dünner Pizza ist die Sichtprobe aussagekräftiger als eine Kerntemperatur- oder Stäbchenprobe: Rand aufgegangen, Boden fest und gebräunt; im dicksten Randstück darf kein roher Teig mehr sein.",
       "Die Temperatur des Pizzasteins darf niemals 380°C überschreiten!",
       "Hohe Hydration (70-80%): Ideal für neapolitanische Pizzen mit einer weichen und luftigen Kruste.",
       "Mittlere Hydration (60-70%): Geeignet für die meisten hausgemachten Pizzen.",
@@ -381,7 +381,7 @@ const data=[
       [
         "Backen",
         "8min",
-        "Backstein + 275°C + Heißluft/Umluft"
+        "Backstein + 275°C + Heißluft/Umluft · Rand und Boden prüfen"
       ]
     ],
     "notes": [
@@ -401,7 +401,7 @@ const data=[
       "Und zum Schluss das Salz.",
       "Stockgare 15 Minuten bei einer Raumtemperatur von 22°C",
       "Stückgare 4-6 Stunden bei einer Raumtemperatur von 22°C",
-      "Die Temperatur des Pizzasteins darf niemals 380°C überschreiten!"
+      "Die Temperatur des Pizzasteins darf niemals 380°C überschreiten! Bei dünner Pizza ist die Sichtprobe aussagekräftiger als eine Kerntemperatur- oder Stäbchenprobe: Rand aufgegangen, Boden fest und gebräunt; im dicksten Randstück darf kein roher Teig mehr sein."
     ],
     "pic": "assets/pizza-biga-kuechentisch.jpg",
     "alt": "Biga-Pizza mit luftigem gebräuntem Rand, Salami und Basilikum auf weißem Teller und dunkler Arbeitsplatte",
@@ -476,7 +476,7 @@ const data=[
       [
         "Backen",
         "15-20min",
-        " Mit Backstein & 230-250°C & Ober- und Unterhitze."
+        "Mit Backstein & 230-250°C & Ober- und Unterhitze · Teigkern 94–96 °C"
       ]
     ],
     "notes": [
@@ -486,7 +486,7 @@ const data=[
       "Den Teig als Stockgare 2 Stunden bei Raumtemperatur gehen lassen.",
       "Danach Coil Fold 2-3x, damit die Luft rausgeht.",
       "Danach wieder 2 Stunden in der großzügig geölten Pizzaform gehen lassen und anschließend als Pizza belegen!",
-      "Die Temperatur des Pizzasteins darf niemals 380°C überschreiten!",
+      "Die Temperatur des Pizzasteins darf niemals 380°C überschreiten! Bei 230–250 °C Ober-/Unterhitze etwa 15–20 Minuten backen. Gegen Ende mit einem Einstichthermometer seitlich in die dickste Teigstelle messen, ohne Belag oder Pfanne zu berühren: etwa 94–96 °C Kerntemperatur im Teig. Alternativ ein Holzstäbchen seitlich in den dicken Rand stechen: kein roher, klebriger Teig. Der Boden soll fest und gebräunt sein.",
       "Nachdem die Pizza fertig gebacken ist, den Pizzarand mit einem Butter-Knoblauch-Gemisch einpinseln.",
       "——————",
       "Die Zubereitung des Teigs dauert ca. 30 Minuten + 4 Stunden Gehzeit.",
@@ -734,7 +734,7 @@ const data=[
       [
         "Backen",
         "50min",
-        "230°C Ober- und Unterhitze."
+        "230°C Ober- und Unterhitze · Kerntemperatur 96–98 °C"
       ]
     ],
     "notes": [
@@ -749,7 +749,7 @@ const data=[
       "Anschließend den Teigling anritzen (scoring). (Pro Tipp - Die Teiglinge 5 Minuten in der freien Luft trocknen lassen, dann ist das Scoring einfacher!)",
       "25 Minuten im Topf mit Deckel backen bei 230°C Ober- und Unterhitze.",
       "25 Minuten im Topf ohne Deckel backen bei 190°C-210°C Ober- und Unterhitze. (je nach Bräunungsgrad)",
-      "Klopftest zum finalen Check.",
+      "Gegen Ende der Backzeit den Laib vorsichtig aus dem Ofen nehmen und mit einem Einstichthermometer von der Unterseite bis zur Mitte messen. Ziel: 96–98 °C Kerntemperatur. Stäbchenprobe: Ein langes Holzstäbchen von unten bis zur Mitte stechen. Kein roher, klebriger Teig darf anhaften. Ein hohler Klopfton ist ein weiterer Hinweis; das Thermometer ist am zuverlässigsten.",
       "Anschließend auf einem Gitter auskühlen lassen und genießen. Viel Spaß und guten Appetit.❤️",
       "Bei hoher Hydration! Falls das Schleifen nicht funktioniert, folgende Learnings:",
       "-> Ca. 14 Minuten in der Maschine kneten lassen.",
@@ -879,7 +879,7 @@ const data=[
       [
         "Backen",
         "50min",
-        "230°C Ober- und Unterhitze."
+        "230°C Ober- und Unterhitze · Kerntemperatur 96–98 °C"
       ]
     ],
     "notes": [
@@ -895,7 +895,7 @@ const data=[
       "Anschließend den Teigling anritzen (scoring). (Pro Tipp - Die Teiglinge 5 Minuten in der freien Luft trocknen lassen, dann ist das Scoring einfacher!)",
       "25 Minuten im Topf mit Deckel backen bei 230°C Ober- und Unterhitze.",
       "25 Minuten im Topf ohne Deckel backen bei 190°C-210°C Ober- und Unterhitze. (je nach Bräunungsgrad)",
-      "Klopftest zum finalen Check.",
+      "Gegen Ende der Backzeit den Laib vorsichtig aus dem Ofen nehmen und mit einem Einstichthermometer von der Unterseite bis zur Mitte messen. Ziel: 96–98 °C Kerntemperatur. Stäbchenprobe: Ein langes Holzstäbchen von unten bis zur Mitte stechen. Kein roher, klebriger Teig darf anhaften. Ein hohler Klopfton ist ein weiterer Hinweis; das Thermometer ist am zuverlässigsten.",
       "Anschließend auf einem Gitter auskühlen lassen und genießen. Viel Spaß und guten Appetit.❤️",
       "Bei hoher Hydration! Falls das Schleifen nicht funktioniert, folgende Learnings:",
       "-> Ca. 14 Minuten in der Maschine kneten lassen.",
@@ -1017,7 +1017,7 @@ const data=[
       [
         "Backen",
         "50min",
-        "230°C Ober- und Unterhitze."
+        "230°C Ober- und Unterhitze · Kerntemperatur 94–96 °C"
       ]
     ],
     "notes": [
@@ -1033,7 +1033,7 @@ const data=[
       "10 min backen bei 250°C Ober- und Unterhitze.",
       "Danach mit Wasser erneut bestäuben und weitere 100ml Wasser in die leere feuerfeste Schale gießen und asap die Tür schließen!",
       "Weitere 10 min bei 250°C Ober- und Unterhitze.",
-      "Klopftest zum finalen Check.",
+      "Gegen Ende der Backzeit den Laib vorsichtig aus dem Ofen nehmen und mit einem Einstichthermometer von der Unterseite bis zur Mitte messen. Ziel: 94–96 °C Kerntemperatur. Stäbchenprobe: Ein langes Holzstäbchen von unten bis zur Mitte stechen. Kein roher, klebriger Teig darf anhaften. Ein hohler Klopfton ist ein weiterer Hinweis; das Thermometer ist am zuverlässigsten.",
       "Anschließend auf einem Gitter auskühlen lassen und genießen. Viel Spaß und guten Appetit.❤️"
     ],
     "pic": "assets/brot.webp",
@@ -1146,7 +1146,7 @@ const data=[
       [
         "Backen",
         "50min",
-        "230°C Ober- und Unterhitze."
+        "230°C Ober- und Unterhitze · Kerntemperatur 96–98 °C"
       ]
     ],
     "notes": [
@@ -1162,7 +1162,7 @@ const data=[
       "10 min backen bei 250°C Ober- und Unterhitze.",
       "Danach mit Wasser erneut bestäuben und weitere 100ml Wasser in die leere feuerfeste Schale gießen und asap die Tür schließen!",
       "Weitere 10 min bei 250°C Ober- und Unterhitze.",
-      "Klopftest zum finalen Check.",
+      "Gegen Ende der Backzeit den Laib vorsichtig aus dem Ofen nehmen und mit einem Einstichthermometer von der Unterseite bis zur Mitte messen. Ziel: 96–98 °C Kerntemperatur. Stäbchenprobe: Ein langes Holzstäbchen von unten bis zur Mitte stechen. Kein roher, klebriger Teig darf anhaften. Ein hohler Klopfton ist ein weiterer Hinweis; das Thermometer ist am zuverlässigsten.",
       "Anschließend auf einem Gitter auskühlen lassen und genießen. Viel Spaß und guten Appetit.❤️"
     ],
     "pic": "assets/vollkornbrot.webp",
@@ -1238,7 +1238,7 @@ const data=[
       [
         "Grillen",
         "4min",
-        "Backstein + 275°C + Heißluft/Umluft"
+        "Backstein + 275°C + Heißluft/Umluft · Dickere Fladen: Kerntemperatur 94–96 °C"
       ]
     ],
     "notes": [
@@ -1248,7 +1248,7 @@ const data=[
       "Am nächsten Tag: Teig auf die Arbeitsplatte stürzen, in die jeweiligen Stücke teilen. Jedes Stück von außen zur Mitte ziehen, umdrehen und richtig schön auf Spannung schleifen. Anschließend 15 Minuten abgedeckt ruhen lassen.",
       "So lassen die Teiglinge sich besser ausrollen.",
       "Die Arbeitsplatte mit Mehl bestäuben, die Kugel daraufsetzen und dann dünn ausrollen.",
-      "Jetzt die Fladen 3–4 Minuten pro Seite auf den heißen Rost (bei etwa 200°C) auf die Plancha oder in die Pfanne legen. Danach direkt mit einem Küchentuch abdecken, damit sie weich bleiben.",
+      "Jetzt die Fladen 3–4 Minuten pro Seite auf den heißen Rost (bei etwa 200°C) auf die Plancha oder in die Pfanne legen. Bei dickeren Fladen mit einem Einstichthermometer seitlich bis zur Mitte messen: etwa 94–96 °C Kerntemperatur. Alternativ einen Zahnstocher seitlich bis zur Mitte stechen: kein roher, klebriger Teig. Bei dünnen Fladen ist die Sichtprobe besser: an der dicksten Stelle aufreißen und prüfen. Anschließend mit einem Küchentuch abdecken, damit sie weich bleiben.",
       "Fertig. Wünsche euch viel Spaß beim Nachmachen und guten Appetit Freunde!❤️"
     ],
     "pic": "assets/grillbrote.webp",
@@ -1343,7 +1343,7 @@ const data=[
       [
         "Backen",
         "5-10min",
-        "Backstein + 275°C + Heißluft/Umluft"
+        "Backstein + 275°C + Heißluft/Umluft · Kerntemperatur 94–96 °C"
       ]
     ],
     "notes": [
@@ -1357,7 +1357,7 @@ const data=[
       "Lasse den Teig anschließend 1 Stunde bei Raumtemperatur ruhen (Stockgare) und danach ist er bereit für die Verarbeitung in Pizza-Paninis.",
       "In gewünschte Portionen aufteilen (längliche Mini-Ciabatta-Brote sind auch möglich) und 30 min auf dem Blech nochmals abgedeckt ruhen lassen bei Raumtemperatur.",
       "Tipp: Mittelgroßes Stück von dem Hauptteig abschneiden und zu einer länglichen Kackwurst formen und davon kleine Paninis abschneiden.",
-      "Bei 250 °C Ober-/Unterhitze oberste Etage für etwa 3-5 Minuten backen.",
+      "Bei 250 °C Ober-/Unterhitze oberste Etage für etwa 3-5 Minuten backen. Gegen Ende der Backzeit mit einem Einstichthermometer seitlich bis zur Mitte eines Paninis messen. Ziel: 94–96 °C Kerntemperatur. Stäbchenprobe: Einen Zahnstocher seitlich bis zur Mitte stechen. Kein roher, klebriger Teig darf anhaften; bei Hefeteig ist die Temperaturmessung zuverlässiger.",
       "Hohe Hydration (70-80%): Ideal für neapolitanische Pizzen mit einer weichen und luftigen Kruste.",
       "Mittlere Hydration (60-70%): Geeignet für die meisten hausgemachten Pizzen.",
       "Niedrige Hydration (50-60%): Erzeugt eine knusprigere und weniger weiche Kruste.",
@@ -1437,7 +1437,7 @@ const data=[
       [
         "Backen",
         "20min",
-        "220°C Ober- und Unterhitze."
+        "220°C Ober- und Unterhitze · Kerntemperatur 94–96 °C"
       ]
     ],
     "notes": [
@@ -1452,7 +1452,7 @@ const data=[
       "10 min backen bei 220°C Ober- und Unterhitze.",
       "Danach mit Wasser erneut bestäuben und weitere 100ml Wasser in die leere feuerfeste Schale gießen und asap die Tür schließen!",
       "Weitere 10 min bei 210°C Ober- und Unterhitze.",
-      "Klopftest zum finalen Check.",
+      "Gegen Ende der Backzeit mit einem Einstichthermometer seitlich bis zur Mitte eines Brötchens messen. Ziel: 94–96 °C Kerntemperatur. Stäbchenprobe: Einen Zahnstocher seitlich bis zur Mitte stechen. Kein roher, klebriger Teig darf anhaften; bei Hefeteig ist die Temperaturmessung zuverlässiger. Ein hohler Klang beim Klopfen auf die Unterseite ist ein weiteres Indiz.",
       "Anschließend auf einem Gitter auskühlen lassen und genießen. Viel Spaß und guten Appetit.❤️"
     ],
     "pic": "assets/broetchen-2.jpg",
@@ -1533,7 +1533,7 @@ const data=[
       [
         "Backen",
         "20min",
-        "250°C Ober- und Unterhitze."
+        "250°C Ober- und Unterhitze · Kerntemperatur 94–96 °C"
       ]
     ],
     "notes": [
@@ -1549,7 +1549,7 @@ const data=[
       "10 min backen bei 250°C Ober- und Unterhitze.",
       "Danach mit Wasser erneut bestäuben und weitere 100ml Wasser in die leere feuerfeste Schale gießen und asap die Tür schließen!",
       "Weitere 10 min bei 250°C Ober- und Unterhitze.",
-      "Klopftest zum finalen Check.",
+      "Gegen Ende der Backzeit mit einem Einstichthermometer seitlich bis zur Mitte eines Brötchens messen. Ziel: 94–96 °C Kerntemperatur. Stäbchenprobe: Einen Zahnstocher seitlich bis zur Mitte stechen. Kein roher, klebriger Teig darf anhaften; bei Hefeteig ist die Temperaturmessung zuverlässiger. Ein hohler Klang beim Klopfen auf die Unterseite ist ein weiteres Indiz.",
       "Anschließend auf einem Gitter auskühlen lassen und genießen. Viel Spaß und guten Appetit.❤️"
     ],
     "pic": "assets/broetchen-9-16.jpg",
@@ -1630,7 +1630,7 @@ const data=[
       [
         "Backen",
         "20min",
-        "250°C Ober- und Unterhitze."
+        "250°C Ober- und Unterhitze · Kerntemperatur 94–96 °C"
       ]
     ],
     "notes": [
@@ -1646,7 +1646,7 @@ const data=[
       "10 min backen bei 250°C Ober- und Unterhitze.",
       "Danach mit Wasser erneut bestäuben und weitere 100ml Wasser in die leere feuerfeste Schale gießen und asap die Tür schließen!",
       "Weitere 10 min bei 250°C Ober- und Unterhitze.",
-      "Klopftest zum finalen Check.",
+      "Gegen Ende der Backzeit mit einem Einstichthermometer seitlich bis zur Mitte eines Brötchens messen. Ziel: 94–96 °C Kerntemperatur. Stäbchenprobe: Einen Zahnstocher seitlich bis zur Mitte stechen. Kein roher, klebriger Teig darf anhaften; bei Hefeteig ist die Temperaturmessung zuverlässiger. Ein hohler Klang beim Klopfen auf die Unterseite ist ein weiteres Indiz.",
       "Anschließend auf einem Gitter auskühlen lassen und genießen. Viel Spaß und guten Appetit.❤️"
     ],
     "pic": "assets/broetchen-12.jpg",
@@ -1758,7 +1758,7 @@ const data=[
       [
         "Backen",
         "20min",
-        "180°C Ober- und Unterhitze."
+        "180°C Ober- und Unterhitze · Kerntemperatur 90–93 °C"
       ]
     ],
     "notes": [
@@ -1772,7 +1772,7 @@ const data=[
       "Anschließend in den Ofen tun, vorher mit die Teiglinge mit der Glasur bepinseln.",
       "Nun 100ml Wasser in die leere feuerfeste Schale gießen und asap die Tür schließen!",
       "Nach der Hälfte der Backzeit erneut 100ml Wasser in die leere feuerfeste Schale gießen und asap die Tür schließen!",
-      "15 bis 20 Minuten backen bei 180°C Ober- und Unterhitze."
+      "15 bis 20 Minuten backen bei 180°C Ober- und Unterhitze. Gegen Ende der Backzeit mit einem Einstichthermometer seitlich bis zur Mitte eines Brötchens messen. Ziel: 90–93 °C Kerntemperatur. Stäbchenprobe: Einen Zahnstocher seitlich bis zur Mitte stechen. Kein roher, klebriger Teig darf anhaften; bei Hefeteig ist die Temperaturmessung zuverlässiger. Dabei eine Stelle ohne Rosinen oder Schokolade wählen."
     ],
     "pic": "assets/rosinenbroetchen.jpg",
     "alt": "Goldbraune, runde Brötchen mit dunklen Stückchen auf einem Teller",
@@ -1907,7 +1907,7 @@ const data=[
     "notes": [
       "Alle Teigzutaten in eine Schüssel geben, das Mehl nach Wunsch sieben und etwa 3 Minuten verrühren.",
       "Die Förmchen zu etwa zwei Dritteln füllen.",
-      "Im vorgeheizten Backofen bei 180 °C Ober-/Unterhitze auf der mittleren Schiene etwa 20 Minuten backen. Mit der Stäbchenprobe prüfen, ob sie durchgebacken sind.",
+      "Im vorgeheizten Backofen bei 180 °C Ober-/Unterhitze auf der mittleren Schiene etwa 20 Minuten backen. Gegen Ende mit einem Einstichthermometer von oben bis zur halben Höhe eines Muffins messen: 93–96 °C Kerntemperatur. Stäbchenprobe: Einen Zahnstocher von oben bis zur Mitte stechen; einige feuchte Krümel sind in Ordnung, roher Teig nicht. Dabei Schokoladenstückchen oder Süßigkeiten meiden.",
       "Abkühlen lassen und nach Belieben mit Zuckerguss, Streuseln oder Süßigkeiten verzieren."
     ],
     "pic": "assets/muffins.webp",
@@ -2007,7 +2007,7 @@ const data=[
       "Gleichzeitig eine feuerfeste Schale in den Ofen tun, damit sie leer auf eine hohe Temperatur erhitzt wird.",
       "Die Berliner Pfannkuchen in ca. 15 Minuten goldbraun backen. (Ober- und Unterhitze.)",
       "Nun 100ml Wasser in die leere feuerfeste Schale gießen und asap die Tür schließen!",
-      "Nach der Hälfte der Backzeit erneut 100ml Wasser in die leere feuerfeste Schale gießen und asap die Tür schließen!",
+      "Nach der Hälfte der Backzeit erneut 100ml Wasser in die leere feuerfeste Schale gießen und asap die Tür schließen! Gegen Ende einen Berliner herausnehmen und mit einem Einstichthermometer seitlich bis zur Mitte messen. Ziel: 90–93 °C Kerntemperatur. Stäbchenprobe: Vor dem Füllen einen Zahnstocher seitlich bis zur Mitte stechen. Kein roher, klebriger Teig darf anhaften. Bei Hefeteig ist die Temperaturmessung zuverlässiger.",
       "Noch heiß mit flüssiger Butter bestreichen. (Nur wenn Puderzucker als Topping verwendet wird)",
       "Die Marmelade in eine Spritze füllen und vorsichtig einen Klecks in jeden Berliner spritzen.",
       "Zum Schluss mit Puderzucker bestäuben oder in Kristallzucker wälzen. Auch das Bestreichen mit Zuckerguss ist möglich. Ganz nach Geschmack."
@@ -2109,7 +2109,7 @@ const data=[
       "Den kompletten Teig ca. 1h bei 22°C Raumtemperatur abgedeckt gehen lassen",
       "Für das Formen und Schleifen der Teiglinge die Arbeitsfläche leicht bemehlen.",
       "Auf einem Backblech die geschliffenen, leicht platt gedrückten Teiglinge mit einem Leinentuch abdecken, dabei 30min gehen lassen.",
-      "160°C Fritteuse max 2min pro Seite."
+      "160°C Fritteuse max 2min pro Seite. Gegen Ende einen Berliner herausnehmen und mit einem Einstichthermometer seitlich bis zur Mitte messen. Ziel: 88–93 °C Kerntemperatur. Stäbchenprobe: Vor dem Füllen einen Zahnstocher seitlich bis zur Mitte stechen. Kein roher, klebriger Teig darf anhaften. Bei Hefeteig ist die Temperaturmessung zuverlässiger."
     ],
     "pic": "assets/berliner-pfannkuchen.webp",
     "alt": "Goldbraune Berliner mit hellem Rand und Zucker",
@@ -2294,7 +2294,7 @@ const data=[
     "notes": [
       "Weiche Butter mit Zucker, Vanillezucker und Salz cremig rühren. Die Eier einzeln dazugeben. Mehl und Backpulver mischen und abwechselnd mit der Buttermilch kurz unterrühren. Das Mineralwasser kommt zum Schluss rein. Nur noch so lange rühren, bis der Teig gleichmäßig aussieht.",
       "Das Waffeleisen gut vorheizen, die Flächen dünn einfetten und bei mittlerer Stufe anfangen. Gib den Teig in die Mitte und lass etwas Platz am Rand. Beim Zuklappen verteilt er sich von alleine.",
-      "Goldbraun ausbacken. Wenn der Dampf deutlich nachlässt, kannst du vorsichtig reinschauen. Sollen die Waffeln außen knusprig bleiben, leg sie einzeln auf ein Gitter. Auf einem Stapel macht der Dampf sie schnell weich."
+      "Goldbraun ausbacken. Wenn der Dampf deutlich nachlässt, kannst du vorsichtig reinschauen. Sollen die Waffeln außen knusprig bleiben, leg sie einzeln auf ein Gitter. Auf einem Stapel macht der Dampf sie schnell weich. Bei dickeren Waffeln mit einem Zahnstocher in die dickste Stelle bis zur Mitte stechen: Kein flüssiger Teig darf daran haften."
     ],
     "pic": "assets/waffeln-buttermilch.webp?v=5.3",
     "alt": "Goldbraune Buttermilchwaffel aus fünf Herzen, leicht mit Puderzucker bestäubt",
@@ -2335,7 +2335,7 @@ const data=[
     "notes": [
       "Nimm möglichst reife Bananen und zerdrück sie mit der Gabel. Eier und Salz einrühren, dann das Mehl kurz unterziehen. Ein paar kleine Bananenstückchen dürfen drinbleiben. Die geben beim Backen Geschmack.",
       "Das Waffeleisen vorheizen und beide Seiten dünn einfetten. Mit mittlerer Hitze anfangen und erstmal nur eine kleine Portion Teig in die Mitte geben. Die Banane bräunt recht schnell, deshalb lohnt sich eine Probewaffel.",
-      "Lass das Eisen geschlossen, bis deutlich weniger Dampf rauskommt. Dann vorsichtig öffnen und die Waffel rausnehmen, wenn sie goldbraun und durchgebacken ist. Kurz aufs Gitter legen, damit sie sich beim Abkühlen etwas festigt."
+      "Lass das Eisen geschlossen, bis deutlich weniger Dampf rauskommt. Dann vorsichtig öffnen und die Waffel rausnehmen, wenn sie goldbraun und durchgebacken ist. Kurz aufs Gitter legen, damit sie sich beim Abkühlen etwas festigt. Bei dickeren Waffeln mit einem Zahnstocher in die dickste Stelle bis zur Mitte stechen: Kein flüssiger Teig darf daran haften. Bei Bananenstückchen an einer anderen Stelle prüfen."
     ],
     "pic": "assets/waffeln-banane.hd.webp",
     "alt": "Goldbraune Herzwaffeln mit Banane im Teig, eine davon aufgebrochen",
@@ -2877,7 +2877,7 @@ data.push(...[
       [
         "Backen",
         "55-65min",
-        "180 °C Ober-/Unterhitze, unteres Drittel."
+        "180 °C Ober-/Unterhitze, unteres Drittel · Kerntemperatur 82–85 °C"
       ],
       [
         "Im ausgeschalteten Ofen ruhen lassen",
@@ -2894,7 +2894,7 @@ data.push(...[
       "Mehl, Kakao und Backpulver mischen. Zucker, Vanillezucker, weiche Butter und die abgewogene Eimenge dazugeben. Zügig zu einem glatten Teig kneten, flach drücken und abgedeckt 30 Minuten kühlen.",
       "Backpapier auf den Springformboden legen und den Rand dünn fetten. Etwa die Hälfte des Teigs für den Boden nehmen, rund ein Viertel am Rand etwa 2 cm hoch andrücken. Den Rest für die dunklen Zupfen zurücklegen.",
       "Quark, Zucker, Vanillezucker, Ei und Puddingpulver glatt rühren. Die geschmolzene, lauwarme Butter langsam einrühren. Die Füllung in die Form geben und glatt streichen. Den restlichen Kakao-Teig zu unregelmäßigen, flachen Stücken zupfen und mit Lücken darauf verteilen. Rühr die Quarkfüllung auf niedriger Stufe nur so lange, bis sie glatt ist. Starkes Aufschlagen bringt Luft hinein und kann beim Backen und Abkühlen Risse begünstigen.",
-      "Bei 180 °C Ober-/Unterhitze im unteren Drittel backen. Lass die Ofentür bis zur ersten Garprobe geschlossen. Rüttle dann leicht an der Form. Ein fester Rand und eine Mitte, die noch leicht als Ganzes zittert, sind das Ziel. Wenn sie noch flüssig schwappt, backe in kurzen Schritten weiter. Zu langes Backen kann die Füllung trocken machen und Risse verursachen.",
+      "Bei 180 °C Ober-/Unterhitze im unteren Drittel backen. Lass die Ofentür bis zur ersten Garprobe geschlossen. Rüttle dann leicht an der Form. Ein fester Rand und eine Mitte, die noch leicht als Ganzes zittert, sind das Ziel. Wenn sie noch flüssig schwappt, backe in kurzen Schritten weiter. Zu langes Backen kann die Füllung trocken machen und Risse verursachen. Gegen Ende mit einem Einstichthermometer zwischen den Belägen bis zur Mitte der Quarkfüllung messen, ohne den Boden zu berühren. Ziel: 82–85 °C Kerntemperatur. Die Zahnstocherprobe ist bei cremiger Füllung ungeeignet.",
       "Schalte den Ofen aus und lass den Kuchen bei spaltbreit geöffneter Tür etwa 20 Minuten in der Form stehen. Stell ihn danach in der Form auf ein Gitter, abseits von Zugluft. Erst wenn er ausgekühlt ist, kommt er in den Kühlschrank. Beim Abkühlen zieht sich die Füllung zusammen. Ein abrupter Temperaturwechsel begünstigt Risse. Erst gut durchgekühlt anschneiden."
     ],
     "cat": "Kuchen",
@@ -3007,7 +3007,7 @@ data.push(...[
       [
         "Backen",
         "15-20min",
-        "180 °C Ober-/Unterhitze, mittlere Schiene."
+        "180 °C Ober-/Unterhitze, mittlere Schiene · Kerntemperatur 93–96 °C"
       ],
       [
         "Boden auskühlen lassen",
@@ -3037,7 +3037,7 @@ data.push(...[
     ],
     "notes": [
       "Den Boden der Springform mit Backpapier auslegen. Den Rand für den Biskuit frei lassen. Ei, Zucker und Salz mit dem Mixer kräftig aufschlagen, bis die Masse hell und dick ist. Mehl darüber sieben und mit den Mandeln in zwei Portionen vorsichtig unterheben. Ziehst du den Schneebesen hoch, soll die Eiermasse als dickes Band herunterlaufen und kurz sichtbar bleiben. Den Teigschaber zum Unterheben am Schüsselrand nach unten führen und den Teig von unten über die Mitte ziehen.",
-      "Teig sofort in der Form glatt streichen und bei 180 °C Ober-/Unterhitze auf mittlerer Schiene backen. Der Biskuit soll bei leichtem Fingerdruck zurückfedern. Herausnehmen und komplett auskühlen lassen.",
+      "Teig sofort in der Form glatt streichen und bei 180 °C Ober-/Unterhitze auf mittlerer Schiene backen. Der Biskuit soll bei leichtem Fingerdruck zurückfedern. Gegen Ende der Backzeit mit einem Einstichthermometer von oben an der dicksten Stelle bis in die Mitte des Biskuitbodens messen, ohne die Form zu berühren: 93–96 °C Kerntemperatur. Stäbchenprobe: Einen Zahnstocher mittig bis zur halben Höhe stechen: Ein paar feuchte Krümel sind in Ordnung, roher Teig nicht. Herausnehmen und komplett auskühlen lassen.",
       "Puddingpulver und Zucker mit etwas kalter Milch glatt rühren. Die restliche Milch aufkochen, die Mischung einrühren und nach Packungsangabe kochen. Den noch warmen Pudding auf den kalten Biskuit streichen. Dazu den Springformrand wieder schließen und den Pudding anziehen lassen. Wenn der Pudding beim Verteilen vom Rand wegläuft, warte kurz, bis er etwas dicker wird. Lass ihn vor den Erdbeeren etwas anziehen.",
       "Erdbeeren waschen, trocken tupfen, putzen und halbieren. Die Hälften dicht auf den Pudding setzen. Klaren Tortenguss mit Zucker und kaltem Wasser glatt rühren und nach Packungsangabe aufkochen. Mit einem Löffel sofort dünn über die Beeren geben. So bleiben die Erdbeeren durch die glänzende Schicht sichtbar. Fang in der Mitte an und arbeite dich löffelweise nach außen. Der Guss geliert zügig.",
       "Den Guss im Kühlschrank fest werden lassen. Für saubere Stücke mit einem scharfen Messer zuerst durch den Guss schneiden, dann bis zum Biskuit durchdrücken."
@@ -3193,7 +3193,7 @@ data.push(...[
       [
         "Backen",
         "55-65min",
-        "170 °C Ober-/Unterhitze, unteres Drittel."
+        "170 °C Ober-/Unterhitze, unteres Drittel · Kerntemperatur 82–85 °C"
       ],
       [
         "Im ausgeschalteten Ofen ruhen lassen",
@@ -3221,7 +3221,7 @@ data.push(...[
       "Mandarinen in einem Sieb abtropfen lassen und den Saft auffangen. Die Stücke für innen und oben getrennt abwiegen. Die schönsten Segmente für oben zurücklegen und vorsichtig trocken tupfen.",
       "Backpapier auf den Springformboden legen. Ungefähr zwei Drittel des Teigs auf den Boden drücken, den Rest als etwa 4 cm hohen Rand ansetzen. Den Boden mit einer Gabel einstechen.",
       "Vanillepuddingpulver mit der kalten Milch glattrühren. Quark, Schmand und Zucker verrühren, die Milchmischung und dann das Ei kurz einarbeiten. Die Mandarinen für innen mit einem Teigschaber unterheben. Füllung in die Form geben und die restlichen Mandarinen in Bögen auflegen. Rühr die Quarkfüllung auf niedriger Stufe nur so lange, bis sie glatt ist. Starkes Aufschlagen bringt Luft hinein und kann beim Backen und Abkühlen Risse begünstigen.",
-      "Bei 170 °C Ober-/Unterhitze im unteren Drittel backen. Lass die Ofentür bis zur ersten Garprobe geschlossen. Rüttle dann leicht an der Form. Ein fester Rand und eine Mitte, die noch leicht als Ganzes zittert, sind das Ziel. Wenn sie noch flüssig schwappt, backe in kurzen Schritten weiter. Zu langes Backen kann die Füllung trocken machen und Risse verursachen.",
+      "Bei 170 °C Ober-/Unterhitze im unteren Drittel backen. Lass die Ofentür bis zur ersten Garprobe geschlossen. Rüttle dann leicht an der Form. Ein fester Rand und eine Mitte, die noch leicht als Ganzes zittert, sind das Ziel. Wenn sie noch flüssig schwappt, backe in kurzen Schritten weiter. Zu langes Backen kann die Füllung trocken machen und Risse verursachen. Gegen Ende mit einem Einstichthermometer zwischen den Belägen bis zur Mitte der Quarkfüllung messen, ohne den Boden zu berühren. Ziel: 82–85 °C Kerntemperatur. Die Zahnstocherprobe ist bei cremiger Füllung ungeeignet.",
       "Schalte den Ofen aus und lass den Kuchen bei spaltbreit geöffneter Tür etwa 20 Minuten in der Form stehen. Stell ihn danach in der Form auf ein Gitter, abseits von Zugluft. Erst wenn er ausgekühlt ist, kommt er in den Kühlschrank. Beim Abkühlen zieht sich die Füllung zusammen. Ein abrupter Temperaturwechsel begünstigt Risse.",
       "Aufgefangenen Mandarinensaft mit Wasser auf die berechnete Menge auffüllen. Das Tortengusspulver einrühren und nach Packungsangabe aufkochen. Ist der Saft schon süß, braucht der Guss in der Regel keinen weiteren Zucker. Dünn über die Mandarinen löffeln. Vor dem Anschneiden mindestens vier Stunden kalt stellen."
     ],
@@ -3334,7 +3334,7 @@ data.push(...[
       [
         "Backen",
         "45-55min",
-        "175 °C Ober-/Unterhitze, unteres Drittel."
+        "175 °C Ober-/Unterhitze, unteres Drittel · Kerntemperatur 95–98 °C"
       ],
       [
         "In der Form ruhen lassen",
@@ -3360,7 +3360,7 @@ data.push(...[
     "notes": [
       "Die Kastenform vorbereiten. Weiche Butter, Zucker, Vanillezucker und Salz cremig schlagen. Die Eier nach und nach unterrühren. Mehl und Backpulver mischen und mit der Milch kurz einarbeiten, bis kein trockenes Mehl mehr zu sehen ist. Stell die Silikonform vor dem Füllen auf ein flaches Blech. Die Butter soll weich genug sein, dass dein Finger eine Delle hinterlässt.",
       "Gut die Hälfte des hellen Teigs in die Form geben. Kakao mit der zusätzlichen Milch glatt rühren und unter den Rest mischen. Den dunklen Teig auf dem hellen verteilen und mit einer Gabel einmal in lockeren Bögen durch beide Schichten ziehen. Je weniger du rührst, desto deutlicher bleibt das Muster.",
-      "Bei 175 °C Ober-/Unterhitze im unteren Drittel backen. Beim ersten Anhaltspunkt für deine Form mit einem Holzstäbchen in die Mitte stechen. Bleibt flüssiger Teig hängen, gib ihm noch ein paar Minuten. Zehn Minuten in der Form ruhen und anschließend auf einem Gitter vollständig auskühlen lassen. Trockene oder ein paar feuchte Krümel an der Probe sind in Ordnung. Steche mittig bis tief in den Kuchen.",
+      "Bei 175 °C Ober-/Unterhitze im unteren Drittel backen. Gegen Ende der Backzeit mit einem Einstichthermometer von oben an der dicksten Stelle bis in die Mitte des Kuchens messen, ohne die Form zu berühren: 95–98 °C Kerntemperatur. Stäbchenprobe: Einen Zahnstocher mittig bis zur halben Höhe stechen: Ein paar feuchte Krümel sind in Ordnung, roher Teig nicht. Zehn Minuten in der Form ruhen und anschließend auf einem Gitter vollständig auskühlen lassen.",
       "Die gewählte Kuvertüre fein hacken. Zwei Drittel langsam im Wasserbad schmelzen, die Schüssel vom Wasserbad nehmen und das restliche Drittel einrühren. Sobald alles glatt ist, die Glasur dick auf dem kalten Kuchen verteilen. Kein Wasser in die Kuvertüre gelangen lassen."
     ],
     "cat": "Kuchen",
@@ -3475,7 +3475,7 @@ data.push(...[
       [
         "Backen",
         "30-38min",
-        "200 °C Ober-/Unterhitze, zweite Schiene von unten."
+        "200 °C Ober-/Unterhitze, zweite Schiene von unten · Kerntemperatur 93–98 °C"
       ],
       [
         "Kuchen auskühlen lassen",
@@ -3496,7 +3496,7 @@ data.push(...[
     "notes": [
       "Boden der Springform mit Backpapier auslegen. Butter mit Kakao und Wasser unter Rühren einmal aufkochen und vom Herd nehmen. Die Mischung etwa zehn Minuten abkühlen lassen.",
       "Mehl, Zucker, Natron und Salz mischen. Eier und Schmand mit der lauwarmen Kakaomasse einrühren, bis ein glatter, eher flüssiger Teig entsteht. In die vorbereitete Form geben und direkt backen. Bei 200 °C Ober-/Unterhitze auf der zweiten Schiene von unten backen. Stell die Silikonform zum Transport auf ein stabiles Blech.",
-      "Die erste Stäbchenprobe am unteren Ende der Backzeit machen. Ein paar feuchte Krümel sind in Ordnung. Klebt roher Teig am Stäbchen, den Kuchen noch einige Minuten backen. Nach dem Backen auf einem Gitter vollständig auskühlen lassen.",
+      "Gegen Ende der Backzeit mit einem Einstichthermometer von oben an der dicksten Stelle bis in die Mitte des Kuchens messen, ohne die Form zu berühren: 93–98 °C Kerntemperatur. Stäbchenprobe: Einen Zahnstocher mittig bis zur halben Höhe stechen: Ein paar feuchte Krümel sind in Ordnung, roher Teig nicht. Am unteren Ende der Backzeit erstmals prüfen. Nach dem Backen auf einem Gitter vollständig auskühlen lassen.",
       "Kuvertüre fein hacken. Sahne erhitzen, vom Herd nehmen und über die Kuvertüre gießen. Kurz stehen lassen und von der Mitte aus zu einer glatten Glasur rühren. Auf den kalten Kuchen geben und mit einem Löffel bis zum Rand schieben. Fang mit kleinen Kreisen in der Mitte an. Wenn die Mischung dort glänzt, zieh immer größere Kreise, bis sie überall glatt ist."
     ],
     "cat": "Kuchen",
@@ -3663,7 +3663,7 @@ data.push(...[
       [
         "Backen",
         "23-28min",
-        "180 °C Ober-/Unterhitze, mittlere Schiene."
+        "180 °C Ober-/Unterhitze, mittlere Schiene · Kerntemperatur 90–93 °C"
       ],
       [
         "Boden auskühlen lassen",
@@ -3683,7 +3683,7 @@ data.push(...[
     ],
     "notes": [
       "Die Hefe in lauwarmer Milch auflösen. Mit Mehl, Zucker, Vanillezucker, Salz und Ei verkneten. Weiche Butter portionsweise einkneten. Den glatten Teig abgedeckt gehen lassen, bis das Volumen sichtbar zugenommen hat. Gleichmäßig in die vorbereitete Springform drücken und nochmals gehen lassen. Die Form ist bereit für den Ofen, sobald der Teig nach der zweiten Gare sichtbar aufgepolstert und weich wirkt.",
-      "Butter, Zucker, Honig und Sahne kurz aufkochen. Die Mandelblättchen einrühren und die Masse handwarm abkühlen lassen. Vorsichtig auf dem gegangenen Teig verteilen. Backen, bis die Mandeln goldbraun und der Hefeboden durch ist. Bei kräftiger Bräunung die Oberfläche gegen Ende locker abdecken. Den Boden ganz auskühlen lassen. Backe bei 180 °C Ober-/Unterhitze auf mittlerer Schiene. Gib die Mandelmasse in kleinen Klecksen auf den Teig, dann lässt sie sich verteilen, ohne ihn plattzudrücken.",
+      "Butter, Zucker, Honig und Sahne kurz aufkochen. Die Mandelblättchen einrühren und die Masse handwarm abkühlen lassen. Vorsichtig auf dem gegangenen Teig verteilen. Backen, bis die Mandeln goldbraun und der Hefeboden durch ist. Bei kräftiger Bräunung die Oberfläche gegen Ende locker abdecken. Gegen Ende der Backzeit mit einem Einstichthermometer von oben an der dicksten Stelle bis in die Mitte des Hefebodens messen, ohne die Form zu berühren: 90–93 °C Kerntemperatur. Für die Stäbchenprobe zwischen den Mandeln in den Hefeteig stechen. Kein roher Teig darf anhaften; der Mandelbelag ist kein Indikator. Den Boden ganz auskühlen lassen. Backe bei 180 °C Ober-/Unterhitze auf mittlerer Schiene. Gib die Mandelmasse in kleinen Klecksen auf den Teig, dann lässt sie sich verteilen, ohne ihn plattzudrücken.",
       "Puddingpulver und Zucker mit etwas kalter Milch glatt rühren. Restliche Milch aufkochen, die Mischung einrühren und nach Packungsangabe kochen. Abgedeckt vollständig abkühlen lassen. Kalte Sahne mit Sahnesteif schlagen, den kalten Pudding glatt rühren und die Sahne in Portionen unterheben. Drück die Abdeckung direkt auf den Pudding, damit sich beim Auskühlen keine Haut bildet. Sahne erst unterheben, wenn der Pudding komplett kalt ist.",
       "Den kalten Hefeboden waagerecht halbieren. Die untere Hälfte in einen Torten- oder Springformring setzen und die Vanillecreme glatt darauf verteilen. Den Mandeldeckel vorab in Tortenstücke schneiden und einzeln auf die Creme setzen. So bleibt die Füllung später beim Schneiden an Ort und Stelle. Vor dem Servieren gut kühlen."
     ],
@@ -3800,7 +3800,7 @@ data.push({
     [
       "Backen",
       "42-48min",
-      "180 °C Ober-/Unterhitze, unteres Drittel. Mit der Stäbchenprobe prüfen."
+      "180 °C Ober-/Unterhitze, unteres Drittel · Kerntemperatur 95–98 °C"
     ],
     [
       "Mit Zitrone tränken",
@@ -3826,7 +3826,7 @@ data.push({
   "notes": [
     "Reibe zuerst die gelbe Schale ab und presse die Zitronen erst danach aus. Butter und Eier lassen sich leichter verbinden, wenn beides Zimmertemperatur hat.",
     "Rühre die Butter mit Zucker, Vanillezucker und Zitronenabrieb cremig. Gib die Eier portionsweise dazu. Vermische Mehl und Backpulver und rühre sie nur so lange ein, bis keine trockenen Stellen mehr zu sehen sind.",
-    "Streiche den Teig in der Springform glatt. Prüfe den Kuchen am unteren Ende der angegebenen Backzeit mit einem Holzstäbchen in der Mitte. Klebt noch flüssiger Teig daran, backe ein paar Minuten weiter. Die Zeiten für kleinere Formen sind Richtwerte.",
+    "Streiche den Teig in der Springform glatt. Gegen Ende der Backzeit mit einem Einstichthermometer von oben an der dicksten Stelle bis in die Mitte des Kuchens messen, ohne die Form zu berühren: 95–98 °C Kerntemperatur. Stäbchenprobe: Einen Zahnstocher mittig bis zur halben Höhe stechen: Ein paar feuchte Krümel sind in Ordnung, roher Teig nicht. Bei Bedarf ein paar Minuten weiterbacken. Die Zeiten für kleinere Formen sind Richtwerte.",
     "Löse den Springformrand nach dem Backen vorsichtig. Verrühre den Zitronensaft mit dem Puderzucker für die Tränke und pinsle die Mischung portionsweise auf den noch heißen Kuchen.",
     "Rühre den Guss erst an, wenn der Kuchen kalt ist. Gib den Saft nach und nach zum gesiebten Puderzucker, damit der Guss weiß und dickflüssig bleibt. Lass ihn vor dem Anschneiden trocknen."
   ]
@@ -4624,7 +4624,7 @@ data.push({
     [
       "Backen",
       "60min",
-      "160 °C Umluft, mittlere Schiene."
+      "160 °C Umluft, mittlere Schiene · Kerntemperatur 82–85 °C"
     ],
     [
       "Im Ofen ruhen lassen",
@@ -4646,7 +4646,7 @@ data.push({
     "Mehl, Backpulver und Zucker mischen. Die kalte Butter in Würfeln dazugeben und mit den Fingerspitzen zu Krümeln verreiben. Das Ei dazugeben und alles kurz verkneten, bis der Teig zusammenhält. Flach drücken, abdecken und etwa 30 Minuten in den Kühlschrank legen.",
     "Stell die Silikonform auf ein stabiles, flaches Blech, bevor du sie füllst. Für Mamas Grundmenge passt eine 26er Form. Drück etwa zwei Drittel vom Teig dünn und gleichmäßig auf den Boden. Form aus dem Rest Rollen, leg sie innen an den Rand und drück sie mit den Fingern zu einer etwa 4 cm hohen Wand hoch. Drück besonders die Naht zwischen Boden und Rand gut zusammen, damit die flüssige Füllung im Teig bleibt. Jetzt den Ofen auf 160 °C Umluft vorheizen.",
     "Rühr das Vanillepuddingpulver mit einem Schuss von der kalten Milch glatt. Der Pudding kommt als Pulver in die Füllung und gart im Ofen. Verrühre den Quark mit Zucker und Vanillezucker, gib die ganzen Eier dazu und rühr auf niedriger Stufe weiter. Dann kommen Puddingmischung, übrige Milch, Rapsöl und Zitronensaft hinein. Sobald alles glatt ist, kannst du aufhören zu rühren. Rühr die Quarkfüllung auf niedriger Stufe nur so lange, bis sie glatt ist. Starkes Aufschlagen bringt Luft hinein und kann beim Backen und Abkühlen Risse begünstigen.",
-    "Die Masse ist ziemlich flüssig. Das passt. Gieß sie langsam auf den rohen Boden und stell die Form auf die mittlere Schiene. Bei 26 cm braucht der Kuchen ungefähr 60 Minuten. Lass die Ofentür bis zur ersten Garprobe geschlossen. Rüttle dann leicht an der Form. Ein fester Rand und eine Mitte, die noch leicht als Ganzes zittert, sind das Ziel. Wenn sie noch flüssig schwappt, backe in kurzen Schritten weiter. Zu langes Backen kann die Füllung trocken machen und Risse verursachen.",
+    "Die Masse ist ziemlich flüssig. Das passt. Gieß sie langsam auf den rohen Boden und stell die Form auf die mittlere Schiene. Bei 26 cm braucht der Kuchen ungefähr 60 Minuten. Lass die Ofentür bis zur ersten Garprobe geschlossen. Rüttle dann leicht an der Form. Ein fester Rand und eine Mitte, die noch leicht als Ganzes zittert, sind das Ziel. Wenn sie noch flüssig schwappt, backe in kurzen Schritten weiter. Zu langes Backen kann die Füllung trocken machen und Risse verursachen. Gegen Ende mit einem Einstichthermometer bis zur Mitte der Quarkfüllung messen, ohne den Boden zu berühren. Ziel: 82–85 °C Kerntemperatur. Die Zahnstocherprobe ist bei cremiger Füllung ungeeignet.",
     "Schalte den Ofen aus und lass den Kuchen bei spaltbreit geöffneter Tür etwa 20 Minuten in der Form stehen. Stell ihn danach in der Form auf ein Gitter, abseits von Zugluft. Erst wenn er ausgekühlt ist, kommt er in den Kühlschrank. Beim Abkühlen zieht sich die Füllung zusammen. Ein abrupter Temperaturwechsel begünstigt Risse. Mindestens vier Stunden kühlen, gern über Nacht. Die kalte Silikonform vorsichtig vom Kuchen lösen."
   ],
   "stepPhotos": {
@@ -4808,7 +4808,7 @@ data.push({
     [
       "Backen",
       "20min",
-      "190 °C Ober- und Unterhitze."
+      "190 °C Ober- und Unterhitze · Kerntemperatur 90–95 °C"
     ]
   ],
   "notes": [
@@ -4817,7 +4817,7 @@ data.push({
     "Den Teig in die eingestellte Anzahl gleich schwerer Stücke teilen (Standard: 4 × 105 g). Die Ränder jedes Stücks zur Mitte einschlagen und mit dem Schluss nach unten rundschleifen, bis eine glatte, gespannte Oberfläche entsteht. Jeden Teigling mit der flachen Hand sanft flach drücken: Bei 105 g soll er etwa 8 cm breit sein (Durchmesser) und etwa 2 cm hoch bleiben. So entsteht die typische breite Burger-Bun-Form. Mit genügend Abstand auf ein mit Backpapier belegtes Backblech legen; optional 10–11-cm-Burgerringe nutzen.",
     "Die Teiglinge auf dem Backblech abgedeckt etwa 60 Minuten bei 24–26 °C gehen lassen. Sie sind bereit zum Backen, wenn sie deutlich aufgegangen sind und ein leichter Fingerdruck langsam zurückfedert. In den letzten 20 Minuten den Ofen vorheizen.",
     "Für die glänzende goldene Kruste das separate Ei mit der Milch glatt verquirlen. Beides zimmerwarm verwenden. Erst nach der Stückgare mit einem weichen Pinsel dünn auftragen, ohne Druck; sofort mit weißem oder schwarzem Sesam bestreuen. Kein zusätzlicher Dampf nötig.",
-    "Mittig bei 190 °C Ober-/Unterhitze 16–20 Minuten backen, bis satt goldbraun und durchgebacken (Kerntemperatur ca. 90–93 °C). Aus dem Ofen nehmen und auf einem Gitter auskühlen lassen.",
+    "Mittig bei 190 °C Ober-/Unterhitze 16–20 Minuten backen. Gegen Ende der Backzeit seitlich mit einem Einstichthermometer bis zur Mitte eines Buns messen. Ziel: 90–95 °C Kerntemperatur. Stäbchenprobe: Einen Zahnstocher seitlich bis zur Mitte stechen. Kein roher, klebriger Teig darf anhaften; bei Hefeteig ist die Temperaturmessung zuverlässiger. Aus dem Ofen nehmen und auf einem Gitter auskühlen lassen.",
     "Für ein 150-g-Patty sind etwa 10–11 cm fertiger Bun-Durchmesser sinnvoll. Das rohe Patty ungefähr 11–12 cm breit formen, da es beim Grillen schrumpft. Die Schnittflächen vor dem Belegen rösten: Das hält Feuchtigkeit von der Krume fern."
   ],
   "pic": "assets/brioche-buns.jpg",
@@ -4922,7 +4922,7 @@ data.push({
         [
           "Backen",
           "20min",
-          "190 °C Ober- und Unterhitze."
+          "190 °C Ober- und Unterhitze · Kerntemperatur 90–95 °C"
         ]
       ],
       "notes": [
@@ -4931,7 +4931,7 @@ data.push({
         "Den Teig in die eingestellte Anzahl gleich schwerer Stücke teilen (Standard: 4 × 105 g). Die Ränder jedes Stücks zur Mitte einschlagen und mit dem Schluss nach unten rundschleifen, bis eine glatte, gespannte Oberfläche entsteht. Jeden Teigling mit der flachen Hand sanft flach drücken: Bei 105 g soll er etwa 8 cm breit sein (Durchmesser) und etwa 2 cm hoch bleiben. So entsteht die typische breite Burger-Bun-Form. Mit genügend Abstand auf ein mit Backpapier belegtes Backblech legen; optional 10–11-cm-Burgerringe nutzen.",
         "Die Teiglinge auf dem Backblech abgedeckt etwa 60 Minuten bei 24–26 °C gehen lassen. Sie sind bereit zum Backen, wenn sie deutlich aufgegangen sind und ein leichter Fingerdruck langsam zurückfedert. In den letzten 20 Minuten den Ofen vorheizen.",
         "Für die glänzende goldene Kruste das separate Ei mit der Milch glatt verquirlen. Beides zimmerwarm verwenden. Erst nach der Stückgare mit einem weichen Pinsel dünn auftragen, ohne Druck; sofort mit weißem oder schwarzem Sesam bestreuen. Kein zusätzlicher Dampf nötig.",
-        "Mittig bei 190 °C Ober-/Unterhitze 16–20 Minuten backen, bis satt goldbraun und durchgebacken (Kerntemperatur ca. 90–93 °C). Aus dem Ofen nehmen und auf einem Gitter auskühlen lassen.",
+        "Mittig bei 190 °C Ober-/Unterhitze 16–20 Minuten backen. Gegen Ende der Backzeit seitlich mit einem Einstichthermometer bis zur Mitte eines Buns messen. Ziel: 90–95 °C Kerntemperatur. Stäbchenprobe: Einen Zahnstocher seitlich bis zur Mitte stechen. Kein roher, klebriger Teig darf anhaften; bei Hefeteig ist die Temperaturmessung zuverlässiger. Aus dem Ofen nehmen und auf einem Gitter auskühlen lassen.",
         "Für ein 150-g-Patty sind etwa 10–11 cm fertiger Bun-Durchmesser sinnvoll. Das rohe Patty ungefähr 11–12 cm breit formen, da es beim Grillen schrumpft. Die Schnittflächen vor dem Belegen rösten: Das hält Feuchtigkeit von der Krume fern."
       ],
       "source": "https://bbqpit.de/rezepte/die-perfekten-hamburgerbroetchen/",
@@ -5023,7 +5023,7 @@ data.push({
         [
           "Backen",
           "30min",
-          "180 °C Ober- und Unterhitze."
+          "180 °C Ober- und Unterhitze · Kerntemperatur 90–95 °C"
         ]
       ],
       "notes": [
@@ -5032,7 +5032,7 @@ data.push({
         "Den Teig in die eingestellte Anzahl gleich schwerer Stücke teilen (Standard: 4 × 105 g). Die Ränder jedes Stücks zur Mitte einschlagen und mit dem Schluss nach unten rundschleifen, bis eine glatte, gespannte Oberfläche entsteht. Jeden Teigling mit der flachen Hand sanft flach drücken: Bei 105 g soll er etwa 8 cm breit sein (Durchmesser) und etwa 2 cm hoch bleiben. So entsteht die typische breite Burger-Bun-Form. Mit genügend Abstand auf ein mit Backpapier belegtes Backblech legen; optional 10–11-cm-Burgerringe nutzen.",
         "Die Teiglinge auf dem Backblech abgedeckt etwa 45 Minuten bei 24–26 °C gehen lassen, bis sie sich luftig anfühlen; bei Bedarf die Zeit anpassen. Ofen in den letzten 20 Minuten vorheizen.",
         "Für die vegane Glanzschicht Sojasahne (optional mit einer kleinen Prise Kurkuma für wärmeren Goldton) dünn aufstreichen. Sofort mit Sesam bestreuen. Die Sojasahne ersetzt hier die Ei-Milch-Glasur vollständig.",
-        "Bei 180 °C Ober-/Unterhitze 25–30 Minuten backen, ab Minute 25 prüfen: Die Buns sollen goldbraun und durchgebacken sein (Kerntemperatur ca. 90–93 °C). Aus dem Ofen nehmen und auf einem Gitter auskühlen lassen.",
+        "Bei 180 °C Ober-/Unterhitze 25–30 Minuten backen, ab Minute 25 prüfen. Gegen Ende der Backzeit seitlich mit einem Einstichthermometer bis zur Mitte eines Buns messen. Ziel: 90–95 °C Kerntemperatur. Stäbchenprobe: Einen Zahnstocher seitlich bis zur Mitte stechen. Kein roher, klebriger Teig darf anhaften; bei Hefeteig ist die Temperaturmessung zuverlässiger. Aus dem Ofen nehmen und auf einem Gitter auskühlen lassen.",
         "Für ein 150-g-Patty sind etwa 10–11 cm fertiger Bun-Durchmesser sinnvoll. Das rohe Patty ca. 11–12 cm breit formen; es schrumpft beim Braten. Die Schnittflächen vor dem Belegen rösten, damit die Krume nicht sofort durchweicht."
       ],
       "source": "https://biancazapatka.com/de/vegane-burger-broetchen/",
@@ -5467,7 +5467,7 @@ const calzoneMethods = {
     step: calzoneFryStep,
     notes: [
       'Zum Frittieren bleibt die Calzone komplett geschlossen. Sauce, Gouda und alles andere kommen nach innen. Prüfe die Naht und tupfe die Außenseite trocken, bevor du die Calzone ins Öl gibst.',
-      'Erhitze neutrales Frittieröl auf etwa 165 °C. Falls du einen Topf nutzt, fülle ihn höchstens zu einem Drittel mit Öl. Lege die Calzone vorsichtig hinein und bleib dabei. Rund 4 Minuten frittieren, nach etwa 2 Minuten vorsichtig wenden. Wenn sie rundherum goldbraun ist, mit der Schaumkelle rausheben und abtropfen lassen.'
+      'Erhitze neutrales Frittieröl auf etwa 165 °C. Falls du einen Topf nutzt, fülle ihn höchstens zu einem Drittel mit Öl. Lege die Calzone vorsichtig hinein und bleib dabei. Rund 4 Minuten frittieren, nach etwa 2 Minuten vorsichtig wenden. Wenn sie rundherum goldbraun ist, mit der Schaumkelle rausheben und abtropfen lassen. Eine Calzone an der dicksten Teigstelle aufschneiden: Der Teig muss durchgegart und die Füllung heiß sein. Wegen der Füllung ist die Stäbchenprobe ungeeignet.'
     ]
   },
   baked: {
@@ -5475,7 +5475,7 @@ const calzoneMethods = {
     step: ['Backen', '10min', 'Backstein + 275 °C + Heißluft/Umluft · ab Minute 8 prüfen'],
     notes: [
       'Heiz den Backstein wie bei meiner neapolitanischen Pizza bei 275 °C Heißluft oder Umluft gründlich vor. Die Calzone bleibt gefaltet und versiegelt. Oben darf jetzt eine dünne Schicht Tomatensauce drauf, dazu etwas geriebener Gouda und nach Wunsch ein paar Toppings.',
-      'Schieb die Calzone auf den heißen Stein. Rechne bei einem 100-g-Teigling mit etwa 10 Minuten und schau ab Minute 8 nach. Fertig ist sie, wenn der Rand goldbraun und der Boden fest ist. Kurz ruhen lassen, die Füllung ist sehr heiß.'
+      'Schieb die Calzone auf den heißen Stein. Rechne bei einem 100-g-Teigling mit etwa 10 Minuten und schau ab Minute 8 nach. Fertig ist sie, wenn der Rand goldbraun und der Boden fest ist. Bei Unsicherheit eine Calzone an der dicksten Teigstelle aufschneiden: Der Teig muss durchgegart und die Füllung heiß sein. Wegen der Füllung ist die Stäbchenprobe ungeeignet. Kurz ruhen lassen, die Füllung ist sehr heiß.'
     ]
   }
 };
@@ -7422,9 +7422,9 @@ function createBakePlanner() {
   const clock = new Intl.DateTimeFormat('de-DE', {hour:'2-digit', minute:'2-digit'});
   const calendar = new Intl.DateTimeFormat('de-DE', {weekday:'long', day:'numeric', month:'long'});
   const shortcuts = {
-    'Muffins': [['Teig verrühren','3min'],['Förmchen füllen',''],['Backen','20min','180 °C Ober-/Unterhitze']],
-    'Berliner Ofen - 2h30m': [['Teig vorbereiten und kneten',''],['Stockgare','60min','22 °C'],['Teiglinge formen',''],['Stückgare','45min','22 °C'],['Backen','15min','180 °C Ober- und Unterhitze'],['Füllen und verzieren','']],
-    'Berliner Pfannkuchen (3h45m)': [['Vorteig ansetzen',''],['Vorteig gehen lassen','60min','22 °C'],['Hauptteig kneten',''],['Stockgare','60min','22 °C'],['Teiglinge formen',''],['Stückgare','30min'],['Frittieren','', '160 °C · bis zu 2 Minuten pro Seite und Runde']]
+    'Muffins': [['Teig verrühren','3min'],['Förmchen füllen',''],['Backen','20min','180 °C Ober-/Unterhitze · Kerntemperatur 93–96 °C']],
+    'Berliner Ofen - 2h30m': [['Teig vorbereiten und kneten',''],['Stockgare','60min','22 °C'],['Teiglinge formen',''],['Stückgare','45min','22 °C'],['Backen','15min','180 °C Ober- und Unterhitze · Kerntemperatur 90–93 °C'],['Füllen und verzieren','']],
+    'Berliner Pfannkuchen (3h45m)': [['Vorteig ansetzen',''],['Vorteig gehen lassen','60min','22 °C'],['Hauptteig kneten',''],['Stockgare','60min','22 °C'],['Teiglinge formen',''],['Stückgare','30min'],['Frittieren','', '160 °C · bis zu 2 Minuten pro Seite und Runde · Kerntemperatur 88–93 °C']]
   };
   let storageMessage = '';
   function token(entry) {
