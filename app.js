@@ -6247,14 +6247,27 @@ function toggleBriocheFormVideo(button) {
   if (playing && typeof playing.catch==='function') playing.catch(()=>{video.controls=true;button.hidden=true;});
 }
 
+function ganacheStepList(imagePrefix, steps, label) {
+  return `<ol class="ganache-steps" aria-label="${esc(label)}">${steps.map(([heading,alt,note],i) =>
+    `<li><img src="assets/anleitung/${imagePrefix}-${i}.webp" width="627" height="627" loading="lazy" alt="${esc(alt)}">
+      <div><h4>${i+1}. ${esc(heading)}</h4><p>${esc(note)}</p></div></li>`
+  ).join('')}</ol>`;
+}
+
+function ganacheRescue() {
+  const steps = [
+    ["Ganache auf ca. 35 °C bringen.", "Die Temperatur der Ganache im Wasserbad mit einem Einstichthermometer prüfen.", "Zu kalt? Vorsichtig im Wasserbad erwärmen. Zu heiß? Abkühlen lassen."],
+    ["Wasser dazugeben.", "Einige Tropfen lauwarmes Wasser vom Teelöffel in die grieselige Ganache geben.", "Einen halben Teelöffel lauwarmes Wasser (30–35 °C) je 150–250 g Ganache hinzufügen."],
+    ["Glatt rühren.", "Mit dem blauen Silikon-Teigschaber in der Mitte der Schale rühren.", "Mit dem Teigschaber von der Mitte aus rühren, bis sie wieder glänzt."],
+    ["Bei Bedarf wiederholen.", "Die glatte Ganache fließt als glänzendes Band vom Teigschaber.", "Ist die Ganache weiterhin grieselig, wiederhole Schritt 2 und 3."]
+  ];
+  return `<h3>Grieselige Ganache retten</h3>${ganacheStepList('ganache-retten', steps, 'Ganache in vier Schritten retten')}`;
+}
+
 function ganachePreparation(recipe) {
   return `<h3>Ganache zum Einstreichen</h3>
     <p class="note">Für diese Ganache brauchst du nur Schokolade, Sahne und zum Rühren einen <strong>Silikon-Teigschaber</strong>. Je mehr Schokolade du im Verhältnis zur Sahne nimmst, desto fester wird die Creme beim Abkühlen.</p>
-    <ol class="ganache-steps">${recipe.notes.map((note,i) => {
-      const [heading,alt] = recipe.ganacheSteps[i];
-      return `<li><img src="assets/anleitung/ganache-${i}.webp" width="627" height="627" loading="lazy" alt="${esc(alt)}">
-        <div><h4>${i+1}. ${esc(heading)}</h4><p>${esc(note)}</p></div></li>`;
-    }).join('')}</ol>
+    ${ganacheStepList('ganache', recipe.ganacheSteps.map(([title,alt],i) => [title,alt,recipe.notes[i]]), 'Ganache in vier Schritten zubereiten')}
     <p class="note"><strong>Wann hilft ein Pürierstab?</strong> Wenn die Schokolade ganz geschmolzen ist, die Mischung aber noch feine Schlieren zeigt, kannst du sie in einem schmalen Becher kurz glatt mixen. Halte den Mixkopf vollständig unter der Oberfläche. Ist die Menge dafür zu klein, bleib beim Teigschaber.</p>
     <p class="note"><strong>Wann kann ich die Torte einstreichen?</strong> Lass die glatte Ganache abkühlen, bis sie sich wie weiche Butter verstreichen lässt und an der Torte hält.</p>
     <h3>So erkennst du den Unterschied</h3>`;
@@ -6402,7 +6415,7 @@ function render(){
     <div><strong>Glatt und glänzend</strong>Der Teigschaber hinterlässt glatte, glänzende Bahnen. Die Ganache ist gleichmäßig cremig.</div>
     <div><strong>Grieselig und getrennt</strong>Die Masse wirkt körnig und uneben. Manchmal tritt auch Fett aus. So kannst du sie retten.</div>
   </figcaption>
-</figure>`:""}${d.ganache?`<h3>Grieselige Ganache retten</h3><ol class="ganache-rescue" aria-label="Ganache in vier Schritten retten"><li><svg viewBox="0 0 96 96" width="88" height="88" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 53h64c-2 19-14 29-32 29S14 72 12 53Z" fill="#efe2d6" stroke="currentColor"/><ellipse cx="44" cy="53" rx="32" ry="9" fill="#85503b" stroke="currentColor"/><path d="M23 52q20-10 42 1" stroke="#d7a17b" stroke-width="2.4"/><path d="M83 11v36a10 10 0 1 1-12 0V11a6 6 0 0 1 12 0Z" fill="var(--surface)"/><path d="M77 26v28" stroke="#d55545" stroke-width="4"/><circle cx="77" cy="57" r="5" fill="#d55545" stroke="#d55545"/><path d="M83 19h5m-5 10h4m-4 10h5" stroke="currentColor"/><path d="M29 34c-6-4 5-7 0-13m14 13c-6-4 5-7 0-13" stroke="var(--muted)" stroke-width="1.8"/></svg><div><strong>1. Ganache auf ca. 35 °C bringen.</strong><p>Zu kalt? Vorsichtig im Wasserbad erwärmen. Zu heiß? Abkühlen lassen.</p></div></li><li><svg viewBox="0 0 96 96" width="88" height="88" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 53h64c-2 19-14 29-32 29S14 72 12 53Z" fill="#efe2d6" stroke="currentColor"/><ellipse cx="44" cy="53" rx="32" ry="9" fill="#85503b" stroke="currentColor"/><path d="M23 52q20-10 42 1" stroke="#d7a17b" stroke-width="2.4"/><g transform="rotate(-17 44 24)"><ellipse cx="26" cy="24" rx="18" ry="10" fill="var(--tint)" stroke="currentColor"/><path d="M43 24h43" stroke="currentColor" stroke-width="5"/><path d="M12 24q14 6 28 0" stroke="var(--accent)" stroke-width="2.3"/></g><path d="M32 37c-2 5-5 6-5 10a5 5 0 0 0 10 0c0-4-3-5-5-10Z" fill="var(--accent)" stroke="var(--accent)" stroke-width="1"/></svg><div><strong>2. Wasser dazugeben.</strong><p>Einen halben Teelöffel lauwarmes Wasser (30–35 °C) je 150–250 g Ganache hinzufügen.</p></div></li><li><svg viewBox="0 0 96 96" width="88" height="88" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 53h64c-2 19-14 29-32 29S14 72 12 53Z" fill="#efe2d6" stroke="currentColor"/><ellipse cx="44" cy="53" rx="32" ry="9" fill="#85503b" stroke="currentColor"/><path d="M23 52q20-10 42 1" stroke="#d7a17b" stroke-width="2.4"/><g transform="rotate(32 52 46)"><path d="M48 9h8v37h-8Z" fill="#d4b28f" stroke="currentColor"/><rect x="42" y="39" width="20" height="26" rx="5" fill="#a9b5b9" stroke="currentColor"/><path d="M44 60q8 5 16 0" stroke="#85503b" stroke-width="4"/></g><path d="M23 47c-6-9 10-17 24-12m-5-5 6 5-7 4M65 60c4 8-11 13-27 9m5 5-6-5 6-4" stroke="var(--accent)" stroke-width="2.3"/></svg><div><strong>3. Glatt rühren.</strong><p>Mit dem Teigschaber von der Mitte aus rühren, bis sie wieder glänzt.</p></div></li><li><svg viewBox="0 0 96 96" width="88" height="88" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 49h52c-2 17-11 26-26 26S24 66 22 49Z" fill="#efe2d6"/><ellipse cx="48" cy="49" rx="26" ry="8" fill="#85503b"/><path d="M34 48q15-8 29 1" stroke="#d7a17b"/><path d="M15 42a33 33 0 0 1 61-16m-1-12 1 12-12 2M81 57a33 33 0 0 1-61 16m1 12-1-12 12-2" stroke="var(--accent)" stroke-width="3.3"/></svg><div><strong>4. Bei Bedarf wiederholen.</strong><p>Ist die Ganache weiterhin grieselig, wiederhole Schritt 2 und 3.</p></div></li></ol>`:""}</section>
+</figure>`:""}${d.ganache?ganacheRescue():""}</section>
   ${workEnd(d,readOnly)}`;
   if (d.ing.length) amounts();
   bindDetailView();
