@@ -4897,7 +4897,7 @@ data.push({
           ""
         ],
         [
-          "Sojamilch (in ml)",
+          "Sojamilch / Sojadrink (in ml)",
           165,
           "ungesüßt, lauwarm",
           ""
@@ -4933,7 +4933,7 @@ data.push({
           ""
         ],
         [
-          "Sojasahne (ml)",
+          "Sojasahne / Soja Cuisine (ml)",
           55,
           "ungesüßt, zimmerwarm; optional eine Prise Kurkuma",
           "Für die Glasur"
@@ -6641,7 +6641,9 @@ const shoppingPackSizes = new Map([
   ['Butter', [250, 'g', 'Packung', 'Packungen']],
   ['Vegane Butter', [250, 'g', 'Packung', 'Packungen']],
   ['Sojamilch', [1000, 'ml', 'Packung', 'Packungen']],
+  ['Sojamilch / Sojadrink', [1000, 'ml', 'Packung', 'Packungen']],
   ['Sojasahne', [200, 'ml', 'Packung', 'Packungen']],
+  ['Sojasahne / Soja Cuisine', [200, 'ml', 'Packung', 'Packungen']],
   ['Sesam', [100, 'g', 'Packung', 'Packungen']],
   ['Milch', [1000, 'ml', 'Packung', 'Packungen']],
   ['Buttermilch', [500, 'ml', 'Becher', 'Becher']],
