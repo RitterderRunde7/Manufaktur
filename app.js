@@ -6815,7 +6815,7 @@ const cakeGuideStepPhotos = {
         "alt": "Puddingpulver kalt anrühren, in heiße Milch einrühren und aufkochen."
       },
       {
-        "src": "assets/kuchenguide-23-bienenstich-creme-fix.webp",
+        "src": "assets/kuchenguide-23-bienenstich-creme-fix2.webp",
         "alt": "Pudding direkt auf der Oberfläche abdecken und auskühlen lassen, kalte Sahne mit Sahnesteif schlagen und Pudding glatt rühren."
       },
       null
