@@ -719,7 +719,7 @@ function bindRecipePhotoGalleries(){
         suppressUntil=performance.now()+500;
       }
       if(g.axis!=='x')return;
-      const threshold=Math.min(90,Math.max(28,target.clientWidth*.16));
+      const threshold=target.clientWidth/3;
       if(!cancelled&&Math.abs(offset)>=threshold){
         const step=offset<0?1:-1;setRecipePhoto(recipePhotoIndex+step,step);
       }else{
