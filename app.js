@@ -3853,7 +3853,7 @@ data.push({
   name: 'Calzone',
   calzone: true,
   hint: '',
-  pic: "assets/calzone-frittiert-john.jpg",
+  pic: "assets/calzone-frittiert-john-v2.jpg",
   alt: 'Drei goldbraune, frittierte Calzonen mit Gabelrand auf einem Teller',
   steps: [...calzoneBase.steps.slice(0, -1), calzoneFryStep],
   notes: [
