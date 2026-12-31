@@ -3089,15 +3089,15 @@ data.push(...[
     "pic": "assets/russischer-zupfkuchen.hd.webp",
     "stepPhotos": {
       "2": {
-        "src": "assets/russischer-zupfkuchen-schritt-2.svg",
+        "src": "assets/russischer-zupfkuchen-schritt-2-astra.webp",
         "alt": "Flache, unregelmäßige Kakaozupfen liegen mit Abstand auf der Quarkfüllung."
       },
       "3": {
-        "src": "assets/mandarinen-kaesekuchen-schritt-4.svg",
+        "src": "assets/mandarinen-kaesekuchen-schritt-4-astra.webp",
         "alt": "Ein fester Rand umgibt die Mitte, die beim Rütteln noch leicht als Ganzes zittert."
       },
       "4": {
-        "src": "assets/kaesekuchen-schritt-4.svg",
+        "src": "assets/kaesekuchen-schritt-4-astra.webp",
         "alt": "Den Ofen ausschalten und die Tür einen Spalt öffnen. Danach in der Form auf dem Gitter auskühlen lassen und erst dann kalt stellen."
       }
     }
@@ -3234,11 +3234,11 @@ data.push(...[
     "pic": "assets/erdbeerkuchen.hd.webp",
     "stepPhotos": {
       "0": {
-        "src": "assets/bienenstich-schritt-2.svg",
+        "src": "assets/erdbeerkuchen-schritt-0-astra.webp",
         "alt": "Mit dem Teigschaber am Rand nach unten fahren und die Masse von unten nach oben über die Mitte heben."
       },
       "3": {
-        "src": "assets/erdbeerkuchen-schritt-3.svg",
+        "src": "assets/erdbeerkuchen-schritt-3-astra.webp",
         "alt": "Der kalte Biskuit trägt Vanillepudding und Erdbeeren. Auf den Beeren liegt eine dünne Schicht Tortenguss."
       }
     }
@@ -3417,11 +3417,11 @@ data.push(...[
     "pic": "assets/mandarinen-kaesekuchen.hd.webp",
     "stepPhotos": {
       "4": {
-        "src": "assets/mandarinen-kaesekuchen-schritt-4.svg",
+        "src": "assets/mandarinen-kaesekuchen-schritt-4-astra.webp",
         "alt": "Ein fester Rand umgibt die Mitte, die beim Rütteln noch leicht als Ganzes zittert."
       },
       "5": {
-        "src": "assets/kaesekuchen-schritt-4.svg",
+        "src": "assets/kaesekuchen-schritt-4-astra.webp",
         "alt": "Den Ofen ausschalten und die Tür einen Spalt öffnen. Danach in der Form auf dem Gitter auskühlen lassen und erst dann kalt stellen."
       }
     }
@@ -3550,11 +3550,11 @@ data.push(...[
     "cutPic": "assets/marmorkuchen-anschnitt.hd.webp",
     "stepPhotos": {
       "1": {
-        "src": "assets/marmorkuchen-schritt-1.svg",
+        "src": "assets/marmorkuchen-schritt-1-astra.webp",
         "alt": "Eine geschwungene Gabelspur zieht den dunklen Teig in breiten Bögen durch den hellen Teig."
       },
       "2": {
-        "src": "assets/schokokuchen-schritt-2.svg",
+        "src": "assets/schokokuchen-schritt-2-astra.webp",
         "alt": "Nasser Teig am Stäbchen braucht mehr Backzeit. Feuchte Krümel oder ein sauberes Stäbchen zeigen bei Rührkuchen den Garpunkt an."
       }
     }
@@ -3674,11 +3674,11 @@ data.push(...[
     "cutPic": "assets/schokokuchen-anschnitt.hd.webp",
     "stepPhotos": {
       "2": {
-        "src": "assets/schokokuchen-schritt-2.svg",
+        "src": "assets/schokokuchen-schritt-2-astra.webp",
         "alt": "Nasser Teig am Stäbchen braucht mehr Backzeit. Feuchte Krümel oder ein sauberes Stäbchen zeigen bei Rührkuchen den Garpunkt an."
       },
       "3": {
-        "src": "assets/schokokuchen-schritt-3.svg",
+        "src": "assets/schokokuchen-schritt-3-astra.webp",
         "alt": "Die Sahne-Schoko-Mischung zunächst in der Mitte glatt rühren und die Kreise dann größer ziehen."
       }
     }
@@ -3862,11 +3862,11 @@ data.push(...[
     "cutPic": "assets/bienenstich-anschnitt.hd.webp",
     "stepPhotos": {
       "2": {
-        "src": "assets/bienenstich-schritt-2.svg",
+        "src": "assets/bienenstich-schritt-2-astra.webp",
         "alt": "Mit dem Teigschaber am Rand nach unten fahren und die Masse von unten nach oben über die Mitte heben."
       },
       "3": {
-        "src": "assets/bienenstich-schritt-3.svg",
+        "src": "assets/bienenstich-schritt-3-astra.webp",
         "alt": "Der in Stücke geschnittene Mandeldeckel wird einzeln auf die Vanillecreme gelegt, damit beim Servieren weniger Creme herausgedrückt wird."
       }
     }
@@ -4816,19 +4816,19 @@ data.push({
   ],
   "stepPhotos": {
     "1": {
-      "src": "assets/kaesekuchen-schritt-1.svg",
+      "src": "assets/kaesekuchen-schritt-1-astra.webp",
       "alt": "Querschnitt der Form mit einem dünnen Teigboden und einem etwa 4 cm hohen, durchgehend verbundenen Rand."
     },
     "2": {
-      "src": "assets/kaesekuchen-schritt-2.svg",
+      "src": "assets/kaesekuchen-schritt-2-astra.webp",
       "alt": "Ein Schuss kalte Milch kommt zum Vanillepuddingpulver, damit es sich vor dem Einrühren glatt rühren lässt."
     },
     "3": {
-      "src": "assets/kaesekuchen-schritt-3.svg",
+      "src": "assets/kaesekuchen-schritt-3-astra.webp",
       "alt": "Der äußere Rand des Kuchens ist fest, die Mitte darf beim vorsichtigen Rütteln noch leicht zittern."
     },
     "4": {
-      "src": "assets/kaesekuchen-schritt-4.svg",
+      "src": "assets/kaesekuchen-schritt-4-astra.webp",
       "alt": "Den Ofen ausschalten und die Tür einen Spalt öffnen. Danach in der Form auf dem Gitter auskühlen lassen und erst dann kalt stellen."
     }
   }
