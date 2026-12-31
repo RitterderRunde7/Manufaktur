@@ -1907,7 +1907,7 @@ const data=[
     "notes": [
       "Alle Teigzutaten in eine Schüssel geben, das Mehl nach Wunsch sieben und etwa 3 Minuten verrühren.",
       "Die Förmchen zu etwa zwei Dritteln füllen.",
-      "Im vorgeheizten Backofen bei 180 °C Ober-/Unterhitze auf der mittleren Schiene etwa 20 Minuten backen. Gegen Ende mit einem Einstichthermometer von oben bis zur halben Höhe eines Muffins messen: 93–96 °C Kerntemperatur. Stäbchenprobe: Einen Zahnstocher von oben bis zur Mitte stechen; einige feuchte Krümel sind in Ordnung, roher Teig nicht. Dabei Schokoladenstückchen oder Süßigkeiten meiden.",
+      "Im vorgeheizten Backofen bei 180 °C Ober-/Unterhitze auf der mittleren Schiene etwa 20 Minuten backen. Gegen Ende mit einem Einstichthermometer von oben bis zur halben Höhe eines Muffins messen: 93–96 °C Kerntemperatur. Stäbchenprobe: Einen Zahnstocher von oben bis zur Mitte stechen; einige feuchte Krümel sind in Ordnung, roher Teig nicht. Wähle für die Stäbchenprobe eine Stelle ohne Füllstückchen, damit geschmolzene Füllung das Ergebnis nicht verfälscht.",
       "Abkühlen lassen und nach Belieben mit Zuckerguss, Streuseln oder Süßigkeiten verzieren."
     ],
     "pic": "assets/muffins.webp",
