@@ -614,11 +614,11 @@ const data=[
     "sourdoughGuide": true,
     "stepPhotos": {
       "2": {
-        "src": "assets/sauerteig-guide-schritt-2.webp",
+        "src": "assets/anleitung/volumen.webp",
         "alt": "Zwei gerade Behälter: Aus 500 ml Teig werden 650 ml. Das sind 150 ml oder 30 Prozent mehr."
       },
       "3": {
-        "src": "assets/sauerteig-guide-schritt-3.webp",
+        "src": "assets/anleitung/temperatur.webp",
         "alt": "Bei kalter Stückgare wärmeren Teig tendenziell früher formen, weil er beim Abkühlen länger weitergärt."
       }
     },
@@ -1807,26 +1807,33 @@ const data=[
     ],
     "steps": [],
     "notes": [
-      "Was ist Ganache und wofür verwendet man Ganache?",
-      "Ganache besteht aus einer Mischung aus Schlagsahne und Schokolade bzw. Kuvertüre.",
-      "Man kann die Ganache entweder zum Einstreichen einer Torte verwenden",
-      "oder zu einer Füllung aufschlagen. Ausschlaggebend dafür,",
-      "ist das Mischverhältnis von Schokolade zu Schlagsahne.",
-      "Umso mehr Schokolade in der Schlagsahne gegeben wird, desto fester wird eure Ganache.",
-      "In dieser Anleitung erklären wir dir wie man eine Ganache zum Einstreichen herstellt.",
-      "1. Hacke die Kuvertüre mit einem großen Messer ganz klein und gib sie in eine Schüssel",
-      "2. Erhitze die Schlagsahne in einem Topf. Die Schlagsahne rechtzeitig, kurz vorm köcheln, von der Herdplatte ziehen.",
-      "Nicht aufkochen lassen!",
-      "3. Nun gießt du die Schlagsahne über die Schokolade und lässt alles 2-3 Minuten in Ruhe schmelzen",
-      "4. Jetzt kannst du das Schokoladen-Schlagsahne Gemisch vorsichtig verrühren bis eine cremige,",
-      "glänzende, homogene Masse entstanden ist. Falls noch Schokostückchen in der Ganache sind,",
-      "püriere die Masse mit einem Pürierstab glatt, oder erhitze sie nochmal ein wenig.",
-      "Verwende zum Rühren immer ein flaches Tool wie einen Teigschaber oder etwas Ähnlichem, keinen Schneebesen, da die Gefahr besteht, dass sich das Fett von der Flüssigkeit trennt."
+      "Hacke die Schokolade oder Kuvertüre in möglichst kleine, gleich große Stücke. Gib sie in eine hitzefeste Schüssel.",
+      "Erhitze die Sahne, bis am Rand die ersten kleinen Bläschen aufsteigen. Nimm den Topf vom Herd und gieße die Sahne gleichmäßig über die Schokolade. Lass beides 3 Minuten stehen, ohne zu rühren.",
+      "Rühre mit dem Silikon-Teigschaber in kleinen Kreisen in der Mitte der Schüssel. Sobald dort ein glatter, glänzender Kern entsteht, zieh nach und nach die Sahne vom Rand mit hinein. Lass den Schaber dabei in der Masse, damit du wenig Luft einarbeitest.",
+      "Hebe den Schaber an. Die warme Ganache sollte glatt und gleichmäßig von ihm fließen. Spürst du noch einzelne harte Stückchen, stell die Schüssel kurz über ein warmes Wasserbad. Rühre weiter und nimm die Schüssel herunter, sobald die Stückchen geschmolzen sind."
+    ],
+    "ganacheSteps": [
+      [
+        "Schokolade fein hacken",
+        "Messer und fein gehackte Schokolade auf einem Brett"
+      ],
+      [
+        "Heiße Sahne darübergeben",
+        "Heiße Sahne fließt aus dem Topf über die Schokoladenstücke."
+      ],
+      [
+        "In der Mitte beginnen",
+        "Ein flacher Teigschaber verbindet die Sahne in der Mitte mit der Schokolade."
+      ],
+      [
+        "Konsistenz prüfen",
+        "Glatte Ganache fließt als breites Band vom Teigschaber."
+      ]
     ],
     "pic": "assets/ganache.webp",
     "alt": "Glänzende dunkle Schokoladenganache in einer Schale",
     "hint": "",
-    "guide": "assets/ganache-vergleich.webp",
+    "guide": "assets/anleitung/vergleich.webp",
     "ganache": true
   },
   {
@@ -5645,8 +5652,11 @@ function sourdoughGuideTable(rows, timeHeading, label) {
   </table>`;
 }
 
-function sourdoughGuideFigure(photo, caption) {
-  return `<figure class="guide-figure"><img src="${esc(photo.src)}" alt="${esc(photo.alt)}" loading="lazy"><figcaption>${caption}</figcaption></figure>`;
+function sourdoughGuideFigure(photo, caption, left, right, volume = false) {
+  return `<figure class="guide-figure">
+    <div class="wissen-bild${volume ? ' teigstand' : ''}"><img src="${esc(photo.src)}" width="1774" height="887" alt="${esc(photo.alt)}" loading="lazy"></div>
+    <div class="wissen-paar"><div>${left}</div><div>${right}</div></div>
+    <figcaption>${caption}</figcaption></figure>`;
 }
 
 function sourdoughGuideMarkup(recipe) {
@@ -5678,14 +5688,17 @@ function sourdoughGuideMarkup(recipe) {
         <div class="guide-card"><h4>Den Stand später vergleichen</h4>
           <p>Ist die Oberfläche gewölbt, lies ungefähr auf halber Höhe zwischen der Teigkante an der Wand und dem höchsten Punkt ab. Für den Zuwachs in Prozent teilst du die Volumenzunahme durch das Startvolumen und multiplizierst mit 100.</p></div>
       </div>
-      ${sourdoughGuideFigure(recipe.stepPhotos[2], 'Von 500 ml auf 650 ml sind es 30 % Zuwachs.')}
+      ${sourdoughGuideFigure(recipe.stepPhotos[2], 'Von 500 ml auf 650 ml sind es 30 % Zuwachs.',
+        '<strong>Start</strong>500 ml', '<strong>Später</strong>650 ml', true)}
       <p class="guide-note">Bei <strong>22 °C</strong> entsprechen 65 % Zuwachs bei einem Startvolumen von 500 ml ungefähr 825 ml. Wenn du das Startvolumen fürs Beispielrezept einmal abschätzen musst, nennt der Guide grob Mehlgewicht in Gramm × 1,5 als Volumen in ml. Wenn du messen kannst, nimm deinen tatsächlichen Startstand.</p>
     </section>
 
     <section class="guide-section">
       <h3>Warum warmer Teig früher in den Korb kommt</h3>
       <p>Ein warmer Laib arbeitet beim Formen und beim Abkühlen im Kühlschrank weiter. Je nach Laib und Kühlschrank kann das Abkühlen mehrere Stunden dauern, in den Versuchen der Vorlage bis zu etwa 10 Stunden. Deshalb lässt du warmem Teig bei geplanter kalter Stückgare mehr Reserve und formst ihn bei weniger Volumenzuwachs.</p>
-      ${sourdoughGuideFigure(recipe.stepPhotos[3], 'Diese Gegenüberstellung gilt für Teig, der nach dem Formen in die kalte Stückgare kommt.')}
+      ${sourdoughGuideFigure(recipe.stepPhotos[3], 'Diese Gegenüberstellung gilt für Teig, der nach dem Formen in die kalte Stückgare kommt.',
+        '<strong>Wärmerer Teig</strong>Arbeitet länger nach dem Formen weiter. Tendenziell früher formen.',
+        '<strong>Kühlerer Teig</strong>Arbeitet beim Abkühlen langsamer weiter. Kann vorher mehr zulegen.')}
     </section>
 
     <section class="guide-section">
@@ -5755,11 +5768,8 @@ function starterGuideMarkup() {
       <h3><span class="asg-symbol" aria-hidden="true">↑</span>So erkennst du, dass er fit ist</h3>
       <p>Markier direkt nach dem Füttern den Stand am Glas. In diesem Ablauf ist das Ziel, dass dein Starter sich bei <strong>22 °C in etwa 2–3 Stunden</strong> verdoppelt. Schau, ob er das zuverlässig schafft. Der Kalendertag allein sagt wenig aus.</p>
       <figure class="asg-rise">
-        <div class="asg-jars" aria-hidden="true">
-          <div><div class="asg-jar"><i></i></div><strong>Nach dem Füttern</strong></div>
-          <span class="asg-arrow">→</span>
-          <div><div class="asg-jar is-risen"><i></i></div><strong>Etwa doppelt so hoch</strong></div>
-        </div>
+        <div class="wissen-bild startstand"><img src="assets/anleitung/starter.webp" width="1774" height="887" alt="Links frisch gefüttertes Anstellgut, rechts doppelt so hoher Starter mit vielen Luftblasen." loading="lazy"></div>
+        <div class="wissen-paar"><strong>Nach dem Füttern</strong><strong>Etwa doppelt so hoch</strong></div>
         <figcaption>Die gestrichelte Linie zeigt den Startstand. In einem geradwandigen Glas entspricht doppelte Höhe ungefähr doppeltem Volumen.</figcaption>
       </figure>
     </section>
@@ -5837,6 +5847,7 @@ function sourdoughRatioMarkup() {
       <h3><span class="asg-symbol" aria-hidden="true">↻</span>Erst einen Vorteig ansetzen</h3>
       <p>„30 % Versäuerung“ heißt hier, dass 30 % deines gesamten Mehls in den Vorteig wandern. Bei 1 kg Mehl sind das 300 g im Vorteig und 700 g im Hauptteig.</p>
       <figure class="wissen-figure">
+        <div class="wissen-bild"><img src="assets/anleitung/verhaeltnis.webp" width="1774" height="887" alt="Eine kleine Schale Mehl für den Vorteig und eine große für den Hauptteig." loading="lazy"></div>
         <div class="wissen-flour-bar"><span>300 g</span><span>700 g</span></div>
         <figcaption>Links steckt das Mehl im Vorteig. Rechts bleibt das Mehl für den Hauptteig. Zusammen sind es 1.000 g.</figcaption>
       </figure>
@@ -5866,10 +5877,8 @@ function kitchenNotesMarkup() {
       <h3>Vom Löffel zur Grammangabe</h3>
       <p>Ein Messlöffel ist praktisch, wenn es schnell gehen soll. Bei trockenen Zutaten kommt es darauf an, ob du ihn glatt abstreifst oder einen kleinen Hügel stehen lässt. Die Grammwerte hier sind Küchenrichtwerte.</p>
       <figure class="wissen-figure">
-        <div class="wissen-spoons">
-          <div><span class="wissen-spoon" aria-hidden="true"><i></i></span><strong>Gestrichen</strong></div>
-          <div><span class="wissen-spoon is-heaped" aria-hidden="true"><i></i></span><strong>Gehäuft</strong></div>
-        </div>
+        <div class="wissen-bild"><img src="assets/anleitung/loeffel.webp" width="1774" height="887" alt="Zwei gleiche Löffel Mehl, links bis zum Rand glatt abgestrichen und rechts mit einem deutlichen Hügel." loading="lazy"></div>
+        <div class="wissen-paar"><strong>Gestrichen</strong><strong>Gehäuft</strong></div>
         <figcaption>Links ist der Löffel bis zur Kante gefüllt. Rechts bleibt ein Hügel stehen. Wie viel mehr draufpasst, hängt von der Zutat und davon ab, wie hoch du häufst.</figcaption>
       </figure>
     </div>
@@ -6016,6 +6025,7 @@ function flourTypesMarkup() {
     <p>Deutschland und Italien benennen ihre Mehltypen nach eigenen Regeln. Bei beiden hilft der Mineralstoffgehalt als Orientierung. Dafür wird eine Mehlprobe im Labor verbrannt. Was an Mineralstoffen übrig bleibt, nennt man Asche. Bei deutscher Type 550 steht die Zahl ungefähr für 550 mg Mineralstoffe je 100 g Trockenmasse. Bei italienischem Weichweizen haben die Stufen 00, 0, 1 und 2 eigene Grenzwerte. Vollkorn heißt <em>integrale</em>.</p>
     <figure class="wissen-figure">
       <h4>Italienischer Weichweizen vom hellen Mehl bis Vollkorn</h4>
+      <div class="wissen-bild"><img src="assets/anleitung/mehle.webp" width="2172" height="724" alt="Fünf Mehlproben von feinem weißem Mehl bis zum dunkleren Vollkornmehl mit sichtbaren Schalenanteilen." loading="lazy"></div>
       <ol class="flour-type-scale"><li>Tipo 00</li><li>Tipo 0</li><li>Tipo 1</li><li>Tipo 2</li><li>Integrale</li></ol>
       <div class="flour-type-scale-labels"><span>Weniger Randschichten</span><span>Mehr Randschichten</span></div>
       <figcaption>Für den Austausch zählen auch Getreideart, Backstärke und was du backen willst. Die Farben zeigen die Richtung.</figcaption>
@@ -6035,26 +6045,17 @@ function flourTypesMarkup() {
 }
 
 function flourCrumbComparison() {
-  const pores = [
-    [15,72,8,7],[20,54,8,9],[26,37,8,9],[28,74,9,10],[34,49,10,12],
-    [39,27,9,10],[43,69,11,13],[48,41,9,10],[49,85,7,8],[56,20,7,8],
-    [59,58,12,15],[63,37,10,12],[67,80,9,10],[72,53,9,10],[76,29,7,8],
-    [82,68,9,11],[86,48,7,9],[89,83,6,7],[12,87,5,6],[35,87,7,8],
-    [53,73,6,6],[69,66,5,7],[78,88,5,6],[52,52,5,7]
-  ];
   const examples = [
-    [65,'Feinere Krume',.58,24],
-    [70,'Etwas offenere Krume',.92,24],
-    [75,'Größere Poren',1.25,22],
-    [80,'Sehr offene Krume',1.63,18]
+    [65,'Feinere Krume'],
+    [70,'Etwas offenere Krume'],
+    [75,'Größere Poren'],
+    [80,'Sehr offene Krume']
   ];
   return `<figure class="wissen-figure crumb-comparison">
     <h4>Was mehr Wasser mit der Krume machen kann</h4>
-    <div class="crumb-grid">${examples.map(([hydration,label,scale,count]) => `<div class="crumb-card">
+    <div class="crumb-grid">${examples.map(([hydration,label],i) => `<div class="crumb-card">
       <strong>${hydration} % Hydration</strong>
-      <div class="crumb-loaf" aria-hidden="true">${pores.slice(0,count).map(([x,y,w,h],i) =>
-        `<span class="crumb-pore" style="left:${x}%;top:${y}%;width:${w * scale}%;height:${h * scale}%;--pore-angle:${(i % 7 - 3) * 13}deg"></span>`
-      ).join('')}</div>
+      <img src="assets/anleitung/krume-${i}.webp" width="768" height="512" alt="Brotanschnitt · ${label}" loading="lazy">
       <small>${label}</small>
     </div>`).join('')}</div>
     <figcaption>Bei 1.000 g Mehl sind das 650 bis 800 g Wasser. Mehr Wasser macht den Teig weicher und kann größere Poren begünstigen. Die Zeichnung zeigt eine mögliche Entwicklung. Mehl, Gare und Formen beeinflussen die Krume ebenfalls.</figcaption>
@@ -6246,7 +6247,21 @@ function toggleBriocheFormVideo(button) {
   if (playing && typeof playing.catch==='function') playing.catch(()=>{video.controls=true;button.hidden=true;});
 }
 
+function ganachePreparation(recipe) {
+  return `<h3>Ganache zum Einstreichen</h3>
+    <p class="note">Für diese Ganache brauchst du nur Schokolade, Sahne und zum Rühren einen <strong>Silikon-Teigschaber</strong>. Je mehr Schokolade du im Verhältnis zur Sahne nimmst, desto fester wird die Creme beim Abkühlen.</p>
+    <ol class="ganache-steps">${recipe.notes.map((note,i) => {
+      const [heading,alt] = recipe.ganacheSteps[i];
+      return `<li><img src="assets/anleitung/ganache-${i}.webp" width="627" height="627" loading="lazy" alt="${esc(alt)}">
+        <div><h4>${i+1}. ${esc(heading)}</h4><p>${esc(note)}</p></div></li>`;
+    }).join('')}</ol>
+    <p class="note"><strong>Wann hilft ein Pürierstab?</strong> Wenn die Schokolade ganz geschmolzen ist, die Mischung aber noch feine Schlieren zeigt, kannst du sie in einem schmalen Becher kurz glatt mixen. Halte den Mixkopf vollständig unter der Oberfläche. Ist die Menge dafür zu klein, bleib beim Teigschaber.</p>
+    <p class="note"><strong>Wann kann ich die Torte einstreichen?</strong> Lass die glatte Ganache abkühlen, bis sie sich wie weiche Butter verstreichen lässt und an der Torte hält.</p>
+    <h3>So erkennst du den Unterschied</h3>`;
+}
+
 function recipeNotesMarkup(recipe) {
+  if (recipe.ganache) return ganachePreparation(recipe);
   if (recipe.waffleVariants) recipe=waffleVariantData(recipe,waffleVariant);
   if (recipe.iphoneGuide) return iphoneGuideMarkup(recipe.iphoneGuide);
   if (recipe.briocheVariants) {
@@ -6382,10 +6397,10 @@ function render(){
       <div class="title-line"><h2>Fahrplan.</h2></div>${d.name==="Pizza Biga (24h)"?bigaPanel():""}<progress aria-label="Erledigte Schritte" id="progress" max="${d.steps.filter((_,index)=>activeRecipeStep(d,index)).length}" value="${recipeProgress(d)}"></progress><div id="steps" class="overview">${recipeStepMarkup(d)}</div></section>`:''}
     <section id="method" aria-label="${d.cat==='Wissen'?'Notizen':'Anleitung'}" tabindex="-1" class="panel">
       ${readOnly?`<h2>${d.cat==='Setup'?'Anleitung.':'Notizen.'}</h2>`:''}${d.name==='Anstellgut (ASG)'?starterGuideMarkup():d.name==='Sauerteig Verhältnis'?sourdoughRatioMarkup():d.name==='Weitere Notizen'?kitchenNotesMarkup():d.name==='Mehlsorten'?flourGuideMarkup():d.sourdoughGuide?sourdoughGuideMarkup(d):d.calzone?`${recipeNotesMarkup(d)}<div id="calzone-preparation">${calzonePreparationMarkup()}</div>`:hasRollStockgareChoice(d)?`<div id="stockgare-notes">${recipeNotesMarkup(d)}</div>`:d.briocheVariants?`<div id="brioche-notes">${recipeNotesMarkup(d)}</div>`:d.waffleVariants?`<div id="waffle-notes">${recipeNotesMarkup(d)}</div>`:d.filling?`<div id="filling-notes">${recipeNotesMarkup(d)}</div>`:d.pesto?`<div id="pesto-notes">${recipeNotesMarkup(d)}</div>`:(d.iphoneGuide||d.notes.length)?recipeNotesMarkup(d):''}${d.cutPic?`<img class="cake-cut" src="${d.cutPic}" alt="${esc(d.cutAlt)}" loading="lazy">`:''}${d.guide?`<figure class="ganache-guide">
-  <img src="${d.guide}" alt="Links glatte Ganache mit breiten Lichtreflexen, rechts eine körnige Masse mit abgesetztem Fett am Rand." width="1600" height="800" loading="lazy">
+  <img src="${d.guide}" alt="Dieselbe helle Schale mit dunkler Ganache. Links ist die Oberfläche seidig glatt, rechts rau und körnig." width="1774" height="887" loading="lazy">
   <figcaption>
-    <div><strong>Glatt und glänzend</strong>Deine Ganache ist fertig, wenn sie in weichen Falten fließt und gleichmäßig glänzt.</div>
-    <div><strong>Grieselig und getrennt</strong>Du siehst kleine Klümpchen und am Rand setzt sich Fett ab.</div>
+    <div><strong>Glatt und glänzend</strong>Der Teigschaber hinterlässt glatte, glänzende Bahnen. Die Ganache ist gleichmäßig cremig.</div>
+    <div><strong>Grieselig und getrennt</strong>Die Masse wirkt körnig und uneben. Manchmal tritt auch Fett aus. So kannst du sie retten.</div>
   </figcaption>
 </figure>`:""}${d.ganache?`<h3>Grieselige Ganache retten</h3><ol class="ganache-rescue" aria-label="Ganache in vier Schritten retten"><li><svg viewBox="0 0 96 96" width="88" height="88" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 53h64c-2 19-14 29-32 29S14 72 12 53Z" fill="#efe2d6" stroke="currentColor"/><ellipse cx="44" cy="53" rx="32" ry="9" fill="#85503b" stroke="currentColor"/><path d="M23 52q20-10 42 1" stroke="#d7a17b" stroke-width="2.4"/><path d="M83 11v36a10 10 0 1 1-12 0V11a6 6 0 0 1 12 0Z" fill="var(--surface)"/><path d="M77 26v28" stroke="#d55545" stroke-width="4"/><circle cx="77" cy="57" r="5" fill="#d55545" stroke="#d55545"/><path d="M83 19h5m-5 10h4m-4 10h5" stroke="currentColor"/><path d="M29 34c-6-4 5-7 0-13m14 13c-6-4 5-7 0-13" stroke="var(--muted)" stroke-width="1.8"/></svg><div><strong>1. Ganache auf ca. 35 °C bringen.</strong><p>Zu kalt? Vorsichtig im Wasserbad erwärmen. Zu heiß? Abkühlen lassen.</p></div></li><li><svg viewBox="0 0 96 96" width="88" height="88" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 53h64c-2 19-14 29-32 29S14 72 12 53Z" fill="#efe2d6" stroke="currentColor"/><ellipse cx="44" cy="53" rx="32" ry="9" fill="#85503b" stroke="currentColor"/><path d="M23 52q20-10 42 1" stroke="#d7a17b" stroke-width="2.4"/><g transform="rotate(-17 44 24)"><ellipse cx="26" cy="24" rx="18" ry="10" fill="var(--tint)" stroke="currentColor"/><path d="M43 24h43" stroke="currentColor" stroke-width="5"/><path d="M12 24q14 6 28 0" stroke="var(--accent)" stroke-width="2.3"/></g><path d="M32 37c-2 5-5 6-5 10a5 5 0 0 0 10 0c0-4-3-5-5-10Z" fill="var(--accent)" stroke="var(--accent)" stroke-width="1"/></svg><div><strong>2. Wasser dazugeben.</strong><p>Einen halben Teelöffel lauwarmes Wasser (30–35 °C) je 150–250 g Ganache hinzufügen.</p></div></li><li><svg viewBox="0 0 96 96" width="88" height="88" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 53h64c-2 19-14 29-32 29S14 72 12 53Z" fill="#efe2d6" stroke="currentColor"/><ellipse cx="44" cy="53" rx="32" ry="9" fill="#85503b" stroke="currentColor"/><path d="M23 52q20-10 42 1" stroke="#d7a17b" stroke-width="2.4"/><g transform="rotate(32 52 46)"><path d="M48 9h8v37h-8Z" fill="#d4b28f" stroke="currentColor"/><rect x="42" y="39" width="20" height="26" rx="5" fill="#a9b5b9" stroke="currentColor"/><path d="M44 60q8 5 16 0" stroke="#85503b" stroke-width="4"/></g><path d="M23 47c-6-9 10-17 24-12m-5-5 6 5-7 4M65 60c4 8-11 13-27 9m5 5-6-5 6-4" stroke="var(--accent)" stroke-width="2.3"/></svg><div><strong>3. Glatt rühren.</strong><p>Mit dem Teigschaber von der Mitte aus rühren, bis sie wieder glänzt.</p></div></li><li><svg viewBox="0 0 96 96" width="88" height="88" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 49h52c-2 17-11 26-26 26S24 66 22 49Z" fill="#efe2d6"/><ellipse cx="48" cy="49" rx="26" ry="8" fill="#85503b"/><path d="M34 48q15-8 29 1" stroke="#d7a17b"/><path d="M15 42a33 33 0 0 1 61-16m-1-12 1 12-12 2M81 57a33 33 0 0 1-61 16m1 12-1-12 12-2" stroke="var(--accent)" stroke-width="3.3"/></svg><div><strong>4. Bei Bedarf wiederholen.</strong><p>Ist die Ganache weiterhin grieselig, wiederhole Schritt 2 und 3.</p></div></li></ol>`:""}</section>
   ${workEnd(d,readOnly)}`;

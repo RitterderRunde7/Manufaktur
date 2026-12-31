@@ -152,15 +152,13 @@ button.baking-help-button {
 .asg-materials dt { font-size:.73rem; color:var(--muted); }
 .asg-materials dd { color:var(--asg-gold); margin:0; font-size:.96rem; font-weight:750; font-variant-numeric:tabular-nums; white-space:nowrap; }
 .asg-rise { margin:12px 0 0; padding:14px 10px; border-radius:14px; border:1px solid var(--asg-border); background:var(--soft); }
-.asg-jars { display:flex; align-items:center; justify-content:center; gap:clamp(10px,6vw,42px); }
-.asg-jars > div { text-align:center; }
-.asg-jars strong { display:block; margin-top:8px; font-size:.85rem; }
-.asg-jar { --fill:31%; position:relative; isolation:isolate; box-sizing:border-box; width:clamp(62px,19vw,108px); height:94px; margin:7px auto 0; border:2px solid var(--accent); border-radius:8px 8px 17px 17px; background:var(--soft); }
-.asg-jar::before { content:''; position:absolute; inset:auto 2px 2px; height:var(--fill); border-radius:5px 5px 12px 12px; background:radial-gradient(circle at 20% 30%,#fff5dc 2px,transparent 3px),radial-gradient(circle at 74% 58%,#fff5dc 3px,transparent 4px),radial-gradient(circle at 43% 79%,#f8e3c4 2px,transparent 3px),linear-gradient(#eabb86,#b77f5f); }
-.asg-jar::after { content:''; position:absolute; top:-7px; left:4px; right:4px; height:5px; background:var(--accent); border-radius:5px; }
-.asg-jar i { position:absolute; bottom:31%; left:-5px; right:-5px; border-top:2px dashed var(--accent); }
-.asg-jar.is-risen { --fill:62%; }
-.asg-arrow { color:var(--asg-gold); font-size:1.6rem; }
+/* Shared two-column illustrations and their measurement marks. */
+.wissen-bild {position:relative;max-width:720px;margin:10px auto 0}
+#method .wissen-bild img {display:block;width:100%;height:auto;border-radius:14px}
+.wissen-paar {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:720px;margin:10px auto;text-align:center;font-size:.91rem;line-height:1.4;hyphens:auto}
+.wissen-paar strong {display:block;margin-bottom:3px}
+.startstand::after,.teigstand::after {content:"";position:absolute;pointer-events:none;left:6%;right:6%;top:65%;border-top:2px dashed #215e86;filter:drop-shadow(0 1px 0 #fff)}
+.teigstand::after {left:3%;right:3%;top:52%}
 .asg-rise figcaption { margin-top:10px; color:var(--muted); font-size:.87rem; text-align:center; }
 .asg-table { width:100%; table-layout:fixed; border-spacing:0; font-variant-numeric:tabular-nums; font-size:.85rem; margin-top:12px; }
 .asg-table th, .asg-table td { text-align:left; padding:7px 3px; border-bottom:1px solid var(--asg-border); }
@@ -181,21 +179,15 @@ button.baking-help-button {
 .wissen-subhead { margin:16px 0 7px !important; }
 .wissen-figure { margin:12px 0 0; padding:14px; border:1px solid var(--asg-border); border-radius:14px; background:#28222d; }
 .wissen-figure figcaption { margin-top:10px; color:var(--muted); font-size:.87rem; }
-.wissen-flour-bar { display:grid; grid-template-columns:3fr 7fr; overflow:hidden; min-height:44px; border-radius:9px; }
-.wissen-flour-bar span { display:grid; place-items:center; padding:5px; font-size:.87rem; color:#231927; font-weight:750; background:#eac898; }
-.wissen-flour-bar span + span { background:#c9b2e1; }
+.wissen-flour-bar { margin-top:10px;display:grid; grid-template-columns:3fr 7fr; overflow:hidden; min-height:44px; border-radius:9px; }
+.wissen-flour-bar span { display:grid; place-items:center; padding:5px; font-size:.87rem; color:#231927; font-weight:750; background:#a7d6cf; }
+.wissen-flour-bar span + span { background:#efcb96; }
 .wissen-calculator { margin-top:12px; }
 .wissen-inputs { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
 .wissen-inputs label { min-width:0; color:var(--asg-purple); font-size:.88rem; }
 .wissen-inputs input { box-sizing:border-box; width:100%; margin-top:4px; }
 .wissen-result { display:block; margin-top:12px; }
 .wissen-result strong { color:var(--asg-gold); }
-.wissen-spoons { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; text-align:center; }
-.wissen-spoon { position:relative; isolation:isolate; display:block; width:89px; height:56px; margin:0 auto 6px; }
-.wissen-spoon::before { content:''; position:absolute; width:53px; height:14px; left:1px; top:31px; border-radius:12px; background:var(--ink); transform:rotate(8deg); }
-.wissen-spoon::after { content:''; position:absolute; width:52px; height:18px; right:0; top:26px; border-radius:2px 2px 28px 28px; background:#d8bce0; border-top:3px solid #f7e3eb; }
-.wissen-spoon i { position:absolute; width:46px; height:7px; right:3px; top:22px; border-radius:3px; background:#eab886; }
-.wissen-spoon.is-heaped i { height:25px; top:4px; border-radius:60% 65% 3px 3px; }
 .wissen-section-note { color:var(--muted); font-size:.88rem; margin-top:8px !important; }
 
 /* Pack shots and technical comparison in the knowledge section. */
@@ -251,16 +243,15 @@ button.baking-help-button {
 .crumb-card { text-align:center; min-width:0; padding:9px 5px; background:var(--soft); border:1px solid var(--asg-border); border-radius:11px; }
 .crumb-card strong { display:block; color:var(--asg-gold); font-size:1.04rem; }
 .crumb-card small { display:block; color:var(--muted); line-height:1.3; }
-.crumb-loaf { position:relative; width:min(100%,130px); aspect-ratio:1.65; box-sizing:border-box; margin:8px auto; border:3px solid #995732; border-radius:50% 49% 16% 17% / 74% 69% 25% 25%; background:radial-gradient(ellipse at 38% 30%,#fbe4b7,#e2ad77); box-shadow:inset 0 0 0 2px #c58654; overflow:hidden; }
-.crumb-pore { position:absolute; border-radius:49% 46% 52% 41%; transform:translate(-50%,-50%) rotate(var(--pore-angle)); background:linear-gradient(145deg,#8b4e35,#bc885a 70%); box-shadow:0 0 0 1px #ffe2af80; }
+#method .crumb-card img {width:100%;height:auto;display:block;margin:9px auto;border-radius:9px}
 
 .hydration-pizza-layout { display:flex; flex-wrap:wrap; align-items:center; gap:14px 22px; margin:14px 0; }
 .hydration-pizza {
-  display:block; flex:none; width:clamp(125px,40vw,178px); aspect-ratio:1; border-radius:50%;
-  border:7px solid #bb7949; box-shadow:inset 0 0 0 3px #f7d8a1,0 3px 8px #0005;
+  display:block;flex:none;width:clamp(125px,40vw,200px);aspect-ratio:1;border-radius:50%;
   background:
-    repeating-conic-gradient(from -18deg,#342734 0deg 1.7deg,transparent 1.7deg 36deg),
-    conic-gradient(from -18deg,#86c8eb 0% 60%,#f0c894 60% 100%);
+    repeating-conic-gradient(from -18deg,#fff 0deg 1.4deg,transparent 1.4deg 36deg),
+    conic-gradient(from -18deg,rgba(0,114,208,.78) 0% 60%,transparent 60% 100%),
+    url("assets/anleitung/pizza.webp") center / 104% no-repeat;
 }
 .hydration-pizza-key { display:grid; gap:9px; flex:1 1 124px; }
 .hydration-pizza-key span { display:block; font-size:.9rem; }
