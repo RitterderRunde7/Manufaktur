@@ -494,8 +494,8 @@ const data=[
       "Der Teig nennt sich \"Notfall-Rezept\", da die Gehzeit eines Pizzateigs eigentlich immer mindestens einen Tag betragen sollte. Dieses Rezept funktioniert aber auch mit der kurzen Gehzeit.",
       "Nach 2 Stunden Gehzeit kann man den Teig schon als Pizza verarbeiten. Besser jedoch nach 4 Stunden Gehzeit."
     ],
-    "pic": "assets/pan-pizza.webp",
-    "alt": "Amerikanische Pan Pizza mit gebräuntem Käse in einer Gusseisenpfanne",
+    "pic": "assets/pan-pizza-john.jpg",
+    "alt": "Amerikanische Pan Pizza mit Salami und gebräuntem Käse in einer runden Backpfanne",
     "hint": "220g = ~ Ø 26cm (Normal)\n300g = ~ Ø 33cm (Groß)\n400g = ~ Ø 28cm (Pan Pizza)",
     "hyd": "Original Rezept",
     "oilCfg": [
