@@ -335,7 +335,11 @@ img[src="assets/sauerteig-verhaeltnis.webp"] {object-position:25% center}
 .recipe-step-copy h3 {letter-spacing:-.039em;line-height:1.1;font-size:28px;font-weight:600}
 .recipe-step-copy p {font-size:16px;margin:0;color:var(--muted);line-height:1.4;letter-spacing:-.018em}
 .phase-duration {font-size:clamp(36px,4vw,47px);letter-spacing:-.05em;line-height:1.15;font-weight:600;color:var(--accent)}
-#steps .baking-help-button {color:var(--accent);font-weight:500;vertical-align:middle;border:1.5px solid var(--accent);background:none;width:21px;height:21px}
+#ingredients .ingredient-help-copy {flex:1;min-width:0}
+#ingredients .row:has(input:checked) .ingredient-help-copy :is(label,small) {color:var(--muted);text-decoration:line-through}
+#ingredients .ingredient-help-copy .baking-help-button {position:relative}
+#ingredients .ingredient-help-copy .baking-help-button::after {content:"";position:absolute;inset:-5px}
+#steps .baking-help-button, #ingredients .baking-help-button {color:var(--accent);font-weight:500;vertical-align:middle;border:1.5px solid var(--accent);background:none;width:21px;height:21px}
 #steps .step-timer {min-height:42px;padding:10px 24px;font-size:16px;gap:8px}
 #steps .step-timer svg {display:block;width:19px;height:19px}
 #steps.overview .step {min-height:auto;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;padding-block:18px 22px}

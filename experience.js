@@ -1029,7 +1029,7 @@ function bindDetailView(){
     pageCleanups.push(()=>changed.disconnect());
     app.querySelector('#ingredients').addEventListener('change',updateGathered);
     app.querySelector('#ingredients').addEventListener('click',e=>{
-      if(e.target.closest('label,input'))return;
+      if(e.target.closest('label,input,button'))return;
       e.target.closest('.row')?.querySelector('input').click();
     });
   }

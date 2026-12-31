@@ -6280,6 +6280,21 @@ function recipeNotesMarkup(recipe) {
   }).join('');
 }
 const bakingHelp = {
+  parmigiano: {
+    title: 'Parmigiano Reggiano',
+    match: /\bParmigiano Reggiano\b/i,
+    text: 'Echter Parmesan: ein würziger, nussiger Hartkäse aus Kuhmilch aus Norditalien, vor allem der Region um Parma. Kaufe im Käseregal ein Stück Parmigiano Reggiano (DOP), idealerweise 24 Monate gereift, und reibe es frisch fein.'
+  },
+  pecorinosardo: {
+    title: 'Pecorino Sardo',
+    match: /\bPecorino Sardo\b/i,
+    text: 'Ein Schafskäse von der italienischen Insel Sardinien. Für dieses Pesto eignet sich die gereifte Sorte Pecorino Sardo Maturo (DOP), die kräftig-würzig schmeckt. Kaufe ihn am Stück im Käseregal oder an der Käsetheke und reibe ihn fein.'
+  },
+  pinienkerne: {
+    title: 'Pinienkerne',
+    match: /\bPinienkerne\b/i,
+    text: 'Kleine, längliche, cremefarbene Samen aus den Zapfen von Kiefern, traditionell von mediterranen Pinien. Sie geben dem Pesto ein mildes, nussiges Aroma. Kaufe eine Packung naturbelassener, ungesalzener und ungerösteter Pinienkerne im Nuss- oder Backzutatenregal.'
+  },
   autolyse: {
     title: 'Autolyse',
     match: /\bAutolyse\b/i,
@@ -6513,7 +6528,10 @@ function amounts() {
       const label = recipeIngredientLabel(name, value, d, eggs);
       const pieces = /^[-\d.,]+$/.test(amount) && label.match(/^(.*) \((ml|g|Stück|Prise)\)$/);
       const unit = pieces ? pieces[2] === 'Prise' && amount !== '1' ? 'Prisen' : pieces[2] : '';
-      return heading + `<div class="row"><input id="ingredient-${lineIndex}" type="checkbox" aria-describedby="measure-${lineIndex}"><label for="ingredient-${lineIndex}">${esc(pieces ? pieces[1] : label)}${ingredientNote ? `<br><small>${esc(ingredientNote)}</small>` : ''}${garlic}</label><strong id="measure-${lineIndex}">${amount}${unit ? ` <span class="unit">${unit}</span>` : ''}</strong></div>`;
+      const helpKey = d.pesto ? ({"Parmigiano Reggiano":"parmigiano","Pecorino Sardo":"pecorinosardo","Pinienkerne":"pinienkerne"})[name] : null;
+      const ingredientLabel = `<label for="ingredient-${lineIndex}">${esc(pieces ? pieces[1] : label)}${!helpKey && ingredientNote ? `<br><small>${esc(ingredientNote)}</small>` : ''}${garlic}</label>`;
+      const ingredientCopy = helpKey ? `<div class="ingredient-help-copy">${ingredientLabel}${bakingHelpButton(helpKey)}${ingredientNote ? `<br><small id="ingredient-note-${lineIndex}">${esc(ingredientNote)}</small>` : ''}</div>` : ingredientLabel;
+      return heading + `<div class="row"><input id="ingredient-${lineIndex}" type="checkbox" aria-describedby="measure-${lineIndex}${helpKey && ingredientNote ? ` ingredient-note-${lineIndex}` : ''}">${ingredientCopy}<strong id="measure-${lineIndex}">${amount}${unit ? ` <span class="unit">${unit}</span>` : ''}</strong></div>`;
     }).join('');
 }
 
