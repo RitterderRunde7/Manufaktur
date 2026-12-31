@@ -4978,7 +4978,7 @@ data.push({
         ]
       ],
       "notes": [
-        "Sojamilch und Wasser handwarm (ca. 25–30 °C) mit Hefe und Zucker verrühren. Mehl und Salz zugeben; 5–7 Minuten kneten, bis sich der Teig verbindet. Weiche vegane Butter portionsweise zugeben und weitere 7–10 Minuten zu einem glatten, elastischen Teig kneten. Sojamilch unterstützt die Struktur; kein Ei oder tierische Milch notwendig.",
+        "Sojamilch und Wasser handwarm (ca. 25–30 °C) mit Hefe und Zucker verrühren. Mehl und Salz zugeben; 5–7 Minuten kneten, bis sich der Teig verbindet. Weiche vegane Butter portionsweise zugeben und weitere 7–10 Minuten zu einem glatten, elastischen Teig kneten. Sojamilch unterstützt die Struktur.",
         "Teig 65 Minuten bei 24–26 °C abgedeckt gehen lassen, bis er deutlich gewachsen ist und sich dem doppelten Volumen nähert. Wenn nötig länger gehen lassen.",
         "Den Teig in die eingestellte Anzahl gleich schwerer Stücke teilen (Standard: 4 × 105 g). Die Ränder jedes Stücks zur Mitte einschlagen und mit dem Schluss nach unten rundschleifen, bis eine glatte, gespannte Oberfläche entsteht. Jeden Teigling mit der flachen Hand sanft flach drücken: Bei 105 g soll er etwa 8 cm breit sein (Durchmesser) und etwa 2 cm hoch bleiben. So entsteht die typische breite Burger-Bun-Form. Mit genügend Abstand auf Backpapier legen; optional 10–11-cm-Burgerringe nutzen.",
         "Die Teiglinge 45 Minuten abgedeckt gehen lassen, bis sie sich luftig anfühlen; bei Bedarf die Zeit anpassen. Ofen in den letzten 20 Minuten vorheizen.",
