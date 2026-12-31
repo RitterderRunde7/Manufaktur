@@ -537,3 +537,9 @@ img[src="assets/sauerteig-verhaeltnis.webp"] {object-position:25% center}
 /* Accurate, theme-aware cutaway of a filled muffin liner. */
 #method .muffin-fill-guide {margin:8px auto 28px;width:min(100%,360px)}
 #method .muffin-fill-guide svg {display:block;width:100%;height:auto;overflow:visible}
+
+#method .muffin-fill-guide {width:min(100%,560px);margin:18px auto 28px}
+#method .muffin-fill-guide img {display:block;width:100%;height:auto}
+:root[data-theme=dark] #method .muffin-fill-guide {background:#fff;border-radius:12px;padding:9px}
+#coating-options:not([hidden]) {display:block}
+#coating-estimate {margin-top:8px}
