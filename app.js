@@ -1839,8 +1839,8 @@ const data=[
   {
     "name": "Muffins",
     "cat": "Süßes",
-    "n": 14,
-    "g": 58.57,
+    "n": 12,
+    "g": 75,
     "ing": [
       [
         "Mehl (in g)",
@@ -1911,22 +1911,14 @@ const data=[
     ],
     "steps": [],
     "notes": [
-      "Notizen:",
-      "Alle Zutaten - egal, in welcher Reihenfolge - in eine Schüssel geben",
-      "(ich siebe das Mehl, der Teig wird feiner).",
-      "Ca. 3 Minuten verquirlen, dann jeweils eine kleine Saucenkelle voll",
-      "Teig in Muffinförmchen aus Papier füllen",
-      "(diese stelle ich vorher allerdings in eine feste Muffinform, dann bekommen sie eine schönere Form).",
-      "Im heißen Backofen bei 180 °C Ober-/Unterhitze auf der mittleren Schiene ca. 20 min. backen",
-      "(ich schau ab und zu mal rein und lasse sie goldgelb werden).",
-      "Nach Belieben mit Zuckerguss",
-      "(wir färben sie immer mit Lebensmittelfarbe) und Streusel, Smarties etc. verzieren.",
-      "Kinderleicht und superlecker,",
-      "ich werde immer wieder nach dem Rezept gefragt. Ergibt ca. 14 Muffins."
+      "Alle Teigzutaten in eine Schüssel geben, das Mehl nach Wunsch sieben und etwa 3 Minuten verrühren.",
+      "Die Förmchen zu etwa zwei Dritteln füllen.",
+      "Im vorgeheizten Backofen bei 180 °C Ober-/Unterhitze auf der mittleren Schiene etwa 20 Minuten backen. Mit der Stäbchenprobe prüfen, ob sie durchgebacken sind.",
+      "Abkühlen lassen und nach Belieben mit Zuckerguss, Streuseln oder Süßigkeiten verzieren."
     ],
     "pic": "assets/muffins.webp",
     "alt": "Bunte Muffins mit Zuckerstreuseln in einer roten Muffinform",
-    "hint": "58g = ~ (Normal)",
+    "hint": "",
     "hyd": "Original Rezept",
     "oilCfg": [
       1,
@@ -4164,6 +4156,52 @@ function breadBaseMass(recipe, settings) {
   }, 0);
 }
 
+function isMuffin(recipe) {
+  return recipe?.name === 'Muffins';
+}
+let muffinPan = 'coox';
+function muffinForm(pan) {
+  return pan === 'paper' ? {label:'Papierförmchen', grams:60} : {label:'Coox Muffinform', grams:75};
+}
+function savedMuffinPan(settings) {
+  return settings?.muffinPan === 'paper' || (settings && !settings.muffinPan) ? 'paper' : 'coox';
+}
+function muffinControls() {
+  return `<div class="controls">${quantityPicker()}</div>
+  <fieldset class="stockgare-controls"><legend>Muffinform</legend>
+    <div class="cake-presets pizza-presets" role="group" aria-label="Muffinform auswählen">${['coox','paper'].map(pan => {
+      const form=muffinForm(pan), active=pan===muffinPan;
+      return `<button type="button" class="${active?'active':''}" aria-pressed="${active}" data-muffin-pan="${pan}" onclick="setMuffinPan('${pan}')"><strong>${form.label}</strong><small>${fmt(qty)} × ${form.grams} g</small></button>`;
+    }).join('')}</div>
+  </fieldset>`;
+}
+function refreshMuffinControls() {
+  document.querySelectorAll('[data-muffin-pan]').forEach(button => {
+    const active=button.dataset.muffinPan===muffinPan;
+    button.classList.toggle('active',active);
+    button.setAttribute('aria-pressed',String(active));
+    button.querySelector('small').textContent=fmt(qty)+' × '+muffinForm(button.dataset.muffinPan).grams+' g';
+  });
+}
+function setMuffinPan(pan) {
+  if (!isMuffin(data[idx]) || !['coox','paper'].includes(pan) || pan===muffinPan) return;
+  muffinPan=pan;
+  weight=muffinForm(pan).grams;
+  refreshMuffinControls();
+  const notes=document.querySelector('#muffin-notes');
+  if (notes) notes.innerHTML=recipeNotesMarkup(data[idx]);
+  amounts();
+  writeRecipeHistory();
+}
+function muffinDoughMass(recipe,settings) {
+  // Estimate the actual raw batter mass, excluding decoration/glaze.
+  return adjusted(recipe,settings).reduce((sum,[name,value,note,group])=>{
+    if (group || typeof value!=='number') return sum;
+    const density=name==='Eier'?50:/^(Rapsöl|Öl) \(in ml\)/.test(name)?0.92:/^Milch \(in ml\)/.test(name)?1.03:1;
+    return sum+value*density;
+  },0);
+}
+
 function isCrepe(recipe) {
   return recipe?.name === 'Crêpe - franz. Pfannkuchen';
 }
@@ -4323,7 +4361,8 @@ function setQuantity(count, picker) {
   if (hasPortionPresets(data[idx])) refreshPortionControls(data[idx]);
   if (isLoafBread(data[idx])) refreshBreadControls();
   amounts();
-  if (isCrepe(data[idx])) writeRecipeHistory();
+  if (isMuffin(data[idx])) refreshMuffinControls();
+  if (isCrepe(data[idx]) || isMuffin(data[idx])) writeRecipeHistory();
 }
 
 function chooseQuantity(button) {
@@ -5103,6 +5142,11 @@ function savedSummary(recipe, settings, format = value => value.toLocaleString('
     return qty + ' Kuchen' + ' · ' + (form ? (recipe.loaf ? 'Kastenform ' + form.label : 'Ø ' + form.diameter + ' cm') + ' · ' : '')
       + '≈ ' + format(weight) + ' g je Kuchen · ' + (recipe.loaf ? (chocolate === 'milk' ? 'Vollmilchglasur' : 'Zartbitterglasur') : (cakePans[pan] || cakePans.glass));
   }
+  if (isMuffin(recipe)) {
+    const selected=settings || defaultRecipeSettings(recipe);
+    const form=muffinForm(savedMuffinPan(selected));
+    return format(selected.qty)+' × '+format(form.grams)+' g · '+form.label;
+  }
   if (!settings && (recipe.waffleVariants || recipe.berlinerVariants)) settings = defaultRecipeSettings(recipe);
   if (!settings) return 'Originalrezept';
   const {qty, weight} = settings;
@@ -5269,6 +5313,7 @@ function defaultRecipeSettings(recipe) {
     ...(recipe.waffleVariants ? {waffleVariant:'buttermilk'} : {}),
     ...(recipe.berlinerVariants ? {berlinerVariant:'traditional',qty:10} : {}),
     ...(isCrepe(recipe) ? {crepeDiameter:27} : {}),
+    ...(isMuffin(recipe) ? {qty:12, weight:75, muffinPan:'coox'} : {}),
     ...(hasRollStockgareChoice(recipe) ? {rollStockgareCold: true} : {}),
     ...(isPanini(recipe) ? {weight: paniniTrayWeight, paniniWeight: paniniTrayWeight} : {})
   };
@@ -5284,6 +5329,7 @@ function currentRecipeSettings() {
     ...(data[idx].waffleVariants ? {waffleVariant} : {}),
     ...(data[idx].berlinerVariants ? {berlinerVariant} : {}),
     ...(isCrepe(data[idx]) ? {crepeDiameter} : {}),
+    ...(isMuffin(data[idx]) ? {muffinPan} : {}),
     ...(hasRollStockgareChoice(data[idx]) ? {rollStockgareCold} : {}),
     ...(isPanini(data[idx]) ? {paniniWeight: weight} : {}),
     ...(isLoafBread(data[idx]) ? {breadWeightSet: true} : {})};
@@ -5605,6 +5651,7 @@ function openRecipe(i, settings, savedEntry = null, recordHistory = true, fromFe
   waffleVariant = settings?.waffleVariant === 'banana' ? 'banana' : 'buttermilk';
   berlinerVariant = settings?.berlinerVariant === 'oven' ? 'oven' : 'traditional';
   crepeDiameter = settings ? savedCrepeDiameter(settings) : 27;
+  if (isMuffin(data[i])) { muffinPan = savedMuffinPan(settings); weight = muffinForm(muffinPan).grams; }
   const savedChecks = Array.isArray(savedEntry?.checks) ? savedEntry.checks : [];
   checks = new Set(savedChecks.filter(step => Number.isInteger(step) && step >= 0 && step < data[i].steps.length));
   render();
@@ -6278,6 +6325,10 @@ function ganachePreparation(recipe) {
 
 function recipeNotesMarkup(recipe) {
   if (recipe.ganache) return ganachePreparation(recipe);
+  if (isMuffin(recipe)) {
+    const fill=muffinPan==='paper'?'Papierförmchen in ein Muffinblech stellen. Pro Förmchen etwa 60 g Teig einfüllen (ca. zwei Drittel).':'Die Coox-Mulden ausklappen. Pro Mulde etwa 75 g Teig einfüllen (ca. zwei Drittel).';
+    return recipe.notes.map((note,index)=>`<p class="note">${esc(index===1?fill:note)}</p>`).join('');
+  }
   if (recipe.waffleVariants) recipe=waffleVariantData(recipe,waffleVariant);
   if (recipe.iphoneGuide) return iphoneGuideMarkup(recipe.iphoneGuide);
   if (recipe.briocheVariants) {
@@ -6404,7 +6455,7 @@ function render(){
   ${workStart(d,readOnly)}
   ${d.ing.length?`<section class="panel options" tabindex="-1" id="options">
     <h2 class="sr">Mengen und Optionen</h2>
-    ${d.briocheVariants?briocheControls():''}${d.bakeTimes?cakeControls(d):d.calzone?calzoneControls():hasPortionPresets(d)?portionControls(d):isLoafBread(d)?breadControls(d):isCrepe(d)?crepeControls():d.cat==='Pizza'?pizzaControls(d):`<div class="controls">${d.ganache?`<label>Wunschmenge (ml)<input type="number" min="1" value="${weight}" onchange="weight=Math.max(1,+this.value||1);amounts()"></label><label>Schokoladensorte<select class="yeast-select" onchange="chocolate=this.value;amounts()">${[["dark","Zartbitterschokolade"],["milk","Vollmilchschokolade"],["white","Weiße Schokolade"]].map(([v,n])=>`<option value="${v}" ${v===chocolate?"selected":""}>${n}</option>`).join("")}</select></label><div id="ganacheRatio">${ganacheBar()}</div>`:d.pesto?`${quantityPicker(true)}<label>Wunschgewicht pro Portion (g)<input id="pestoWeight" type="number" inputmode="numeric" min="1" step="1" value="${weight}" onchange="updatePresetWeight(this.value, '#pestoWeight');amounts()"></label>`:(d.salad||d.udon)?`${quantityPicker(true)}${d.salad?`<label>Dressing-Variante<select class="yeast-select" onchange="saladDressing=this.value;amounts()"><option value="original" ${saladDressing==="original"?"selected":""}>Mama’s Art (Original)</option><option value="modern" ${saladDressing==="modern"?"selected":""}>Moderne Art (Balsamico - Condimento Bianco)</option></select></label>`:""}`:d.baseMass?`<label>Wunschmenge (g)<select class="yeast-select" onchange="weight=+this.value;amounts()">${(d.maxMass?Array.from({length:Math.floor(d.maxMass/100)},(_,i)=>(i+1)*100):Array.from({length:30},(_,i)=>(i+1)*100)).map(v=>`<option value="${v}" ${v===weight?"selected":""}>${v.toLocaleString("de-DE")} g</option>`).join("")}</select></label>`:`${quantityPicker()}${data[idx].berlinerVariants?berlinerControls():''}${d.g?`<label>Wunschgewicht (g)<input type="number" min="1" value="${weight}" onchange="weight=Math.max(1,+this.value||1);amounts()"></label>`:''}`}</div>`}${isPanini(d)?'<p class="note muted">Für ein Dönerbrötchen kannst du 220 g eingeben.</p>':d.hint&&d.cat!=='Pizza'?`<p class="note muted">${esc(d.hint)}</p>`:""}${d.pesto?pestoControls():''}${hasRollStockgareChoice(d)?rollStockgareControls():''}${d.hyd!==undefined?hydrationPanel(d):""}${hasOilChoice(d)?`<label>Mit ${esc(d.oilCfg[3])}?<select class="yeast-select" onchange="oilChoice=this.value;amounts()">${["Original Rezept","Ja","Nein"].map(v=>`<option ${v===oilChoice?"selected":""}>${v}</option>`).join("")}</select></label>`:""}${d.ing.some(i=>/^Frische Hefe/i.test(i[0]))?`<label>Hefeart<select class="yeast-select" onchange="yeast=this.value;amounts()"><option value="fresh" ${yeast==='fresh'?'selected':''}>Frische Hefe</option><option value="dry" ${yeast==='dry'?'selected':''}>Trockenhefe</option></select></label>`:''}${d.waffleVariants?waffleControls():''}${d.filling?`<label>Füllung<select class="yeast-select" onchange="changeRecipeFilling(this.value)">${Object.entries(recipeFillings).map(([value,{label}])=>`<option value="${value}" ${recipeFilling(filling)===recipeFillings[value]?'selected':''}>${label}</option>`).join('')}</select></label>`:""}</section>`:''}
+    ${d.briocheVariants?briocheControls():''}${d.bakeTimes?cakeControls(d):d.calzone?calzoneControls():hasPortionPresets(d)?portionControls(d):isLoafBread(d)?breadControls(d):isCrepe(d)?crepeControls():isMuffin(d)?muffinControls():d.cat==='Pizza'?pizzaControls(d):`<div class="controls">${d.ganache?`<label>Wunschmenge (ml)<input type="number" min="1" value="${weight}" onchange="weight=Math.max(1,+this.value||1);amounts()"></label><label>Schokoladensorte<select class="yeast-select" onchange="chocolate=this.value;amounts()">${[["dark","Zartbitterschokolade"],["milk","Vollmilchschokolade"],["white","Weiße Schokolade"]].map(([v,n])=>`<option value="${v}" ${v===chocolate?"selected":""}>${n}</option>`).join("")}</select></label><div id="ganacheRatio">${ganacheBar()}</div>`:d.pesto?`${quantityPicker(true)}<label>Wunschgewicht pro Portion (g)<input id="pestoWeight" type="number" inputmode="numeric" min="1" step="1" value="${weight}" onchange="updatePresetWeight(this.value, '#pestoWeight');amounts()"></label>`:(d.salad||d.udon)?`${quantityPicker(true)}${d.salad?`<label>Dressing-Variante<select class="yeast-select" onchange="saladDressing=this.value;amounts()"><option value="original" ${saladDressing==="original"?"selected":""}>Mama’s Art (Original)</option><option value="modern" ${saladDressing==="modern"?"selected":""}>Moderne Art (Balsamico - Condimento Bianco)</option></select></label>`:""}`:d.baseMass?`<label>Wunschmenge (g)<select class="yeast-select" onchange="weight=+this.value;amounts()">${(d.maxMass?Array.from({length:Math.floor(d.maxMass/100)},(_,i)=>(i+1)*100):Array.from({length:30},(_,i)=>(i+1)*100)).map(v=>`<option value="${v}" ${v===weight?"selected":""}>${v.toLocaleString("de-DE")} g</option>`).join("")}</select></label>`:`${quantityPicker()}${data[idx].berlinerVariants?berlinerControls():''}${d.g?`<label>Wunschgewicht (g)<input type="number" min="1" value="${weight}" onchange="weight=Math.max(1,+this.value||1);amounts()"></label>`:''}`}</div>`}${isPanini(d)?'<p class="note muted">Für ein Dönerbrötchen kannst du 220 g eingeben.</p>':d.hint&&d.cat!=='Pizza'?`<p class="note muted">${esc(d.hint)}</p>`:""}${d.pesto?pestoControls():''}${hasRollStockgareChoice(d)?rollStockgareControls():''}${d.hyd!==undefined?hydrationPanel(d):""}${hasOilChoice(d)?`<label>Mit ${esc(d.oilCfg[3])}?<select class="yeast-select" onchange="oilChoice=this.value;amounts()">${["Original Rezept","Ja","Nein"].map(v=>`<option ${v===oilChoice?"selected":""}>${v}</option>`).join("")}</select></label>`:""}${d.ing.some(i=>/^Frische Hefe/i.test(i[0]))?`<label>Hefeart<select class="yeast-select" onchange="yeast=this.value;amounts()"><option value="fresh" ${yeast==='fresh'?'selected':''}>Frische Hefe</option><option value="dry" ${yeast==='dry'?'selected':''}>Trockenhefe</option></select></label>`:''}${d.waffleVariants?waffleControls():''}${d.filling?`<label>Füllung<select class="yeast-select" onchange="changeRecipeFilling(this.value)">${Object.entries(recipeFillings).map(([value,{label}])=>`<option value="${value}" ${recipeFilling(filling)===recipeFillings[value]?'selected':''}>${label}</option>`).join('')}</select></label>`:""}</section>`:''}
   
     ${d.ing.length?`<section id="supply" tabindex="-1" class="panel">
       <div class="title-line"><h2>Zutaten.</h2><output id="gathered"></output></div><div id="ingredients"></div>
@@ -6412,7 +6463,7 @@ function render(){
     ${d.steps.length?`<section id="route" tabindex="-1" class="panel">
       <div class="title-line"><h2>Fahrplan.</h2></div>${d.name==="Pizza Biga (24h)"?bigaPanel():""}<progress aria-label="Erledigte Schritte" id="progress" max="${d.steps.filter((_,index)=>activeRecipeStep(d,index)).length}" value="${recipeProgress(d)}"></progress><div id="steps" class="overview">${recipeStepMarkup(d)}</div></section>`:''}
     <section id="method" aria-label="${d.cat==='Wissen'?'Notizen':'Anleitung'}" tabindex="-1" class="panel">
-      ${readOnly?`<h2>${d.cat==='Setup'?'Anleitung.':'Notizen.'}</h2>`:''}${d.name==='Anstellgut (ASG)'?starterGuideMarkup():d.name==='Sauerteig Verhältnis'?sourdoughRatioMarkup():d.name==='Weitere Notizen'?kitchenNotesMarkup():d.name==='Mehlsorten'?flourGuideMarkup():d.sourdoughGuide?sourdoughGuideMarkup(d):d.calzone?`${recipeNotesMarkup(d)}<div id="calzone-preparation">${calzonePreparationMarkup()}</div>`:hasRollStockgareChoice(d)?`<div id="stockgare-notes">${recipeNotesMarkup(d)}</div>`:d.briocheVariants?`<div id="brioche-notes">${recipeNotesMarkup(d)}</div>`:d.waffleVariants?`<div id="waffle-notes">${recipeNotesMarkup(d)}</div>`:d.filling?`<div id="filling-notes">${recipeNotesMarkup(d)}</div>`:d.pesto?`<div id="pesto-notes">${recipeNotesMarkup(d)}</div>`:(d.iphoneGuide||d.notes.length)?recipeNotesMarkup(d):''}${d.cutPic?`<img class="cake-cut" src="${d.cutPic}" alt="${esc(d.cutAlt)}" loading="lazy">`:''}${d.guide?`<figure class="ganache-guide">
+      ${readOnly?`<h2>${d.cat==='Setup'?'Anleitung.':'Notizen.'}</h2>`:''}${d.name==='Anstellgut (ASG)'?starterGuideMarkup():d.name==='Sauerteig Verhältnis'?sourdoughRatioMarkup():d.name==='Weitere Notizen'?kitchenNotesMarkup():d.name==='Mehlsorten'?flourGuideMarkup():d.sourdoughGuide?sourdoughGuideMarkup(d):d.calzone?`${recipeNotesMarkup(d)}<div id="calzone-preparation">${calzonePreparationMarkup()}</div>`:hasRollStockgareChoice(d)?`<div id="stockgare-notes">${recipeNotesMarkup(d)}</div>`:d.briocheVariants?`<div id="brioche-notes">${recipeNotesMarkup(d)}</div>`:d.waffleVariants?`<div id="waffle-notes">${recipeNotesMarkup(d)}</div>`:isMuffin(d)?`<div id="muffin-notes">${recipeNotesMarkup(d)}</div>`:d.filling?`<div id="filling-notes">${recipeNotesMarkup(d)}</div>`:d.pesto?`<div id="pesto-notes">${recipeNotesMarkup(d)}</div>`:(d.iphoneGuide||d.notes.length)?recipeNotesMarkup(d):''}${d.cutPic?`<img class="cake-cut" src="${d.cutPic}" alt="${esc(d.cutAlt)}" loading="lazy">`:''}${d.guide?`<figure class="ganache-guide">
   <img src="${d.guide}" alt="Dieselbe helle Schale mit dunkler Ganache. Links ist die Oberfläche seidig glatt, rechts rau und körnig." width="1774" height="887" loading="lazy">
   <figcaption>
     <div><strong>Glatt und glänzend</strong>Der Teigschaber hinterlässt glatte, glänzende Bahnen. Die Ganache ist gleichmäßig cremig.</div>
@@ -6464,6 +6515,7 @@ function recipeFactor(recipe, settings) {
   // John's kitchen test: 400 g flour yielded 14 crêpes at 30 cm.
   // Area-based estimates: 17 at 27 cm and 12 at 33 cm. Base ingredient data uses 200 g flour.
   if (recipe.waffleVariants) return qty / waffleVariantData(recipe,settings.waffleVariant).n;
+  if (isMuffin(recipe)) return qty * muffinForm(savedMuffinPan(settings)).grams / muffinDoughMass(recipe,settings);
   if (isCrepe(recipe)) return qty * 2 / ({27:17,30:14,33:12}[savedCrepeDiameter(settings)]);
   if (isLoafBread(recipe)) return qty * breadRecipeWeight(recipe, settings) / breadBaseMass(recipe, settings);
   if (isPanini(recipe)) return qty * (paniniWeight ?? paniniTrayWeight) / paniniTrayWeight;
