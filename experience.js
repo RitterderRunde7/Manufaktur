@@ -591,7 +591,7 @@ function recipePhoto(d){
   if (d.berlinerVariants) return berlinerVariantData(d,berlinerVariant);
   if (d.waffleVariants) return waffleVariantData(d,waffleVariant);
   return d.calzone && calzoneMethod==='baked'
-    ? {pic:'assets/calzone-ofen.hd.webp',alt:'Im Ofen gebackene Calzone mit Tomatensauce und geschmolzenem Gouda'}
+    ? {pic:'assets/calzone-gebacken-john.jpg',alt:'Gebackene Calzone mit Tomatensauce, Käse, Salami und roten Zwiebeln auf einem Teller'}
     : d;
 }
 function showOriginal(){
