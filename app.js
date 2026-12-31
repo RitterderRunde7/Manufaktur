@@ -6811,14 +6811,17 @@ const cakeGuideStepPhotos = {
     ],
     "2": [
       {
-        "src": "assets/kuchenguide-06-pudding-kochen.webp",
-        "alt": "Puddingpulver kalt anrühren, in heiße Milch einrühren und aufkochen."
+        "src": "assets/kuchenguide-bienenstich-creme-1-3.webp",
+        "alt": "Schritte 1 bis 3: Puddingpulver kalt anrühren, in heiße Milch einrühren und Pudding aufkochen."
       },
       {
-        "src": "assets/kuchenguide-23-bienenstich-creme-fix2.webp",
-        "alt": "Pudding direkt auf der Oberfläche abdecken und auskühlen lassen, kalte Sahne mit Sahnesteif schlagen und Pudding glatt rühren."
+        "src": "assets/kuchenguide-bienenstich-creme-4-6.webp",
+        "alt": "Schritte 4 bis 6: Den gekochten Pudding vollständig abkühlen lassen, Sahne separat mit Sahnesteif schlagen und den kalten Pudding glatt rühren."
       },
-      null
+      {
+        "src": "assets/kuchenguide-bienenstich-creme-7-8.webp",
+        "alt": "Schritte 7 und 8: Die geschlagene Sahne auf den kalten Pudding geben und mit dem Teigschaber vorsichtig unterheben."
+      }
     ],
     "3": [
       {
@@ -6897,6 +6900,17 @@ function recipeStepPhotosMarkup(recipe,index) {
   const images=sequence ? sequence.map(photo=>photo || original).filter(Boolean) : (original?[original]:[]);
   return images.map(photo=>`<img class="recipe-note-photo" src="${esc(photo.src)}" alt="${esc(photo.alt)}" loading="lazy"${recipe.tzatziki ? ' width="720"' : ''}>`).join('');
 }
+function bienenstichCreamMarkup(recipe) {
+  const photos=cakeGuideStepPhotos[recipe.name][2];
+  const photo=(i)=>`<img class="recipe-note-photo" src="${esc(photos[i].src)}" alt="${esc(photos[i].alt)}" loading="lazy">`;
+  return `<h3>Vanillecreme</h3>
+    <p class="note"><strong>Schritte 1–3 · Pudding kochen</strong><br>Puddingpulver und Zucker mit etwas kalter Milch glatt rühren. Die restliche Milch aufkochen, die angerührte Puddingmischung einrühren und nach Packungsangabe kochen. So entsteht der Vanillepudding.</p>
+    ${photo(0)}
+    <p class="note"><strong>Schritte 4–6 · Pudding abkühlen, Sahne separat schlagen</strong><br>Den gekochten Pudding in eine Schüssel geben und vollständig abkühlen lassen. Die Folie direkt auf die Puddingoberfläche legen, damit sich keine Haut bildet. ${mixerNoteMarkup(recipe,2)} In einer zweiten Schüssel die kalte Sahne mit Sahnesteif schlagen. Anschließend den vollständig abgekühlten Pudding aus der ersten Schüssel separat glatt rühren.</p>
+    ${photo(1)}
+    <p class="note"><strong>Schritte 7–8 · Vanillecreme fertigstellen</strong><br>Die separat geschlagene Sahne portionsweise auf den kalten Pudding geben. Mit dem Teigschaber am Schüsselrand nach unten fahren und die Masse von unten über die Mitte heben. Vorsichtig wiederholen, bis die Vanillecreme gleichmäßig ist.</p>
+    ${photo(2)}`;
+}
 function recipeNotesMarkup(recipe) {
   if (recipe.ganache) return ganachePreparation(recipe);
   if (isMuffin(recipe)) {
@@ -6912,6 +6926,7 @@ function recipeNotesMarkup(recipe) {
     return variant.notes.map((note,index) => `<h3>${esc(headings[index])}</h3><p class="note">${mixerNoteMarkup(recipe,index)}${esc(note)}</p>${index===2?briocheFormGuideMarkup():''}`).join('');
   }
   return recipe.notes.map((note, index) => {
+    if (recipe.name==='Bienenstich mit Vanillecreme' && index===2) return bienenstichCreamMarkup(recipe);
     if (hasGanacheChoice(recipe) && index===recipe.notes.length-1) {
       if(!withGanache) return '';
       return `<p class="note">${esc(coatingInstruction(recipe))}</p>${recipeStepPhotosMarkup(recipe,index)}`;
