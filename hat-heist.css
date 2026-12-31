@@ -6,3 +6,9 @@
 #masthead.chef-visit #recipe-sound-toggle {position:relative;z-index:2;color:var(--ink)}
 #masthead.chef-visit .chef-mark {will-change:transform}
 #masthead.chef-gone .chef-mark {opacity:0}
+
+/* Discreet version marker; the local diagnostics only open after five taps. */
+#heist-version {display:block;font-size:12px;color:var(--muted);margin:18px 0 0;padding:7px 0;background:none;border:0;text-align:left;touch-action:manipulation}
+#heist-diagnostics:not([hidden]) {display:block;margin:10px 0 0;padding:14px;border:1px solid var(--border);border-radius:14px}
+#heist-diagnostics pre {white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;font:12px/1.55 ui-monospace,monospace;margin:8px 0 14px}
+#heist-diagnostics button {color:var(--accent);font-size:14px;padding:8px 12px;border:1px solid var(--border);border-radius:12px;margin:4px 4px 0 0}

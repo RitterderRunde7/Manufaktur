@@ -196,16 +196,18 @@ function littleChef(header){
 }
 // Production: one randomly selected tap milestone per local day, at most one successful heist.
 const header=document.getElementById('masthead');
-if(!header?.querySelector('#recipe-sound-toggle .chef-mark') || !window.Path2D) return;
+const animationSupported=!!(header?.querySelector('#recipe-sound-toggle .chef-mark')&&window.Path2D);
 const HEIST_MIN_TAPS=40,HEIST_MAX_TAPS=120;
 const HEIST_PROGRESS_KEY='manufaktur:chef-heist-daily-progress';
+const HEIST_ERROR_KEY='manufaktur:chef-heist-last-error';
 const HEIST_DAY_KEY='manufaktur:chef-heist-last-local-day';
 const HEIST_LOCK='manufaktur:chef-heist-daily-reservation';
 const MAX_TAP_MOVEMENT=10;
 const reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)');
-if(reduced?.matches)return;
-let activePointer=null,completedPointer=null,armed=false,armedDay=null,launched=false,claiming=false,pendingFrame=0,dialogObserver=null;
+let activePointer=null,completedPointer=null,activeTouch=null,lastNativeTouchAt=-Infinity,armed=false,armedDay=null,launched=false,claiming=false,pendingFrame=0,dialogObserver=null;
 const supportsPointer='PointerEvent' in window;
+const supportsNativeTouch='ontouchstart' in window||(window.navigator?.maxTouchPoints||0)>0;
+const observed={touch:0,pointer:0,mouse:0};
 const clickOptions={capture:true,passive:true};
 
 // Use local calendar components, not UTC or a rolling 24-hour timer.
@@ -244,8 +246,27 @@ function reserveToday(){
   } catch {return false;} // Fail closed rather than risk repeated daily heists.
 }
 
+function isDiagnosticTarget(e){return !!e.target?.closest?.('#heist-version,#heist-diagnostics');}
+function touchListItem(list,id){return Array.from(list||[]).find(t=>t.identifier===id);}
+function touchStart(e){
+  if(!e.isTrusted||isDiagnosticTarget(e)||e.touches.length!==1){activeTouch=null;return;}
+  const t=e.touches[0];activePointer=completedPointer=null;lastNativeTouchAt=performance.now();
+  activeTouch={id:t.identifier,x:t.clientX,y:t.clientY,at:performance.now(),dragged:false};
+}
+function touchMove(e){
+  if(!activeTouch)return;
+  const t=touchListItem(e.touches,activeTouch.id);
+  if(!t||e.touches.length!==1||Math.hypot(t.clientX-activeTouch.x,t.clientY-activeTouch.y)>MAX_TAP_MOVEMENT)activeTouch.dragged=true;
+}
+function touchEnd(e){
+  if(!activeTouch)return;
+  const g=activeTouch;activeTouch=null;
+  const t=touchListItem(e.changedTouches,g.id);lastNativeTouchAt=performance.now();
+  if(e.isTrusted&&t&&!g.dragged&&e.touches.length===0&&Math.hypot(t.clientX-g.x,t.clientY-g.y)<=MAX_TAP_MOVEMENT&&performance.now()-g.at<750)recordTap('touch');
+}
+function touchCancel(){activeTouch=null;lastNativeTouchAt=performance.now();}
 function pointerDown(e){
-  if(!e.isTrusted)return;
+  if(!e.isTrusted||isDiagnosticTarget(e)||(supportsNativeTouch&&e.pointerType==='touch'))return;
   completedPointer=null;
   if(e.isPrimary===false || e.button!==0){
     if(activePointer)activePointer.dragged=true;
@@ -267,7 +288,7 @@ function pointerUp(e){
   // Count a completed, stationary touch directly, never its compatibility click.
   if(pointer.type==='touch'||pointer.type==='pen'){
     completedPointer=null;
-    if(valid&&performance.now()-pointer.at<750)recordTap();
+    if(valid&&performance.now()-pointer.at<750)recordTap('pointer');
   }else completedPointer={valid,at:performance.now()};
 }
 function pointerCancel(e){
@@ -280,18 +301,24 @@ function removeClickCounter(){
   document.removeEventListener('pointerup',pointerUp,true);
   document.removeEventListener('pointercancel',pointerCancel,true);
   document.removeEventListener('click',countClick,true);
+  document.removeEventListener('touchstart',touchStart,true);
+  document.removeEventListener('touchmove',touchMove,true);
+  document.removeEventListener('touchend',touchEnd,true);
+  document.removeEventListener('touchcancel',touchCancel,true);
 }
 function countClick(e){
-  if(armed || launched || reduced?.matches || !e.isTrusted || e.button!==0 || e.detail===0)return;
+  if(armed||launched||reduced?.matches||!e.isTrusted||e.button!==0||e.detail===0||isDiagnosticTarget(e))return;
+  if(!supportsPointer&&supportsNativeTouch&&performance.now()-lastNativeTouchAt<800)return;
   // Native swipe gestures usually emit no click. This also rejects any
   // click that a pointer drag generated when released (e.g. carousel).
   const valid=!supportsPointer || (completedPointer?.valid&&performance.now()-completedPointer.at<1000);
   completedPointer=null;
   if(!valid)return;
-  recordTap();
+  recordTap('mouse');
 }
-function recordTap(){
-  if(armed||launched||reduced?.matches||!eligibleToday())return;
+function recordTap(source){
+  observed[source]=(observed[source]||0)+1;
+  if(armed||launched||reduced?.matches||!animationSupported||!eligibleToday())return;
   // Restore the ordinary logo on the next local day, even without a reload.
   if(header.classList.contains('chef-gone')){
     header.classList.remove('chef-gone');
@@ -315,8 +342,12 @@ function recordTap(){
 }
 function readyToLaunch(){
   if(document.hidden||reduced?.matches||document.querySelector('dialog[open]'))return false;
-  const rect=header.getBoundingClientRect();
-  return !!rect.width&&rect.top>=-.5&&rect.bottom<=innerHeight+.5;
+  // The actual navigation row must be visible. The standalone iOS safe-area
+  // padding in the surrounding header may lie outside the visual viewport.
+  const rect=(header.querySelector('.bar')||header).getBoundingClientRect();
+  const viewport=window.visualViewport;
+  const top=viewport?.offsetTop||0,bottom=top+(viewport?.height||innerHeight);
+  return !!rect.width&&rect.top>=top-2&&rect.bottom<=bottom+2;
 }
 function stopWaiting(){
   window.removeEventListener('scroll',queueLaunch,true);
@@ -341,7 +372,7 @@ function claimAndLaunch(){
   }
   launched=true;
   stopWaiting();
-  launch();
+  launch(false);
 }
 function queueLaunch(){
   if(!armed||launched||claiming||pendingFrame)return;
@@ -368,49 +399,69 @@ function queueLaunch(){
     }else claimAndLaunch();
   });
 }
-function launch(){
-  const thief=littleChef(header);
-  let elapsed=0,previous=null,frame;
+function saveAnimationError(error){
+  try{window.localStorage.setItem(HEIST_ERROR_KEY,JSON.stringify({day:localCalendarDay(),message:String(error?.message||error).slice(0,180)}));}catch{}
+}
+function launch(testOnly=false){
+  const mark=header.querySelector('.chef-mark'),wasGone=header.classList.contains('chef-gone');
+  let thief,elapsed=0,previous=null,frame=0,finished=false;
+  function cleanUp(error){
+    if(finished)return;finished=true;
+    if(error)saveAnimationError(error);
+    cancelAnimationFrame(frame);
+    header.classList.remove('chef-visit');
+    thief?.remove();
+    window.removeEventListener('resize',resize);
+    document.removeEventListener('visibilitychange',wake);
+    if((testOnly&&wasGone)||(!testOnly&&!error))header.classList.add('chef-gone');
+    else{header.classList.remove('chef-gone');mark.style.opacity='';mark.style.transform='';mark.style.pointerEvents='';}
+    armed=false;armedDay=null;launched=false;
+    if(animationSupported&&!reduced?.matches)attachClickCounter();
+  }
   function resize(){
-    const old=thief.timing;
-    thief.measure();
-    const next=thief.timing;
-    if(old.finish){
-      const z=elapsed-old.run;
-      elapsed=z<0?elapsed*next.run/old.run:next.run+(z<=4.72?z:4.72+(z-4.72)*next.exit/old.exit);
-    }
-    thief.paint(elapsed);
+    try{
+      const old=thief.timing;
+      thief.measure();
+      const next=thief.timing;
+      if(old.finish){
+        const z=elapsed-old.run;
+        elapsed=z<0?elapsed*next.run/old.run:next.run+(z<=4.72?z:4.72+(z-4.72)*next.exit/old.exit);
+      }
+      thief.paint(elapsed);
+    }catch(error){cleanUp(error);}
   }
   function animate(now){
-    if(document.hidden)return;
-    if(previous!==null)elapsed+=Math.min(.075,(now-previous)/1000);
-    previous=now;
-    thief.paint(elapsed);
-    if(elapsed<thief.timing.finish)frame=requestAnimationFrame(animate);
-    else {
-      header.classList.add('chef-gone');
-      header.classList.remove('chef-visit');
-      thief.remove();
-      window.removeEventListener('resize',resize);
-      document.removeEventListener('visibilitychange',wake);
-      // Remain alive overnight in an installed web app, without allowing
-      // another heist today; reserveToday/eligibleToday enforce the cap.
-      armed=false;armedDay=null;launched=false;attachClickCounter();
-    }
+    if(document.hidden||finished)return;
+    try{
+      if(previous!==null)elapsed+=Math.min(.075,(now-previous)/1000);
+      previous=now;
+      thief.paint(elapsed);
+      if(elapsed<thief.timing.finish)frame=requestAnimationFrame(animate);
+      else cleanUp();
+    }catch(error){cleanUp(error);}
   }
   function wake(){
-    cancelAnimationFrame(frame);
-    previous=null;
-    if(!document.hidden)frame=requestAnimationFrame(animate);
+    cancelAnimationFrame(frame);previous=null;
+    if(!document.hidden&&!finished)frame=requestAnimationFrame(animate);
   }
-  header.classList.add('chef-visit');
-  resize();
-  window.addEventListener('resize',resize);
-  document.addEventListener('visibilitychange',wake);
-  wake();
+  try{
+    header.classList.remove('chef-gone');mark.style.opacity='';mark.style.transform='';
+    thief=littleChef(header);
+    header.classList.add('chef-visit');
+    resize();if(finished)return;
+    window.addEventListener('resize',resize);
+    document.addEventListener('visibilitychange',wake);
+    wake();
+  }catch(error){cleanUp(error);}
 }
 function attachClickCounter(){
-  activePointer=completedPointer=null;
+  activePointer=completedPointer=activeTouch=null;
+  if(supportsNativeTouch){
+    document.addEventListener('touchstart',touchStart,clickOptions);
+    document.addEventListener('touchmove',touchMove,clickOptions);
+    document.addEventListener('touchend',touchEnd,clickOptions);
+    document.addEventListener('touchcancel',touchCancel,clickOptions);
+  }
   if(supportsPointer){
     document.addEventListener('pointerdown',pointerDown,clickOptions);
     document.addEventListener('pointermove',pointerMove,clickOptions);
@@ -419,5 +470,50 @@ function attachClickCounter(){
   }
   document.addEventListener('click',countClick,true);
 }
-attachClickCounter();
+function setupDiagnostic(){
+  const version=document.getElementById('heist-version'),panel=document.getElementById('heist-diagnostics'),output=document.getElementById('heist-diagnostic-output');
+  if(!version||!panel||!output)return;
+  let taps=0,last=0;
+  function update(){
+    let progress=null,already=false,storageOK=false,error=null;
+    try{
+      const storage=window.localStorage;
+      const key='manufaktur:heist-diagnostics-probe';storage.setItem(key,'1');storageOK=storage.getItem(key)==='1';storage.removeItem(key);
+      progress=JSON.parse(storage.getItem(HEIST_PROGRESS_KEY)||'null');
+      already=storage.getItem(HEIST_DAY_KEY)===localCalendarDay();
+      error=JSON.parse(storage.getItem(HEIST_ERROR_KEY)||'null');
+    }catch{}
+    const daily=progress?.day===localCalendarDay()?progress:null;
+    const standalone=window.navigator?.standalone||window.matchMedia?.('(display-mode: standalone)').matches;
+    const bar=header?.querySelector('.bar')?.getBoundingClientRect();
+    output.textContent=[
+      'Version: 6.73',
+      'Modus: '+(standalone?'Installierte Web-App':'Browser'),
+      'Speicher: '+(storageOK?'OK':'blockiert'),
+      'Bewegung reduzieren: '+(reduced?.matches?'AN':'AUS'),
+      'Animation unterstützt: '+(animationSupported?'Ja':'Nein'),
+      'Heute: '+(already?'Bereits ausgelöst':'Noch nicht ausgelöst'),
+      'Tageszähler: '+(daily?daily.count+' / '+daily.target:'0 (noch kein Tipp)'),
+      'Seit App-Start: Touch '+observed.touch+', Pointer '+observed.pointer+', Maus '+observed.mouse,
+      'Wartet auf sichtbare Kopfzeile: '+(armed?'Ja':'Nein'),
+      'Kopfzeile: '+(bar?Math.round(bar.top)+' bis '+Math.round(bar.bottom)+' px':'nicht gefunden'),
+      'Letzter Animationsfehler: '+(error?error.message:'keiner')
+    ].join('\n');
+  }
+  version.addEventListener('click',()=>{
+    const now=performance.now();if(now-last>1200)taps=0;last=now;
+    if(++taps<5)return;taps=0;panel.hidden=!panel.hidden;if(!panel.hidden)update();
+  });
+  document.getElementById('heist-diagnostic-refresh')?.addEventListener('click',update);
+  document.getElementById('heist-diagnostic-test')?.addEventListener('click',()=>{
+    if(!animationSupported||launched){update();return;}
+    document.getElementById('global-menu')?.close();
+    window.scrollTo({top:0,behavior:'instant'});
+    if(armed){queueLaunch();return;}
+    removeClickCounter();launched=true;
+    requestAnimationFrame(()=>requestAnimationFrame(()=>launch(true)));
+  });
+}
+setupDiagnostic();
+if(animationSupported&&!reduced?.matches)attachClickCounter();
 })();

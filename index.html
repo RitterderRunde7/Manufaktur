@@ -27,14 +27,14 @@
     document.addEventListener('touchstart', indicatePointer, {capture:true, passive:true});
     document.addEventListener('mousedown', indicatePointer, true);
   </script>
-  <link rel="stylesheet" href="studio.css?v=6.72">
-  <link rel="stylesheet" href="recipe.css?v=6.72">
-  <link rel="stylesheet" href="hat-heist.css?v=6.72">
+  <link rel="stylesheet" href="studio.css?v=6.73">
+  <link rel="stylesheet" href="recipe.css?v=6.73">
+  <link rel="stylesheet" href="hat-heist.css?v=6.73">
   <link rel="preload" href="assets/napoli.webp?v=6.10" as="image" fetchpriority="high">
   <script defer src="studio.js?v=6.39"></script>
-  <script defer src="experience.js?v=6.72"></script>
-  <script defer src="app.js?v=6.72"></script>
-  <script defer src="hat-heist.js?v=6.72"></script>
+  <script defer src="experience.js?v=6.73"></script>
+  <script defer src="app.js?v=6.73"></script>
+  <script defer src="hat-heist.js?v=6.73"></script>
 </head>
 <body>
 <header id="masthead">
@@ -60,6 +60,13 @@
       <button id="timer-new" onclick="closeFlyouts();newTimer()">Timer einstellen</button>
       <button id="theme" onclick="setTheme(document.documentElement.dataset.theme!=='dark')"></button>
     </div>
+    <button id="heist-version" type="button">Version 6.73</button>
+    <section id="heist-diagnostics" hidden aria-label="Lokaler Funktionstest">
+      <strong>Lokaler Funktionstest</strong>
+      <pre id="heist-diagnostic-output"></pre>
+      <button type="button" id="heist-diagnostic-refresh">Aktualisieren</button>
+      <button type="button" id="heist-diagnostic-test">Testanimation starten</button>
+    </section>
   </div>
 </dialog>
 <dialog id="global-find" class="flyout" aria-label="Suche">
