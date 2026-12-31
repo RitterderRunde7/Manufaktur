@@ -517,3 +517,8 @@ img[src="assets/sauerteig-verhaeltnis.webp"] {object-position:25% center}
 .ganache-ratio-chocolate {display:block;flex:0 0 auto;transition:width 440ms cubic-bezier(.22,.75,.19,1),background-color 440ms cubic-bezier(.22,.75,.19,1)}
 .ganache-ratio-cream {flex:1;background:#ffffff}
 @media (prefers-reduced-motion:reduce) {.ganache-ratio-chocolate {transition:none}}
+
+#method .ganache-guide {margin:24px 0 32px}
+#method .ganache-guide img {display:block;width:100%;height:auto}
+#method .ganache-guide figcaption {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,3vw,32px);margin-top:14px;font-size:clamp(15px,2vw,17px);line-height:1.4;text-wrap:pretty;hyphens:auto}
+#method .ganache-guide strong {display:block;margin-bottom:5px;font-weight:650;line-height:1.22;text-wrap:balance}
