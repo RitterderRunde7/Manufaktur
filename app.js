@@ -2456,7 +2456,7 @@ const data=[
         "Mittlere Stufe · dünn einfetten"
       ],
       [
-        "Waffeln ausbacken",
+        "Waffeln backen",
         "2-6min",
         "Richtwert pro Backrunde · bis goldbraun und der Dampf nachlässt"
       ]
@@ -2464,7 +2464,7 @@ const data=[
     "notes": [
       "Weiche Butter mit Zucker, Vanillezucker und Salz cremig rühren. Die Eier einzeln dazugeben. Mehl und Backpulver mischen und abwechselnd mit der Buttermilch kurz unterrühren. Das Mineralwasser kommt zum Schluss rein. Nur noch so lange rühren, bis der Teig gleichmäßig aussieht.",
       "Das Waffeleisen gut vorheizen, die Flächen dünn einfetten und bei mittlerer Stufe anfangen. Gib den Teig in die Mitte und lass etwas Platz am Rand. Beim Zuklappen verteilt er sich von alleine.",
-      "Goldbraun ausbacken. Wenn der Dampf deutlich nachlässt, kannst du vorsichtig reinschauen. Sollen die Waffeln außen knusprig bleiben, leg sie einzeln auf ein Gitter. Auf einem Stapel macht der Dampf sie schnell weich. Bei dickeren Waffeln mit einem Zahnstocher in die dickste Stelle bis zur Mitte stechen: Kein flüssiger Teig darf daran haften."
+      "Goldbraun backen. Wenn der Dampf deutlich nachlässt, kannst du vorsichtig reinschauen. Sollen die Waffeln außen knusprig bleiben, leg sie einzeln auf ein Gitter. Auf einem Stapel macht der Dampf sie schnell weich. Bei dickeren Waffeln mit einem Zahnstocher in die dickste Stelle bis zur Mitte stechen: Kein flüssiger Teig darf daran haften."
     ],
     "pic": "assets/waffeln-buttermilch.webp?v=5.3",
     "alt": "Goldbraune Buttermilchwaffel aus fünf Herzen, leicht mit Puderzucker bestäubt",
@@ -2513,7 +2513,7 @@ const data=[
         "Mittlere Stufe · dünn einfetten"
       ],
       [
-        "Waffeln ausbacken",
+        "Waffeln backen",
         "2-6min",
         "Richtwert pro Backrunde · Banane bräunt schnell, früh prüfen"
       ]
@@ -7788,7 +7788,7 @@ function createBakePlanner() {
   function phases(recipe, entry, plan) {
     const raw = recipeSteps(recipe, entry.settings?.bigaTemp ?? 22, entry.settings?.weight, entry.settings?.cakePan, entry.settings?.calzoneMethod, entry.settings?.briocheVariant, entry.settings?.waffleVariant, entry.settings?.berlinerVariant, ganacheSelected(recipe,entry.settings));
     const result = raw.map(([name, text, note = ''], index) => ({
-      id: String(index), name, note, range: /^(Pfannkuchen ausbacken|Crêpes ausbacken|Waffeln ausbacken|Frittieren)$/.test(name) && /pro (?:Stück|Backrunde|Seite)/i.test(note) ? null : parseDuration(text), oven: /^(Backen|Grillen)$/.test(name)
+      id: String(index), name, note, range: /^(Pfannkuchen ausbacken|Crêpes ausbacken|Waffeln backen|Frittieren)$/.test(name) && /pro (?:Stück|Backrunde|Seite)/i.test(note) ? null : parseDuration(text), oven: /^(Backen|Grillen)$/.test(name)
     })).filter(phase => activeRecipeStep(recipe, Number(phase.id), plan.cold ?? (entry.settings?.rollStockgareCold !== false)));
     const expanded = [];
     result.forEach((phase, index) => {
