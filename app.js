@@ -297,8 +297,8 @@ const data=[
       "W-Wert (Backstärke): 260-280",
       "P/L-Wert (Elastizität): 0,70-0,80"
     ],
-    "pic": "assets/pizza-schnell.webp",
-    "alt": "Dünne Pizza mit Tomatensauce und Käse auf einem runden Holzbrett",
+    "pic": "assets/pizza-schnell-john.jpg",
+    "alt": "Selbstgemachte Pizza mit Salami, roten Zwiebeln und goldbraunem Rand auf einem weißen Teller",
     "hint": "220g = ~ Ø 26cm (Normal)\n300g = ~ Ø 33cm (Groß)",
     "hyd": "Original Rezept",
     "oilCfg": [
