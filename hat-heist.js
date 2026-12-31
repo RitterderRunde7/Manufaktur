@@ -194,17 +194,20 @@ function littleChef(header){
   return m;
  }}
 }
-// Production: one randomly selected tap milestone per local day, at most one successful heist.
+// Production: independent chance per contact with increasing odds and a hard daily limit of 200 contacts.
 const header=document.getElementById('masthead');
 const animationSupported=!!(header?.querySelector('#recipe-sound-toggle .chef-mark')&&window.Path2D);
-const HEIST_MIN_TAPS=40,HEIST_MAX_TAPS=120;
+const HEIST_MAX_CONTACTS=200;
+function heistChance(count){
+  if(count>=HEIST_MAX_CONTACTS)return 1;
+  return .005+.025*Math.max(0,count-100)/99;
+}
 const HEIST_PROGRESS_KEY='manufaktur:chef-heist-daily-progress';
 const HEIST_ERROR_KEY='manufaktur:chef-heist-last-error';
 const HEIST_DAY_KEY='manufaktur:chef-heist-last-local-day';
 const HEIST_LOCK='manufaktur:chef-heist-daily-reservation';
-const MAX_TAP_MOVEMENT=10;
 const reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)');
-let activePointer=null,completedPointer=null,activeTouch=null,lastNativeTouchAt=-Infinity,armed=false,armedDay=null,launched=false,claiming=false,pendingFrame=0,dialogObserver=null;
+let lastNativeTouchAt=-Infinity,armed=false,armedDay=null,launched=false,claiming=false,pendingFrame=0,dialogObserver=null;
 const supportsPointer='PointerEvent' in window;
 const supportsNativeTouch='ontouchstart' in window||(window.navigator?.maxTouchPoints||0)>0;
 const observed={touch:0,pointer:0,mouse:0};
@@ -220,19 +223,20 @@ function eligibleToday(){
   catch {return false;} // A denied storage area cannot guarantee the daily cap.
 }
 function countTowardHeist(){
-  // Choose the daily milestone once. Persist every genuine tap, including
-  // across Home Screen web-app suspends and reloads. Keep yesterday separate.
+  // Persist the running contact count and a successful roll. A winning
+  // contact while the header is hidden remains pending even after a reload.
   try{
     const storage=window.localStorage,day=localCalendarDay();
     if(storage.getItem(HEIST_DAY_KEY)===day)return false;
     let progress;
     try{progress=JSON.parse(storage.getItem(HEIST_PROGRESS_KEY)||'null');}catch{}
-    if(!progress||progress.day!==day||!Number.isInteger(progress.target)||progress.target<HEIST_MIN_TAPS||progress.target>HEIST_MAX_TAPS||!Number.isInteger(progress.count)||progress.count<0){
-      progress={day,target:HEIST_MIN_TAPS+Math.floor(Math.random()*(HEIST_MAX_TAPS-HEIST_MIN_TAPS+1)),count:0};
-    }
-    progress.count=Math.min(progress.target,progress.count+1);
+    if(!progress||progress.day!==day||!Number.isInteger(progress.count)||progress.count<0)progress={day,count:0,won:false};
+    // Migrate the previous 40–120 milestone counter without discarding today's contacts.
+    const won=progress.won===true;
+    const count=Math.min(HEIST_MAX_CONTACTS,progress.count+1);
+    progress={day,count,won:won||count>=HEIST_MAX_CONTACTS||Math.random()<heistChance(count)};
     storage.setItem(HEIST_PROGRESS_KEY,JSON.stringify(progress));
-    return progress.count>=progress.target;
+    return progress.won;
   }catch{return false;}
 }
 function reserveToday(){
@@ -247,74 +251,33 @@ function reserveToday(){
 }
 
 function isDiagnosticTarget(e){return !!e.target?.closest?.('#heist-version,#heist-diagnostics');}
-function touchListItem(list,id){return Array.from(list||[]).find(t=>t.identifier===id);}
 function touchStart(e){
-  if(!e.isTrusted||isDiagnosticTarget(e)||e.touches.length!==1){activeTouch=null;return;}
-  const t=e.touches[0];activePointer=completedPointer=null;lastNativeTouchAt=performance.now();
-  activeTouch={id:t.identifier,x:t.clientX,y:t.clientY,at:performance.now(),dragged:false};
+  if(!e.isTrusted||isDiagnosticTarget(e))return;
+  lastNativeTouchAt=performance.now();
+  // Each new finger contact counts once at touchstart, even if a swipe
+  // or scroll follows. Movement or release never generate extra chances.
+  const contacts=e.changedTouches?.length||1;
+  for(let n=0;n<contacts&&!armed&&!launched;n++)recordTap('touch');
 }
-function touchMove(e){
-  if(!activeTouch)return;
-  const t=touchListItem(e.touches,activeTouch.id);
-  if(!t||e.touches.length!==1||Math.hypot(t.clientX-activeTouch.x,t.clientY-activeTouch.y)>MAX_TAP_MOVEMENT)activeTouch.dragged=true;
-}
-function touchEnd(e){
-  if(!activeTouch)return;
-  const g=activeTouch;activeTouch=null;
-  const t=touchListItem(e.changedTouches,g.id);lastNativeTouchAt=performance.now();
-  if(e.isTrusted&&t&&!g.dragged&&e.touches.length===0&&Math.hypot(t.clientX-g.x,t.clientY-g.y)<=MAX_TAP_MOVEMENT&&performance.now()-g.at<750)recordTap('touch');
-}
-function touchCancel(){activeTouch=null;lastNativeTouchAt=performance.now();}
+function touchFinished(){lastNativeTouchAt=performance.now();}
 function pointerDown(e){
   if(!e.isTrusted||isDiagnosticTarget(e)||(supportsNativeTouch&&e.pointerType==='touch'))return;
-  completedPointer=null;
-  if(e.isPrimary===false || e.button!==0){
-    if(activePointer)activePointer.dragged=true;
-    return;
-  }
-  activePointer={id:e.pointerId,x:e.clientX,y:e.clientY,type:e.pointerType,at:performance.now(),dragged:false};
+  // Actual mouse presses and pointer-only touch/pen input, not synthetic clicks.
+  if(e.pointerType==='mouse'&&e.button!==0)return;
+  if(e.pointerType==='mouse'&&e.sourceCapabilities?.firesTouchEvents)return;
+  recordTap(e.pointerType==='mouse'?'mouse':'pointer');
 }
-function pointerMove(e){
-  if(activePointer?.id!==e.pointerId)return;
-  if(Math.hypot(e.clientX-activePointer.x,e.clientY-activePointer.y)>MAX_TAP_MOVEMENT)activePointer.dragged=true;
-}
-function pointerUp(e){
-  if(activePointer?.id!==e.pointerId)return;
-  pointerMove(e);
-  const pointer=activePointer;
-  activePointer=null;
-  const valid=!pointer.dragged&&e.isTrusted;
-  // iOS does not reliably dispatch click on every non-interactive element.
-  // Count a completed, stationary touch directly, never its compatibility click.
-  if(pointer.type==='touch'||pointer.type==='pen'){
-    completedPointer=null;
-    if(valid&&performance.now()-pointer.at<750)recordTap('pointer');
-  }else completedPointer={valid,at:performance.now()};
-}
-function pointerCancel(e){
-  if(activePointer?.id===e.pointerId)activePointer=null;
-  completedPointer=null;
+function fallbackMouseDown(e){
+  if(!e.isTrusted||e.button!==0||isDiagnosticTarget(e)||e.sourceCapabilities?.firesTouchEvents)return;
+  if(supportsNativeTouch&&performance.now()-lastNativeTouchAt<800)return;
+  recordTap('mouse');
 }
 function removeClickCounter(){
   document.removeEventListener('pointerdown',pointerDown,true);
-  document.removeEventListener('pointermove',pointerMove,true);
-  document.removeEventListener('pointerup',pointerUp,true);
-  document.removeEventListener('pointercancel',pointerCancel,true);
-  document.removeEventListener('click',countClick,true);
+  document.removeEventListener('mousedown',fallbackMouseDown,true);
   document.removeEventListener('touchstart',touchStart,true);
-  document.removeEventListener('touchmove',touchMove,true);
-  document.removeEventListener('touchend',touchEnd,true);
-  document.removeEventListener('touchcancel',touchCancel,true);
-}
-function countClick(e){
-  if(armed||launched||reduced?.matches||!e.isTrusted||e.button!==0||e.detail===0||isDiagnosticTarget(e))return;
-  if(!supportsPointer&&supportsNativeTouch&&performance.now()-lastNativeTouchAt<800)return;
-  // Native swipe gestures usually emit no click. This also rejects any
-  // click that a pointer drag generated when released (e.g. carousel).
-  const valid=!supportsPointer || (completedPointer?.valid&&performance.now()-completedPointer.at<1000);
-  completedPointer=null;
-  if(!valid)return;
-  recordTap('mouse');
+  document.removeEventListener('touchend',touchFinished,true);
+  document.removeEventListener('touchcancel',touchFinished,true);
 }
 function recordTap(source){
   observed[source]=(observed[source]||0)+1;
@@ -328,7 +291,6 @@ function recordTap(source){
   if(!countTowardHeist())return;
   armed=true;armedDay=localCalendarDay();
   removeClickCounter();
-  // Let the lucky click finish its own navigation or dialog action first.
   // If the header is off-screen/covered, play once as soon as it is visible.
   window.addEventListener('scroll',queueLaunch,{capture:true,passive:true});
   window.addEventListener('resize',queueLaunch,{passive:true});
@@ -432,6 +394,9 @@ function launch(testOnly=false){
   }
   function animate(now){
     if(document.hidden||finished)return;
+    // Never spend the animation while navigation or a modal hides the
+    // mascot. Resume from the same frame when the navigation row reappears.
+    if(!testOnly&&!readyToLaunch()){previous=null;frame=requestAnimationFrame(animate);return;}
     try{
       if(previous!==null)elapsed+=Math.min(.075,(now-previous)/1000);
       previous=now;
@@ -455,20 +420,13 @@ function launch(testOnly=false){
   }catch(error){cleanUp(error);}
 }
 function attachClickCounter(){
-  activePointer=completedPointer=activeTouch=null;
   if(supportsNativeTouch){
     document.addEventListener('touchstart',touchStart,clickOptions);
-    document.addEventListener('touchmove',touchMove,clickOptions);
-    document.addEventListener('touchend',touchEnd,clickOptions);
-    document.addEventListener('touchcancel',touchCancel,clickOptions);
+    document.addEventListener('touchend',touchFinished,clickOptions);
+    document.addEventListener('touchcancel',touchFinished,clickOptions);
   }
-  if(supportsPointer){
-    document.addEventListener('pointerdown',pointerDown,clickOptions);
-    document.addEventListener('pointermove',pointerMove,clickOptions);
-    document.addEventListener('pointerup',pointerUp,clickOptions);
-    document.addEventListener('pointercancel',pointerCancel,clickOptions);
-  }
-  document.addEventListener('click',countClick,true);
+  if(supportsPointer)document.addEventListener('pointerdown',pointerDown,clickOptions);
+  else document.addEventListener('mousedown',fallbackMouseDown,clickOptions);
 }
 function setupDiagnostic(){
   const version=document.getElementById('heist-version'),panel=document.getElementById('heist-diagnostics'),output=document.getElementById('heist-diagnostic-output');
@@ -487,13 +445,15 @@ function setupDiagnostic(){
     const standalone=window.navigator?.standalone||window.matchMedia?.('(display-mode: standalone)').matches;
     const bar=header?.querySelector('.bar')?.getBoundingClientRect();
     output.textContent=[
-      'Version: 6.73',
+      'Version: 6.74',
       'Modus: '+(standalone?'Installierte Web-App':'Browser'),
       'Speicher: '+(storageOK?'OK':'blockiert'),
       'Bewegung reduzieren: '+(reduced?.matches?'AN':'AUS'),
       'Animation unterstützt: '+(animationSupported?'Ja':'Nein'),
       'Heute: '+(already?'Bereits ausgelöst':'Noch nicht ausgelöst'),
-      'Tageszähler: '+(daily?daily.count+' / '+daily.target:'0 (noch kein Tipp)'),
+      'Tageszähler: '+(daily?daily.count+' / '+HEIST_MAX_CONTACTS:'0 / '+HEIST_MAX_CONTACTS),
+      'Chance nächste Aktion: '+(heistChance(Math.min(HEIST_MAX_CONTACTS,(daily?.count||0)+1))*100).toFixed(2)+' %',
+      'Zufall bereits getroffen: '+(daily?.won?'Ja':'Nein'),
       'Seit App-Start: Touch '+observed.touch+', Pointer '+observed.pointer+', Maus '+observed.mouse,
       'Wartet auf sichtbare Kopfzeile: '+(armed?'Ja':'Nein'),
       'Kopfzeile: '+(bar?Math.round(bar.top)+' bis '+Math.round(bar.bottom)+' px':'nicht gefunden'),
