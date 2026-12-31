@@ -311,7 +311,7 @@ function matchingRecipes(term,category='Alle') {
   const needle=foldSearch(term);
   return recipeTilesInOrder().filter(({d})=>
     (category==='Alle' ? (needle || d.ing.length) : d.cat===category)
-      && foldSearch(d.name+' '+d.cat+(d.waffleVariants?' Waffeln mit Bananen':d.berlinerVariants?' Berliner Ofen Traditionell frittiert':'')).includes(needle));
+      && foldSearch(d.name+' '+d.cat+(d.waffleVariants?' Waffeln mit Bananen':d.berlinerVariants?' Berliner Ofen Gebacken Traditionell frittiert':'')).includes(needle));
 }
 function showSuggestions(term) {
   const list=document.querySelector('#suggestions');

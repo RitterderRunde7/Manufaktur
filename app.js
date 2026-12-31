@@ -5117,7 +5117,7 @@ function savedSummary(recipe, settings, format = value => value.toLocaleString('
     details.push(settings.oilChoice === 'Ja' ? 'mit Öl' : 'ohne Öl');
   }
   if (recipe.filling) details.push(recipeFilling(settings.filling).label);
-  if (recipe.berlinerVariants) details.push(settings.berlinerVariant === 'oven' ? 'Ofen' : 'Traditionell');
+  if (recipe.berlinerVariants) details.push(settings.berlinerVariant === 'oven' ? 'Gebacken' : 'Traditionell');
   if (recipe.waffleVariants) details.push(settings.waffleVariant === 'banana' ? 'Bananen' : 'Buttermilch');
   if (recipe.briocheVariants) details.push(settings.briocheVariant === 'vegan' ? 'Vegan' : 'Traditionell');
   if (recipe.calzone) details.push(calzonePreparation(settings.calzoneMethod).label);
@@ -5283,7 +5283,7 @@ let berlinerVariant = 'traditional';
 function berlinerControls() {
   return `<label>Variante<select class="yeast-select" onchange="setBerlinerVariant(this.value)">
     <option value="traditional" ${berlinerVariant==='traditional'?'selected':''}>Traditionell</option>
-    <option value="oven" ${berlinerVariant==='oven'?'selected':''}>Ofen</option>
+    <option value="oven" ${berlinerVariant==='oven'?'selected':''}>Gebacken</option>
   </select></label>`;
 }
 function setBerlinerVariant(value) {
