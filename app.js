@@ -5406,6 +5406,7 @@ function briocheControls() {
 function setBriocheVariant(value) {
   if (!data[idx]?.briocheVariants || !['traditional','vegan'].includes(value) || value === briocheVariant) return;
   briocheVariant = value;
+  updateBriochePhoto();
   const matchingSaved = openSavedEntry && (openSavedEntry.settings?.briocheVariant ?? 'traditional') === value;
   checks = new Set(matchingSaved && Array.isArray(openSavedEntry.checks) ? openSavedEntry.checks : []);
   document.querySelectorAll('[data-brioche-variant]').forEach(button => {
@@ -6333,23 +6334,33 @@ function ganachePreparation(recipe) {
     <h3>So erkennst du den Unterschied</h3>`;
 }
 
+// Explicit recipe/phase assignments: recommendations, not instructions for hand-only steps.
+const mixerNoteTools = {"Pizza Neapolitanisch (24-72h)":{"0":["hook"],"5":["hook"]},"Pizza (3h45m)":{"0":["hook"]},"Pizza Biga (24h)":{"9":["hook"]},"Sauerteigbrot (12-20h)":{"0":["hook"],"14":["hook"]},"Sauerteigbrot (15h)":{"0":["hook"],"15":["hook"]},"Brot (12h)":{"0":["hook"]},"Vollkornbrot (50%) (12h)":{"0":["hook"]},"Grillbrote (16h)":{"1":["hook"]},"Paninis (Mini-Brötchen 3h)":{"1":["hook"],"3":["hook"]},"Brötchen (2h)":{"0":["hook"]},"Brötchen (9h & 16h)":{"1":["hook"]},"Brötchen (12h)":{"0":["hook"]},"Rosinenbrötchen (2h)":{"1":["hook"]},"Brioche Burger Buns (3h)":{"0":["hook"]},"Calzone":{"0":["hook"]},"Berliner Ofen - 2h30m":{"2":["hook"]},"Berliner Pfannkuchen (3h45m)":{"1":["hook"]},"Muffins":{"0":["flex","whisk"]},"Pfannkuchen - Mama‘s Art":{"0":["whisk"]},"Crêpe - franz. Pfannkuchen":{"0":["whisk"]},"Waffeln mit Buttermilch":{"0":["flex"]},"Waffeln mit Bananen":{"0":["flex","whisk"]},"Russischer Zupfkuchen":{"0":["flex"],"2":["flex"]},"Mandarinen-Käsekuchen":{"0":["flex"],"3":["flex"]},"Käsekuchen - Mama‘s Art":{"2":["flex"]},"Erdbeerkuchen mit klarem Tortenguss":{"0":["whisk"]},"Marmorkuchen mit Schokoglasur":{"0":["flex"]},"Saftiger Schokokuchen mit Glasur":{"1":["whisk","flex"]},"Bienenstich mit Vanillecreme":{"0":["hook"],"2":["whisk"]},"Saftiger Zitronenkuchen mit Zitronenguss":{"1":["flex"]}};
+const mixerStepTools = {"Pizza Neapolitanisch (24-72h)":{"Kneten":["hook"]},"Pizza (3h45m)":{"Kneten":["hook"]},"Pizza Biga (24h)":{"Kneten":["hook"]},"Sauerteigbrot (12-20h)":{"Kneten":["hook"]},"Sauerteigbrot (15h)":{"Kneten":["hook"]},"Brot (12h)":{"Kneten":["hook"]},"Vollkornbrot (50%) (12h)":{"Kneten":["hook"]},"Grillbrote (16h)":{"Kneten":["hook"]},"Paninis (Mini-Brötchen 3h)":{"Kneten":["hook"]},"Brötchen (2h)":{"Kneten":["hook"]},"Brötchen (9h & 16h)":{"Kneten":["hook"]},"Brötchen (12h)":{"Kneten":["hook"]},"Rosinenbrötchen (2h)":{"Kneten":["hook"]},"Brioche Burger Buns (3h)":{"Kneten":["hook"]},"Calzone":{"Kneten":["hook"]},"Berliner Ofen - 2h30m":{"Teig vorbereiten und kneten":["hook"]},"Berliner Pfannkuchen (3h45m)":{"Hauptteig kneten":["hook"]},"Muffins":{"Teig verrühren":["flex","whisk"]},"Russischer Zupfkuchen":{"Mürbeteig kneten":["flex"],"Füllung rühren und Teig zupfen":["flex"]},"Mandarinen-Käsekuchen":{"Mürbeteig kneten":["flex"],"Füllung rühren und Mandarinen auflegen":["flex"]},"Käsekuchen - Mama‘s Art":{"Form vorbereiten und Füllung rühren":["flex"]},"Erdbeerkuchen mit klarem Tortenguss":{"Biskuit aufschlagen":["whisk"]},"Marmorkuchen mit Schokoglasur":{"Rührteig herstellen":["flex"]},"Saftiger Schokokuchen mit Glasur":{"Teig anrühren":["whisk","flex"]},"Bienenstich mit Vanillecreme":{"Hefeteig kneten":["hook"],"Aufschneiden und mit Vanillecreme füllen":["whisk"]},"Saftiger Zitronenkuchen mit Zitronenguss":{"Rührteig herstellen":["flex"]}};
+const mixerIconData = {"hook":{"label":"Knethaken","svg":"<ellipse cx=\"200\" cy=\"27\" rx=\"36\" ry=\"9\"/>\n  <path d=\"M196 36v13q0 7 7 7h9q7 0 7-7\"/>\n  <path d=\"M164 27v53c0 12 72 12 72 0V27\"/>\n  <path d=\"M164 69C109 72 71 81 71 93c0 15 58 26 129 26s129-11 129-26c0-12-38-21-93-24\"/>\n  <path d=\"M166 118C179 125 181 140 164 147L109 170C77 183 67 210 77 243C94 301 154 357 215 376C248 386 267 368 284 349L308 322Q312 317 307 313L302 309Q297 305 292 310L261 340C249 351 239 355 221 348C171 327 123 278 111 233C106 215 111 206 130 199L198 175C229 164 212 130 235 118Z\"/>"},"flex":{"label":"Flexi-Rührer","svg":"<ellipse cx=\"200\" cy=\"27\" rx=\"36\" ry=\"9\"/>\n  <path d=\"M196 36v13q0 7 7 7h9q7 0 7-7\"/>\n  <path d=\"M164 27v48C164 97 151 103 131 107L76 117C45 123 33 143 39 175C54 257 104 333 173 374Q187 382 201 377\"/>\n  <path d=\"M236 27v48C236 97 249 103 269 107L313 115\"/>\n  <path d=\"M154 126L83 139C64 142 58 152 62 173C71 217 90 258 115 289Q120 295 127 290L161 264C182 248 186 231 184 205L179 146Q177 122 154 126Z\"/>\n  <path d=\"M310 137L246 126Q223 122 221 146L213 222C209 251 202 262 178 279L140 306Q134 310 140 316C153 332 170 345 185 353L189 352\"/>\n  <path d=\"M314 108Q315 103 321 104L354 110Q366 112 365 125C358 222 298 326 215 377Q207 382 201 377L187 360Q184 356 189 352C258 308 309 223 318 146L309 144Z\"/>"},"whisk":{"label":"Schneebesen","svg":"<ellipse cx=\"200\" cy=\"27\" rx=\"36\" ry=\"9\"/>\n  <path d=\"M196 36v13q0 7 7 7h9q7 0 7-7\"/>\n  <path d=\"M164 27v43c0 13 72 13 72 0V27\"/>\n  <path d=\"M164 70Q150 79 141 93C133 106 166 112 200 112S267 106 259 93Q250 79 236 70Z\"/>\n  <path d=\"M150 106C117 140 57 167 57 221C57 281 155 382 200 382S343 281 343 221C343 167 283 140 250 106\"/>\n  <path d=\"M166 110C142 140 99 170 99 224C99 282 163 360 200 360S301 282 301 224C301 170 258 140 234 110\"/>\n  <path d=\"M183 112C170 147 149 176 149 225C149 282 174 371 200 371S251 282 251 225C251 176 230 147 217 112M200 112V382\"/>"}};
+function mixerToolMarkup(keys) {
+  if (!keys?.length) return '';
+  return '<span class="mixer-tools">'+keys.map(key=>{const tool=mixerIconData[key];return '<span class="mixer-tool" role="img" aria-label="'+esc(tool.label)+'" title="'+esc(tool.label)+'"><svg viewBox="0 12 400 380" fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+tool.svg+'</svg></span>';}).join('')+'</span>';
+}
+function mixerNoteMarkup(recipe,index) {return mixerToolMarkup(mixerNoteTools[recipe.name]?.[index]);}
+function mixerStepMarkup(recipe,name) {return mixerToolMarkup(mixerStepTools[recipe.name]?.[name]);}
 function recipeNotesMarkup(recipe) {
   if (recipe.ganache) return ganachePreparation(recipe);
   if (isMuffin(recipe)) {
     const fill=muffinPan==='paper'?'Papierförmchen in ein Muffinblech stellen. Pro Förmchen etwa 60 g Teig einfüllen (ca. zwei Drittel).':muffinPan==='coox'?'Die Coox-Mulden ausklappen. Pro Mulde etwa 75 g Teig einfüllen (ca. zwei Drittel).':`Pro Förmchen etwa ${fmt(weight)} g Teig einfüllen. Die Form sollte zu etwa zwei Dritteln gefüllt sein.`;
-    return recipe.notes.map((note,index)=>`<p class="note">${esc(index===1?fill:note)}</p>`).join('');
+    return recipe.notes.map((note,index)=>`<p class="note">${mixerNoteMarkup(recipe,index)}${esc(index===1?fill:note)}</p>`).join('');
   }
   if (recipe.waffleVariants) recipe=waffleVariantData(recipe,waffleVariant);
   if (recipe.iphoneGuide) return iphoneGuideMarkup(recipe.iphoneGuide);
   if (recipe.briocheVariants) {
     const variant = briocheVariantData(recipe,briocheVariant);
     const headings = ['Teig','Stockgare','Formen','Stückgare','Glanz & Sesam','Backen','Passend für 150-g-Pattys'];
-    return variant.notes.map((note,index) => `<h3>${esc(headings[index])}</h3><p class="note">${esc(note)}</p>${index===2?briocheFormGuideMarkup():''}`).join('');
+    return variant.notes.map((note,index) => `<h3>${esc(headings[index])}</h3><p class="note">${mixerNoteMarkup(recipe,index)}${esc(note)}</p>${index===2?briocheFormGuideMarkup():''}`).join('');
   }
   return recipe.notes.map((note, index) => {
     if (recipe.filling && index === 0 && recipeFilling(filling) !== recipeFillings.raisins) return '';
     if (recipe.filling && index === 1) {
-      return `<p class="note">Nach dem Kneten die ${esc(recipeFilling(filling).label)} von Hand in den Teig einarbeiten.</p>`;
+      return `<p class="note">${mixerNoteMarkup(recipe,index)}Den Teig mit dem Knethaken kneten. Anschließend die ${esc(recipeFilling(filling).label)} von Hand in den Teig einarbeiten.</p>`;
     }
     if (hasRollStockgareChoice(recipe)) {
       if (index === 0) return '';
@@ -6363,10 +6374,11 @@ function recipeNotesMarkup(recipe) {
       return `<h3>${pestoMethodLabels[pestoMethod]}</h3><p class="note">${esc(method.note)}</p>
         <img class="recipe-note-photo" src="${esc(method.photo.src)}" alt="${esc(method.photo.alt)}" loading="lazy">`;
     }
+    if (index===0 && /^Sauerteigbrot /.test(recipe.name)) note = 'Den Hauptteig 15 Minuten mit dem Knethaken kneten. ' + note;
     const heading = recipe.noteHeadings?.[index];
     const stepPhoto = recipe.stepPhotos?.[index];
     const photo = recipe.noteImages?.[index];
-    if (!photo) return `${heading ? `<h3>${esc(heading)}</h3>` : ''}<p class="note">${esc(note)}</p>${stepPhoto ? `<img class="recipe-note-photo" src="${esc(stepPhoto.src)}" alt="${esc(stepPhoto.alt)}" loading="lazy"${recipe.tzatziki ? ' width="720"' : ''}>` : ''}`;
+    if (!photo) return `${heading ? `<h3>${esc(heading)}</h3>` : ''}<p class="note">${mixerNoteMarkup(recipe,index)}${esc(note)}</p>${stepPhoto ? `<img class="recipe-note-photo" src="${esc(stepPhoto.src)}" alt="${esc(stepPhoto.alt)}" loading="lazy"${recipe.tzatziki ? ' width="720"' : ''}>` : ''}`;
     return `<h3>${esc(note.trim())}</h3>
       <img class="recipe-note-photo" src="${esc(photo.src)}" alt="${esc(photo.alt)}" loading="lazy">`;
   }).join('');
@@ -6453,7 +6465,7 @@ app.addEventListener('click', event => {
 function recipeStepMarkup(recipe) {
   return recipeSteps(recipe,bigaTemp,weight,cakePan,calzoneMethod,briocheVariant).map(([name,duration,note],i) => {
     if (!activeRecipeStep(recipe, i)) return '';
-    return phaseMarkup(name,duration,note,i);
+    return phaseMarkup(name,duration,note,i,mixerStepMarkup(recipe,name));
   }).join('');
 }
 function render(){
@@ -8018,7 +8030,7 @@ function createBakePlanner() {
         <div class="bake-event-card" data-bake-check-card>
           <span>
             <strong class="bake-recipe-name">${esc(recipeLabel)}</strong>
-            <span class="bake-event-step">${bakingHelpMarkup(bakingStepLabel(row.name))}</span>
+            <span class="bake-event-step">${bakingHelpMarkup(bakingStepLabel(row.name))}${mixerStepMarkup(savedRecipePresentation(recipe,entry.settings),row.name)}</span>
             <small>${esc(duration)}${row.note ? ` · ${bakingHelpMarkup(row.note.trim(), row.name)}` : ''}</small>
             <small>${esc(savedSummary(recipe,entry.settings))}</small>
           </span>

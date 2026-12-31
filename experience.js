@@ -550,7 +550,7 @@ function coverMarkup(d,readOnly){
         <h1 tabindex="-1">${title}</h1>${line?`<p>${esc(line)}</p>`:''}
       </div>
       <button class="hero-art" aria-label="Originalfoto vergrößern" onclick="showOriginal()">
-        <img src="${photo.pic}" fetchpriority="high" alt="${esc(photo.alt||d.name)}">
+        <img src="${photo.pic}" fetchpriority="high" alt="${esc(photo.alt||d.name)}">${recipePhotoNotice(photo)}
       </button>
     </div>
     <div class="dock-origin"></div>
@@ -588,11 +588,22 @@ function closeChapters(){app.querySelector('.disclose')?.setAttribute('aria-expa
 document.addEventListener('click',e=>{if(!e.target.closest('.sections'))closeChapters()});
 // A saved baked Calzone only changes its own detail view, never the catalogue.
 function recipePhoto(d){
+  if(d.briocheVariants && briocheVariant==='vegan') return {...d,pic:'assets/brioche-vegan-john.jpg',alt:'Veganes Brioche-Bun, mit blauer Lebensmittelfarbe eingefärbt und mit Sesam bestreut',colorNotice:'Mit blauer Lebensmittelfarbe eingefärbt'};
   if (d.berlinerVariants) return berlinerVariantData(d,berlinerVariant);
   if (d.waffleVariants) return waffleVariantData(d,waffleVariant);
   return d.calzone && calzoneMethod==='baked'
     ? {pic:'assets/calzone-gebacken-john.jpg',alt:'Gebackene Calzone mit Tomatensauce, Käse, Salami und roten Zwiebeln auf einem Teller'}
     : d;
+}
+function recipePhotoNotice(photo){return photo.colorNotice?`<span class="recipe-photo-notice">${esc(photo.colorNotice)}</span>`:'';}
+function updateBriochePhoto(){
+  const photo=recipePhoto(data[idx]);
+  app.querySelectorAll('.hero-art,.side-photo').forEach(button=>{
+    const img=button.querySelector('img');
+    if(img){img.src=photo.pic;img.alt=photo.alt;}
+    button.querySelector('.recipe-photo-notice')?.remove();
+    if(photo.colorNotice)button.insertAdjacentHTML('beforeend',recipePhotoNotice(photo));
+  });
 }
 function showOriginal(){
   const item=recipePhoto(data[idx]);
@@ -604,7 +615,7 @@ function workStart(d,readOnly){
   return `<div id="work" class="frame" tabindex="-1">
     <div class="work-art">
       <button class="side-photo editorial" onclick="showOriginal()" aria-label="Originalfoto ansehen">
-        <img src="${photo.pic}" loading="lazy" alt="${esc(photo.alt||d.name)}"><span class="zoom">${ico('Zoom')}</span>
+        <img src="${photo.pic}" loading="lazy" alt="${esc(photo.alt||d.name)}">${recipePhotoNotice(photo)}<span class="zoom">${ico('Zoom')}</span>
       </button>
       <h2>${esc(titleParts(d.waffleVariants ? photo : d).title)}</h2><p data-live="summary"></p>
     </div>
@@ -1031,13 +1042,13 @@ function updateGathered(){
 }
 
 
-function phaseMarkup(name,duration,note,i){
+function phaseMarkup(name,duration,note,i,tools=''){
   const done=checks.has(i);
   return `<article class="step" data-step="${i}">
     <div class="phase-top"><span class="phase-number"></span>
       <label class="phase-done"><input type="checkbox" ${done?'checked':''} onchange="toggle(${i},this.checked)" aria-label="${esc(bakingStepLabel(name))}"><span>Erledigt</span></label>
     </div>
-    <div class="recipe-step-copy"><h3>${bakingHelpMarkup(bakingStepLabel(name))}</h3>
+    <div class="recipe-step-copy"><h3>${bakingHelpMarkup(bakingStepLabel(name))}${tools}</h3>
       ${duration?`<strong class="phase-duration">${esc(duration.replace(/(\d)(min|h|std)/gi,'$1 $2'))}</strong>`:''}
       ${note?`<p>${bakingHelpMarkup(note,name)}</p>`:''}</div>
     ${duration?`<button class="step-timer pill" onclick="startFrom('${esc(duration)}')">${ico('Timer')} Timer</button>`:''}
