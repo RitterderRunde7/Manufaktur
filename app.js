@@ -6625,6 +6625,250 @@ function muffinFillDiagram() {
   const src=filling==='sweets'?'assets/muffin-fuellhoehe-astra.webp':'assets/muffin-fuellhoehe-schoko-astra.webp';
   return `<figure class="muffin-fill-guide"><img src="${src}" width="1200" height="417" loading="lazy" alt="Muffin-Papierförmchen mit Teig bis zur blauen Zwei-Drittel-Markierung; oberes Drittel zum Aufgehen frei lassen"></figure>`;
 }
+const cakeGuideStepPhotos = {
+  "Russischer Zupfkuchen": {
+    "1": [
+      {
+        "src": "assets/kuchenguide-02-zupf-form.webp",
+        "alt": "Eine Hälfte des Kakaoteigs für den Boden, ein Viertel für den zwei Zentimeter hohen Rand und ein Viertel für die Zupfen verwenden."
+      }
+    ],
+    "2": [
+      {
+        "src": "assets/kuchenguide-03-zupf-fuellung.webp",
+        "alt": "Lauwarme Butter in die Quarkmasse einrühren, Füllung auf den Kakaoboden geben und glatt streichen."
+      },
+      null
+    ],
+    "3": [
+      {
+        "src": "assets/kuchenguide-30-kaesekuchen-kerntemperatur.webp",
+        "alt": "Bei allen drei Käsekuchen mit dem Einstichthermometer mittig in der Quarkfüllung 82 bis 85 Grad Celsius messen."
+      },
+      null
+    ]
+  },
+  "Erdbeerkuchen mit klarem Tortenguss": {
+    "0": [
+      {
+        "src": "assets/kuchenguide-04-biskuit-band.webp",
+        "alt": "Aufgeschlagene Eimasse läuft als dickes Band vom Schneebesen; Backpapier nur am Springformboden."
+      },
+      null
+    ],
+    "1": [
+      {
+        "src": "assets/kuchenguide-05-kuchen-garprobe.webp",
+        "alt": "Thermometer in die Kuchenmitte und Zahnstocher bis zur halben Höhe einstechen, ohne die Form zu berühren."
+      },
+      {
+        "src": "assets/schokokuchen-schritt-2-astra.webp",
+        "alt": "Nasser Teig am Stäbchen braucht mehr Backzeit; feuchte Krümel oder ein sauberes Stäbchen zeigen den Garpunkt."
+      }
+    ],
+    "2": [
+      {
+        "src": "assets/kuchenguide-06-pudding-kochen.webp",
+        "alt": "Puddingpulver kalt anrühren, in heiße Milch einrühren und aufkochen."
+      },
+      {
+        "src": "assets/kuchenguide-07-erdbeer-pudding-auftragen.webp",
+        "alt": "Warmen Pudding auf den ausgekühlten Biskuit geben, glatt streichen und anziehen lassen."
+      }
+    ],
+    "3": [
+      {
+        "src": "assets/kuchenguide-08-erdbeer-belegen-guss.webp",
+        "alt": "Erdbeerhälften dicht auf den Pudding setzen und klaren Guss löffelweise von innen nach außen verteilen."
+      },
+      null
+    ],
+    "4": [
+      {
+        "src": "assets/kuchenguide-09-erdbeer-anschneiden.webp",
+        "alt": "Fest gewordenen Guss zuerst einschneiden, danach bis zum Biskuit schneiden."
+      }
+    ]
+  },
+  "Mandarinen-Käsekuchen": {
+    "1": [
+      {
+        "src": "assets/kuchenguide-11-mandarinen-vorbereiten.webp",
+        "alt": "Mandarinen abtropfen lassen, Saft auffangen und Füllung und Belag getrennt vorbereiten."
+      }
+    ],
+    "2": [
+      {
+        "src": "assets/kuchenguide-12-mandarinen-teigform.webp",
+        "alt": "Zwei Drittel des Teigs als Boden andrücken, vier Zentimeter hohen Rand formen und Boden einstechen."
+      }
+    ],
+    "3": [
+      {
+        "src": "assets/kuchenguide-13-mandarinen-fuellung.webp",
+        "alt": "Kalte Puddingmischung einrühren, Mandarinen unterheben, Quarkfüllung einfüllen und mit Mandarinen belegen."
+      }
+    ],
+    "4": [
+      {
+        "src": "assets/kuchenguide-30-kaesekuchen-kerntemperatur.webp",
+        "alt": "Bei allen drei Käsekuchen mit dem Einstichthermometer mittig in der Quarkfüllung 82 bis 85 Grad Celsius messen."
+      },
+      null
+    ],
+    "6": [
+      {
+        "src": "assets/kuchenguide-14-mandarinen-tortenguss.webp",
+        "alt": "Mandarinensaft mit Wasser ergänzen, Guss aufkochen und dünn über die Früchte löffeln."
+      }
+    ]
+  },
+  "Marmorkuchen mit Schokoglasur": {
+    "0": [
+      {
+        "src": "assets/kuchenguide-15-ruehrteig-butter.webp",
+        "alt": "Weiche Butter cremig schlagen, Eier portionsweise einarbeiten und Mehl nur kurz einrühren."
+      }
+    ],
+    "2": [
+      {
+        "src": "assets/kuchenguide-05-kuchen-garprobe.webp",
+        "alt": "Thermometer in die Kuchenmitte und Zahnstocher bis zur halben Höhe einstechen, ohne die Form zu berühren."
+      },
+      null
+    ],
+    "3": [
+      {
+        "src": "assets/kuchenguide-16-ganache-sahne.webp",
+        "alt": "Sahne erhitzen, über gehackte Schokolade gießen, drei Minuten warten und von innen nach außen glatt rühren."
+      },
+      {
+        "src": "assets/kuchenguide-17-ganache-kasten.webp",
+        "alt": "Glänzende Ganache auf dem kalten Kastenkuchen verstreichen."
+      }
+    ]
+  },
+  "Saftiger Schokokuchen mit Glasur": {
+    "0": [
+      {
+        "src": "assets/kuchenguide-19-schoko-kakaomasse.webp",
+        "alt": "Butter, Kakao und Wasser einmal aufkochen und abseits des Herds etwa zehn Minuten abkühlen lassen."
+      }
+    ],
+    "1": [
+      {
+        "src": "assets/kuchenguide-20-schoko-teig.webp",
+        "alt": "Trockene Zutaten mischen, Eier, Schmand und lauwarme Kakaomasse einrühren, in die Form auf dem Blech gießen."
+      }
+    ],
+    "2": [
+      {
+        "src": "assets/kuchenguide-05-kuchen-garprobe.webp",
+        "alt": "Thermometer in die Kuchenmitte und Zahnstocher bis zur halben Höhe einstechen, ohne die Form zu berühren."
+      },
+      null
+    ],
+    "3": [
+      {
+        "src": "assets/kuchenguide-16-ganache-sahne.webp",
+        "alt": "Sahne erhitzen, über gehackte Schokolade gießen, drei Minuten warten und von innen nach außen glatt rühren."
+      },
+      null,
+      {
+        "src": "assets/kuchenguide-18-ganache-rund.webp",
+        "alt": "Ganache auf dem kalten runden Schokokuchen verstreichen."
+      }
+    ]
+  },
+  "Bienenstich mit Vanillecreme": {
+    "1": [
+      {
+        "src": "assets/kuchenguide-22-bienenstich-mandeln.webp",
+        "alt": "Mandelmasse kurz aufkochen, Mandelblättchen einrühren und handwarm in kleinen Portionen auf dem Hefeteig verteilen."
+      },
+      {
+        "src": "assets/kuchenguide-05-kuchen-garprobe.webp",
+        "alt": "Thermometer in die Kuchenmitte und Zahnstocher bis zur halben Höhe einstechen, ohne die Form zu berühren."
+      }
+    ],
+    "2": [
+      {
+        "src": "assets/kuchenguide-06-pudding-kochen.webp",
+        "alt": "Puddingpulver kalt anrühren, in heiße Milch einrühren und aufkochen."
+      },
+      {
+        "src": "assets/kuchenguide-23-bienenstich-creme.webp",
+        "alt": "Pudding direkt auf der Oberfläche abdecken und auskühlen lassen, kalte Sahne mit Sahnesteif schlagen und Pudding glatt rühren."
+      },
+      null
+    ],
+    "3": [
+      {
+        "src": "assets/kuchenguide-24-bienenstich-fuellen.webp",
+        "alt": "Kalten Hefeboden waagerecht halbieren, untere Hälfte in den Ring setzen und Vanillecreme glatt streichen."
+      },
+      null
+    ]
+  },
+  "Saftiger Zitronenkuchen mit Zitronenguss": {
+    "0": [
+      {
+        "src": "assets/kuchenguide-25-zitrone-abrieb.webp",
+        "alt": "Nur gelbe Zitronenschale abreiben, danach Zitrone auspressen."
+      }
+    ],
+    "1": [
+      {
+        "src": "assets/kuchenguide-15-ruehrteig-butter.webp",
+        "alt": "Weiche Butter cremig schlagen, Eier portionsweise einarbeiten und Mehl nur kurz einrühren."
+      }
+    ],
+    "2": [
+      {
+        "src": "assets/kuchenguide-05-kuchen-garprobe.webp",
+        "alt": "Thermometer in die Kuchenmitte und Zahnstocher bis zur halben Höhe einstechen, ohne die Form zu berühren."
+      },
+      {
+        "src": "assets/schokokuchen-schritt-2-astra.webp",
+        "alt": "Nasser Teig am Stäbchen braucht mehr Backzeit; feuchte Krümel oder ein sauberes Stäbchen zeigen den Garpunkt."
+      }
+    ],
+    "3": [
+      {
+        "src": "assets/kuchenguide-26-zitrone-traenke.webp",
+        "alt": "Zitronensaft und Puderzucker verrühren, Springformrand lösen und den heißen Kuchen portionsweise tränken."
+      }
+    ],
+    "4": [
+      {
+        "src": "assets/kuchenguide-27-zitrone-guss.webp",
+        "alt": "Zitronensaft nach und nach zum Puderzucker geben und den dickflüssigen Guss auf dem kalten Kuchen verstreichen."
+      }
+    ]
+  },
+  "Käsekuchen - Mama‘s Art": {
+    "1": [
+      {
+        "src": "assets/kuchenguide-28-mama-teigrand.webp",
+        "alt": "Zwei Drittel des Teigs als Boden andrücken, Rollen als Rand einlegen und die Naht fest verbinden."
+      },
+      null
+    ],
+    "3": [
+      {
+        "src": "assets/kuchenguide-30-kaesekuchen-kerntemperatur.webp",
+        "alt": "Bei allen drei Käsekuchen mit dem Einstichthermometer mittig in der Quarkfüllung 82 bis 85 Grad Celsius messen."
+      },
+      null
+    ]
+  }
+};
+function recipeStepPhotosMarkup(recipe,index) {
+  const original=recipe.stepPhotos?.[index];
+  const sequence=cakeGuideStepPhotos[recipe.name]?.[index];
+  const images=sequence ? sequence.map(photo=>photo || original).filter(Boolean) : (original?[original]:[]);
+  return images.map(photo=>`<img class="recipe-note-photo" src="${esc(photo.src)}" alt="${esc(photo.alt)}" loading="lazy"${recipe.tzatziki ? ' width="720"' : ''}>`).join('');
+}
 function recipeNotesMarkup(recipe) {
   if (recipe.ganache) return ganachePreparation(recipe);
   if (isMuffin(recipe)) {
@@ -6642,8 +6886,7 @@ function recipeNotesMarkup(recipe) {
   return recipe.notes.map((note, index) => {
     if (hasGanacheChoice(recipe) && index===recipe.notes.length-1) {
       if(!withGanache) return '';
-      const image=recipe.stepPhotos?.[index];
-      return `<p class="note">${esc(coatingInstruction(recipe))}</p>${image?`<img class="recipe-note-photo" src="${esc(image.src)}" alt="${esc(image.alt)}" loading="lazy">`:''}`;
+      return `<p class="note">${esc(coatingInstruction(recipe))}</p>${recipeStepPhotosMarkup(recipe,index)}`;
     }
     if (recipe.filling && index === 0 && recipeFilling(filling) !== recipeFillings.raisins) return '';
     if (recipe.filling && index === 1) {
@@ -6663,9 +6906,8 @@ function recipeNotesMarkup(recipe) {
     }
     if (index===0 && /^Sauerteigbrot /.test(recipe.name)) note = 'Den Hauptteig 15 Minuten mit dem Knethaken kneten. ' + note;
     const heading = recipe.noteHeadings?.[index];
-    const stepPhoto = recipe.stepPhotos?.[index];
     const photo = recipe.noteImages?.[index];
-    if (!photo) return `${heading ? `<h3>${esc(heading)}</h3>` : ''}<p class="note">${mixerNoteMarkup(recipe,index)}${esc(note)}</p>${stepPhoto ? `<img class="recipe-note-photo" src="${esc(stepPhoto.src)}" alt="${esc(stepPhoto.alt)}" loading="lazy"${recipe.tzatziki ? ' width="720"' : ''}>` : ''}`;
+    if (!photo) return `${heading ? `<h3>${esc(heading)}</h3>` : ''}<p class="note">${mixerNoteMarkup(recipe,index)}${esc(note)}</p>${recipeStepPhotosMarkup(recipe,index)}`;
     return `<h3>${esc(note.trim())}</h3>
       <img class="recipe-note-photo" src="${esc(photo.src)}" alt="${esc(photo.alt)}" loading="lazy">`;
   }).join('');
