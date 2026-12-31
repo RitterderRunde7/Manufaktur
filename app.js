@@ -1805,7 +1805,33 @@ const data=[
         ""
       ]
     ],
-    "steps": [],
+    "steps": [
+      [
+        "Schokolade hacken",
+        "",
+        "Kleine, gleich große Stücke"
+      ],
+      [
+        "Sahne erhitzen",
+        "",
+        "Bis erste Bläschen am Rand entstehen"
+      ],
+      [
+        "Schokolade übergießen und ruhen lassen",
+        "3min",
+        "Ohne zu rühren"
+      ],
+      [
+        "Ganache glatt rühren",
+        "",
+        "Silikon-Teigschaber · bis glatt und glänzend"
+      ],
+      [
+        "Konsistenz prüfen",
+        "",
+        "Bei Bedarf kurz im warmen Wasserbad nachhelfen"
+      ]
+    ],
     "notes": [
       "Hacke die Schokolade oder Kuvertüre in möglichst kleine, gleich große Stücke. Gib sie in eine hitzefeste Schüssel.",
       "Erhitze die Sahne, bis am Rand die ersten kleinen Bläschen aufsteigen. Nimm den Topf vom Herd und gieße die Sahne gleichmäßig über die Schokolade. Lass beides 3 Minuten stehen, ohne zu rühren.",
@@ -1891,7 +1917,28 @@ const data=[
         ""
       ]
     ],
-    "steps": [],
+    "steps": [
+      [
+        "Teig verrühren",
+        "3min",
+        "Bis gleichmäßig vermischt"
+      ],
+      [
+        "Förmchen füllen",
+        "",
+        "Ca. ⅔ der Formhöhe"
+      ],
+      [
+        "Backen",
+        "20min",
+        "180 °C Ober-/Unterhitze · mittlere Schiene · Kerntemperatur 93–96 °C"
+      ],
+      [
+        "Abkühlen lassen und verzieren",
+        "",
+        "Toppings nach Belieben"
+      ]
+    ],
     "notes": [
       "Alle Teigzutaten in eine Schüssel geben, das Mehl nach Wunsch sieben und etwa 3 Minuten verrühren.",
       "Die Förmchen zu etwa zwei Dritteln füllen.",
@@ -1982,7 +2029,38 @@ const data=[
         "Für das Topping"
       ]
     ],
-    "steps": [],
+    "steps": [
+      [
+        "Teig vorbereiten und kneten",
+        "8-12min",
+        "Richtwert · Milch ca. 30 °C · bis der Teig glatt und elastisch ist"
+      ],
+      [
+        "Stockgare",
+        "60min",
+        "22 °C · abgedeckt"
+      ],
+      [
+        "Teiglinge formen",
+        "",
+        "Zu Kugeln formen · auf Backblech legen"
+      ],
+      [
+        "Stückgare",
+        "45min",
+        "22 °C · abgedeckt"
+      ],
+      [
+        "Backen",
+        "15min",
+        "180 °C Ober-/Unterhitze · Kerntemperatur 90–93 °C"
+      ],
+      [
+        "Füllen und verzieren",
+        "",
+        "Nach Belieben"
+      ]
+    ],
     "notes": [
       "Die Milch leicht erwärmen. Die Hefe hineinbröckeln, den Zucker dazugeben und verrühren.",
       "Das Mehl in die Rührschüssel der Küchenmaschine* geben und die Milch-Hefe-Mischung hinzufügen.",
@@ -2090,7 +2168,48 @@ const data=[
         "Für das Topping"
       ]
     ],
-    "steps": [],
+    "steps": [
+      [
+        "Vorteig ansetzen",
+        "",
+        "Milch 35 °C"
+      ],
+      [
+        "Vorteig gehen lassen",
+        "60min",
+        "22 °C · abgedeckt"
+      ],
+      [
+        "Hauptteig kneten",
+        "8-12min",
+        "Richtwert · bis der Teig glatt und elastisch ist"
+      ],
+      [
+        "Stockgare",
+        "60min",
+        "22 °C · abgedeckt"
+      ],
+      [
+        "Teiglinge formen",
+        "",
+        "Rundschleifen und leicht flach drücken"
+      ],
+      [
+        "Stückgare",
+        "30min",
+        "Auf dem Backblech · abgedeckt"
+      ],
+      [
+        "Frittieren",
+        "2min",
+        "160 °C · höchstens 2 Minuten pro Seite und Runde · Kerntemperatur 88–93 °C"
+      ],
+      [
+        "Füllen und verzieren",
+        "",
+        "Nach Belieben"
+      ]
+    ],
     "notes": [
       "Den Vorteig ca. 1h bei 22°C Raumtemperatur abgedeckt gehen lassen",
       "Den Hauptteig in der Maschine mit dem Vorteig kneten lassen.",
@@ -2153,7 +2272,33 @@ const data=[
         ""
       ]
     ],
-    "steps": [],
+    "steps": [
+      [
+        "Teig verrühren",
+        "",
+        "Milch nach und nach, anschließend Eier · glatt rühren"
+      ],
+      [
+        "Teig ruhen lassen",
+        "15-20min",
+        "Mehl quellen lassen"
+      ],
+      [
+        "Mineralwasser unterrühren",
+        "",
+        "Nur kurz rühren"
+      ],
+      [
+        "Pfanne vorheizen",
+        "",
+        "Mittlere Hitze · dünn einfetten"
+      ],
+      [
+        "Pfannkuchen ausbacken",
+        "1-2min",
+        "Pro Stück: erste Seite · wenden und zweite Seite goldgelb fertig backen"
+      ]
+    ],
     "notes": [
       "Mehl, Zucker und Salz in eine Schüssel geben. Erst die Milch nach und nach einrühren, dann die Eier dazu und alles glatt mixen. Lass den Teig 15 bis 20 Minuten stehen, damit das Mehl quellen kann. Das Mineralwasser kommt erst danach rein. Kurz unterrühren reicht.",
       "Eine beschichtete Pfanne auf mittlerer Hitze vorwärmen und dünn mit neutralem Öl oder Butterschmalz ausstreichen. Eine kleine Kelle Teig rein und die Pfanne direkt schwenken. Der Teig soll den Boden dünn bedecken.",
@@ -2206,7 +2351,28 @@ const data=[
         ""
       ]
     ],
-    "steps": [],
+    "steps": [
+      [
+        "Teig verrühren",
+        "",
+        "Glatt und klümpchenfrei"
+      ],
+      [
+        "Teig ruhen lassen",
+        "30min",
+        "Abgedeckt im Kühlschrank"
+      ],
+      [
+        "Pfanne oder Crêpe-Maker vorheizen",
+        "",
+        "Mittlere Hitze · dünn einfetten"
+      ],
+      [
+        "Crêpes ausbacken",
+        "1-2min",
+        "Richtwert pro Stück: erste Seite · wenden, zweite Seite kurz backen"
+      ]
+    ],
     "notes": [
       "Eier, Milch, Zucker, Vanillezucker und Salz verquirlen. Das Mehl nach und nach dazugeben und glatt rühren. Wenn noch Klümpchen drin sind, einmal durch ein Sieb gießen. Den Teig abgedeckt etwa 30 Minuten im Kühlschrank ruhen lassen.",
       "Die beschichtete Pfanne bei mittlerer Hitze vorwärmen und hauchdünn einfetten. Eine kleine Kelle Teig in die Mitte geben und sofort schwenken, bis der Boden bedeckt ist. Bei Crêpes reicht eine richtig dünne Schicht.",
@@ -2278,7 +2444,23 @@ const data=[
         ""
       ]
     ],
-    "steps": [],
+    "steps": [
+      [
+        "Teig verrühren",
+        "",
+        "Butter cremig rühren · Mehl und Buttermilch kurz einarbeiten"
+      ],
+      [
+        "Waffeleisen vorheizen",
+        "",
+        "Mittlere Stufe · dünn einfetten"
+      ],
+      [
+        "Waffeln ausbacken",
+        "2-6min",
+        "Richtwert pro Backrunde · bis goldbraun und der Dampf nachlässt"
+      ]
+    ],
     "notes": [
       "Weiche Butter mit Zucker, Vanillezucker und Salz cremig rühren. Die Eier einzeln dazugeben. Mehl und Backpulver mischen und abwechselnd mit der Buttermilch kurz unterrühren. Das Mineralwasser kommt zum Schluss rein. Nur noch so lange rühren, bis der Teig gleichmäßig aussieht.",
       "Das Waffeleisen gut vorheizen, die Flächen dünn einfetten und bei mittlerer Stufe anfangen. Gib den Teig in die Mitte und lass etwas Platz am Rand. Beim Zuklappen verteilt er sich von alleine.",
@@ -2319,7 +2501,23 @@ const data=[
         ""
       ]
     ],
-    "steps": [],
+    "steps": [
+      [
+        "Teig verrühren",
+        "",
+        "Banane mit Gabel zerdrücken · Eier, Salz und Mehl kurz unterrühren"
+      ],
+      [
+        "Waffeleisen vorheizen",
+        "",
+        "Mittlere Stufe · dünn einfetten"
+      ],
+      [
+        "Waffeln ausbacken",
+        "2-6min",
+        "Richtwert pro Backrunde · Banane bräunt schnell, früh prüfen"
+      ]
+    ],
     "notes": [
       "Nimm möglichst reife Bananen und zerdrück sie mit der Gabel. Eier und Salz einrühren, dann das Mehl kurz unterziehen. Ein paar kleine Bananenstückchen dürfen drinbleiben. Die geben beim Backen Geschmack.",
       "Das Waffeleisen vorheizen und beide Seiten dünn einfetten. Mit mittlerer Hitze anfangen und erstmal nur eine kleine Portion Teig in die Mitte geben. Die Banane bräunt recht schnell, deshalb lohnt sich eine Probewaffel.",
@@ -5349,7 +5547,8 @@ function setBerlinerVariant(value) {
   berlinerVariant=value;
   hydration='Original Rezept';
   oilChoice='Original Rezept';
-  checks=new Set();
+  const matchingSaved = openSavedEntry && (openSavedEntry.settings?.berlinerVariant ?? 'traditional') === value;
+  checks=new Set(matchingSaved && Array.isArray(openSavedEntry.checks) ? openSavedEntry.checks : []);
   const scroll=window.scrollY, started=app.querySelector('#work')?.dataset.started;
   render();
   if(started) app.querySelector('#work').dataset.started=started;
@@ -5370,6 +5569,8 @@ function setWaffleVariant(value) {
   if (!recipe?.waffleVariants || !['buttermilk','banana'].includes(value) || waffleVariant===value) return;
   waffleVariant = value;
   const variant = waffleVariantData(recipe, value);
+  const matchingSaved = openSavedEntry && (openSavedEntry.settings?.waffleVariant ?? 'buttermilk') === value;
+  checks = new Set(matchingSaved && Array.isArray(openSavedEntry.checks) ? openSavedEntry.checks : []);
   app.querySelectorAll('.hero-art img, .side-photo img').forEach(img => {img.src=variant.pic; img.alt=variant.alt;});
   app.querySelectorAll('.hero-title h1, .mini-title, .work-art h2').forEach(el => {el.textContent=variant.name;});
   const tagline=app.querySelector('.hero-title p');
@@ -5377,6 +5578,10 @@ function setWaffleVariant(value) {
   document.title=variant.name+' · Pizza, Brot & mehr';
   const notes=document.querySelector('#waffle-notes');
   if (notes) notes.innerHTML=recipeNotesMarkup(recipe);
+  document.querySelector('#steps').innerHTML=recipeStepMarkup(recipe);
+  document.querySelector('#progress').max=variant.steps.length;
+  document.querySelector('#progress').value=recipeProgress(recipe);
+  syncSteps();
   amounts();
   updateLive();
   writeRecipeHistory();
@@ -5445,8 +5650,12 @@ function setRollStockgare(cold) {
   writeRecipeHistory();
 }
 
+function currentPhaseRecipe(recipe) {
+  return berlinerVariantData(recipe,berlinerVariant) || waffleVariantData(recipe,waffleVariant) || briocheVariantData(recipe,briocheVariant) || recipe;
+}
 function recipeProgress(recipe) {
-  return [...checks].filter(index => activeRecipeStep(recipe, index)).length;
+  const phases=currentPhaseRecipe(recipe).steps;
+  return [...checks].filter(index => index >= 0 && index < phases.length && activeRecipeStep(recipe, index)).length;
 }
 
 let calzoneMethod = 'fried';
@@ -5652,7 +5861,7 @@ function openRecipe(i, settings, savedEntry = null, recordHistory = true, fromFe
   crepeDiameter = settings ? savedCrepeDiameter(settings) : 27;
   if (isMuffin(data[i])) { weight = savedMuffinWeight(settings); muffinPan = muffinPanForWeight(weight); filling = settings?.filling==='sweets'?'sweets':'chocolate'; }
   const savedChecks = Array.isArray(savedEntry?.checks) ? savedEntry.checks : [];
-  checks = new Set(savedChecks.filter(step => Number.isInteger(step) && step >= 0 && step < data[i].steps.length));
+  checks = new Set(savedChecks.filter(step => Number.isInteger(step) && step >= 0 && step < currentPhaseRecipe(data[i]).steps.length));
   render();
   syncScreenWakeLock();
   window.scrollTo({top: 0, behavior: 'instant'});
@@ -6324,7 +6533,7 @@ function ganachePreparation(recipe) {
 
 // Explicit recipe/phase assignments: recommendations, not instructions for hand-only steps.
 const mixerNoteTools = {"Pizza Neapolitanisch (24-72h)":{"0":["hook"],"5":["hook"]},"Pizza (3h45m)":{"0":["hook"]},"Pizza Biga (24h)":{"9":["hook"]},"Sauerteigbrot (12-20h)":{"0":["hook"],"14":["hook"]},"Sauerteigbrot (15h)":{"0":["hook"],"15":["hook"]},"Brot (12h)":{"0":["hook"]},"Vollkornbrot (50%) (12h)":{"0":["hook"]},"Grillbrote (16h)":{"1":["hook"]},"Paninis (Mini-Brötchen 3h)":{"1":["hook"],"3":["hook"]},"Brötchen (2h)":{"0":["hook"]},"Brötchen (9h & 16h)":{"1":["hook"]},"Brötchen (12h)":{"0":["hook"]},"Rosinenbrötchen (2h)":{"1":["hook"]},"Brioche Burger Buns (3h)":{"0":["hook"]},"Calzone":{"0":["hook"]},"Berliner Ofen - 2h30m":{"2":["hook"]},"Berliner Pfannkuchen (3h45m)":{"1":["hook"]},"Muffins":{"0":["flex","whisk"]},"Pfannkuchen - Mama‘s Art":{"0":["whisk"]},"Crêpe - franz. Pfannkuchen":{"0":["whisk"]},"Waffeln mit Buttermilch":{"0":["flex"]},"Waffeln mit Bananen":{"0":["flex","whisk"]},"Russischer Zupfkuchen":{"0":["flex"],"2":["flex"]},"Mandarinen-Käsekuchen":{"0":["flex"],"3":["flex"]},"Käsekuchen - Mama‘s Art":{"2":["flex"]},"Erdbeerkuchen mit klarem Tortenguss":{"0":["whisk"]},"Marmorkuchen mit Schokoglasur":{"0":["flex"]},"Saftiger Schokokuchen mit Glasur":{"1":["whisk","flex"]},"Bienenstich mit Vanillecreme":{"0":["hook"],"2":["whisk"]},"Saftiger Zitronenkuchen mit Zitronenguss":{"1":["flex"]}};
-const mixerStepTools = {"Pizza Neapolitanisch (24-72h)":{"Kneten":["hook"]},"Pizza (3h45m)":{"Kneten":["hook"]},"Pizza Biga (24h)":{"Kneten":["hook"]},"Sauerteigbrot (12-20h)":{"Kneten":["hook"]},"Sauerteigbrot (15h)":{"Kneten":["hook"]},"Brot (12h)":{"Kneten":["hook"]},"Vollkornbrot (50%) (12h)":{"Kneten":["hook"]},"Grillbrote (16h)":{"Kneten":["hook"]},"Paninis (Mini-Brötchen 3h)":{"Kneten":["hook"]},"Brötchen (2h)":{"Kneten":["hook"]},"Brötchen (9h & 16h)":{"Kneten":["hook"]},"Brötchen (12h)":{"Kneten":["hook"]},"Rosinenbrötchen (2h)":{"Kneten":["hook"]},"Brioche Burger Buns (3h)":{"Kneten":["hook"]},"Calzone":{"Kneten":["hook"]},"Berliner Ofen - 2h30m":{"Teig vorbereiten und kneten":["hook"]},"Berliner Pfannkuchen (3h45m)":{"Hauptteig kneten":["hook"]},"Muffins":{"Teig verrühren":["flex","whisk"]},"Russischer Zupfkuchen":{"Mürbeteig kneten":["flex"],"Füllung rühren und Teig zupfen":["flex"]},"Mandarinen-Käsekuchen":{"Mürbeteig kneten":["flex"],"Füllung rühren und Mandarinen auflegen":["flex"]},"Käsekuchen - Mama‘s Art":{"Form vorbereiten und Füllung rühren":["flex"]},"Erdbeerkuchen mit klarem Tortenguss":{"Biskuit aufschlagen":["whisk"]},"Marmorkuchen mit Schokoglasur":{"Rührteig herstellen":["flex"]},"Saftiger Schokokuchen mit Glasur":{"Teig anrühren":["whisk","flex"]},"Bienenstich mit Vanillecreme":{"Hefeteig kneten":["hook"],"Aufschneiden und mit Vanillecreme füllen":["whisk"]},"Saftiger Zitronenkuchen mit Zitronenguss":{"Rührteig herstellen":["flex"]}};
+const mixerStepTools = {"Pizza Neapolitanisch (24-72h)":{"Kneten":["hook"]},"Pizza (3h45m)":{"Kneten":["hook"]},"Pizza Biga (24h)":{"Kneten":["hook"]},"Sauerteigbrot (12-20h)":{"Kneten":["hook"]},"Sauerteigbrot (15h)":{"Kneten":["hook"]},"Brot (12h)":{"Kneten":["hook"]},"Vollkornbrot (50%) (12h)":{"Kneten":["hook"]},"Grillbrote (16h)":{"Kneten":["hook"]},"Paninis (Mini-Brötchen 3h)":{"Kneten":["hook"]},"Brötchen (2h)":{"Kneten":["hook"]},"Brötchen (9h & 16h)":{"Kneten":["hook"]},"Brötchen (12h)":{"Kneten":["hook"]},"Rosinenbrötchen (2h)":{"Kneten":["hook"]},"Brioche Burger Buns (3h)":{"Kneten":["hook"]},"Calzone":{"Kneten":["hook"]},"Berliner Ofen - 2h30m":{"Teig vorbereiten und kneten":["hook"]},"Berliner Pfannkuchen (3h45m)":{"Hauptteig kneten":["hook"]},"Muffins":{"Teig verrühren":["flex","whisk"]},"Russischer Zupfkuchen":{"Mürbeteig kneten":["flex"],"Füllung rühren und Teig zupfen":["flex"]},"Mandarinen-Käsekuchen":{"Mürbeteig kneten":["flex"],"Füllung rühren und Mandarinen auflegen":["flex"]},"Käsekuchen - Mama‘s Art":{"Form vorbereiten und Füllung rühren":["flex"]},"Erdbeerkuchen mit klarem Tortenguss":{"Biskuit aufschlagen":["whisk"]},"Marmorkuchen mit Schokoglasur":{"Rührteig herstellen":["flex"]},"Saftiger Schokokuchen mit Glasur":{"Teig anrühren":["whisk","flex"]},"Bienenstich mit Vanillecreme":{"Hefeteig kneten":["hook"],"Aufschneiden und mit Vanillecreme füllen":["whisk"]},"Saftiger Zitronenkuchen mit Zitronenguss":{"Rührteig herstellen":["flex"]},"Pfannkuchen - Mama‘s Art":{"Teig verrühren":["whisk"]},"Crêpe - franz. Pfannkuchen":{"Teig verrühren":["whisk"]},"Waffeln mit Buttermilch":{"Teig verrühren":["flex"]},"Waffeln mit Bananen":{"Teig verrühren":["flex","whisk"]}};
 const mixerIconData = {"hook":{"label":"Knethaken","svg":"<ellipse cx=\"200\" cy=\"27\" rx=\"36\" ry=\"9\"/>\n  <path d=\"M196 36v13q0 7 7 7h9q7 0 7-7\"/>\n  <path d=\"M164 27v53c0 12 72 12 72 0V27\"/>\n  <path d=\"M164 69C109 72 71 81 71 93c0 15 58 26 129 26s129-11 129-26c0-12-38-21-93-24\"/>\n  <path d=\"M166 118C179 125 181 140 164 147L109 170C77 183 67 210 77 243C94 301 154 357 215 376C248 386 267 368 284 349L308 322Q312 317 307 313L302 309Q297 305 292 310L261 340C249 351 239 355 221 348C171 327 123 278 111 233C106 215 111 206 130 199L198 175C229 164 212 130 235 118Z\"/>"},"flex":{"label":"Flexi-Rührer","svg":"<ellipse cx=\"200\" cy=\"27\" rx=\"36\" ry=\"9\"/>\n  <path d=\"M196 36v13q0 7 7 7h9q7 0 7-7\"/>\n  <path d=\"M164 27v48C164 97 151 103 131 107L76 117C45 123 33 143 39 175C54 257 104 333 173 374Q187 382 201 377\"/>\n  <path d=\"M236 27v48C236 97 249 103 269 107L313 115\"/>\n  <path d=\"M154 126L83 139C64 142 58 152 62 173C71 217 90 258 115 289Q120 295 127 290L161 264C182 248 186 231 184 205L179 146Q177 122 154 126Z\"/>\n  <path d=\"M310 137L246 126Q223 122 221 146L213 222C209 251 202 262 178 279L140 306Q134 310 140 316C153 332 170 345 185 353L189 352\"/>\n  <path d=\"M314 108Q315 103 321 104L354 110Q366 112 365 125C358 222 298 326 215 377Q207 382 201 377L187 360Q184 356 189 352C258 308 309 223 318 146L309 144Z\"/>"},"whisk":{"label":"Schneebesen","svg":"<ellipse cx=\"200\" cy=\"27\" rx=\"36\" ry=\"9\"/>\n  <path d=\"M196 36v13q0 7 7 7h9q7 0 7-7\"/>\n  <path d=\"M164 27v43c0 13 72 13 72 0V27\"/>\n  <path d=\"M164 70Q150 79 141 93C133 106 166 112 200 112S267 106 259 93Q250 79 236 70Z\"/>\n  <path d=\"M150 106C117 140 57 167 57 221C57 281 155 382 200 382S343 281 343 221C343 167 283 140 250 106\"/>\n  <path d=\"M166 110C142 140 99 170 99 224C99 282 163 360 200 360S301 282 301 224C301 170 258 140 234 110\"/>\n  <path d=\"M183 112C170 147 149 176 149 225C149 282 174 371 200 371S251 282 251 225C251 176 230 147 217 112M200 112V382\"/>"}};
 function mixerToolMarkup(keys) {
   if (!keys?.length) return '';
@@ -6486,9 +6695,10 @@ app.addEventListener('click', event => {
 });
 
 function recipeStepMarkup(recipe) {
-  return recipeSteps(recipe,bigaTemp,weight,cakePan,calzoneMethod,briocheVariant).map(([name,duration,note],i) => {
+  const phaseRecipe=currentPhaseRecipe(recipe);
+  return recipeSteps(recipe,bigaTemp,weight,cakePan,calzoneMethod,briocheVariant,waffleVariant,berlinerVariant).map(([name,duration,note],i) => {
     if (!activeRecipeStep(recipe, i)) return '';
-    return phaseMarkup(name,duration,note,i,mixerStepMarkup(recipe,name));
+    return phaseMarkup(name,duration,note,i,mixerStepMarkup(phaseRecipe.name ? phaseRecipe : recipe,name));
   }).join('');
 }
 function render(){
@@ -6506,7 +6716,7 @@ function render(){
       <div class="title-line"><h2>Zutaten.</h2><output id="gathered"></output></div><div id="ingredients"></div>
     </section>`:''}
     ${d.steps.length?`<section id="route" tabindex="-1" class="panel">
-      <div class="title-line"><h2>Fahrplan.</h2></div>${d.name==="Pizza Biga (24h)"?bigaPanel():""}<progress aria-label="Erledigte Schritte" id="progress" max="${d.steps.filter((_,index)=>activeRecipeStep(d,index)).length}" value="${recipeProgress(d)}"></progress><div id="steps" class="overview">${recipeStepMarkup(d)}</div></section>`:''}
+      <div class="title-line"><h2>Fahrplan.</h2></div>${d.name==="Pizza Biga (24h)"?bigaPanel():""}<progress aria-label="Erledigte Schritte" id="progress" max="${currentPhaseRecipe(d).steps.filter((_,index)=>activeRecipeStep(d,index)).length}" value="${recipeProgress(d)}"></progress><div id="steps" class="overview">${recipeStepMarkup(d)}</div></section>`:''}
     <section id="method" aria-label="${d.cat==='Wissen'?'Notizen':'Anleitung'}" tabindex="-1" class="panel">
       ${readOnly?`<h2>${d.cat==='Setup'?'Anleitung.':'Notizen.'}</h2>`:''}${d.name==='Anstellgut (ASG)'?starterGuideMarkup():d.name==='Sauerteig Verhältnis'?sourdoughRatioMarkup():d.name==='Weitere Notizen'?kitchenNotesMarkup():d.name==='Mehlsorten'?flourGuideMarkup():d.sourdoughGuide?sourdoughGuideMarkup(d):d.calzone?`${recipeNotesMarkup(d)}<div id="calzone-preparation">${calzonePreparationMarkup()}</div>`:hasRollStockgareChoice(d)?`<div id="stockgare-notes">${recipeNotesMarkup(d)}</div>`:d.briocheVariants?`<div id="brioche-notes">${recipeNotesMarkup(d)}</div>`:d.waffleVariants?`<div id="waffle-notes">${recipeNotesMarkup(d)}</div>`:isMuffin(d)?`<div id="muffin-notes">${recipeNotesMarkup(d)}</div>`:d.filling?`<div id="filling-notes">${recipeNotesMarkup(d)}</div>`:d.pesto?`<div id="pesto-notes">${recipeNotesMarkup(d)}</div>`:(d.iphoneGuide||d.notes.length)?recipeNotesMarkup(d):''}${d.cutPic?`<img class="cake-cut" src="${d.cutPic}" alt="${esc(d.cutAlt)}" loading="lazy">`:''}${d.guide?`<figure class="ganache-guide">
   <img src="${d.guide}" alt="Dieselbe helle Schale mit dunkler Ganache. Links ist die Oberfläche seidig glatt, rechts rau und körnig." width="1774" height="887" loading="lazy">
@@ -6985,7 +7195,8 @@ function renderShoppingList() {
 
 function bigaMinutes(temperature=bigaTemp){let f=(32-temperature)/10;return [960*f,15,15*f,240*f]}
 
-function recipeSteps(d,temperature=bigaTemp,weight=d.bakeTimes ? cakeFormWeight(d,d.loaf ? 'M' : 26) : undefined,pan='glass',method='fried',bunVariant='traditional'){
+function recipeSteps(d,temperature=bigaTemp,weight=d.bakeTimes ? cakeFormWeight(d,d.loaf ? 'M' : 26) : undefined,pan='glass',method='fried',bunVariant='traditional',waffleChoice='buttermilk',berlinerChoice='traditional'){
+  d=berlinerVariantData(d,berlinerChoice) || waffleVariantData(d,waffleChoice) || d;
   if (d.briocheVariants) return briocheVariantData(d,bunVariant).steps;
   if (d.calzone) return [...d.steps.slice(0, -1), calzonePreparation(method).step];
   if (hasRollStockgareChoice(d)) return d.steps.map((step, index) => {
@@ -7006,11 +7217,11 @@ function bigaPanel(){let m=bigaMinutes(),end=new Date(bigaTarget),start=new Date
   else checks.delete(i);
   const recipe = data[idx];
   document.querySelector('#progress').value = recipeProgress(recipe);
-  if (openSavedEntry && (!hasRollStockgareChoice(recipe) || rollStockgareCold === (openSavedEntry.settings?.rollStockgareCold !== false)) && (!data[idx].calzone || calzoneMethod === (openSavedEntry.settings?.calzoneMethod ?? 'fried')) && (!recipe.briocheVariants || briocheVariant === (openSavedEntry.settings?.briocheVariant ?? 'traditional'))) {
+  if (openSavedEntry && (!hasRollStockgareChoice(recipe) || rollStockgareCold === (openSavedEntry.settings?.rollStockgareCold !== false)) && (!data[idx].calzone || calzoneMethod === (openSavedEntry.settings?.calzoneMethod ?? 'fried')) && (!recipe.briocheVariants || briocheVariant === (openSavedEntry.settings?.briocheVariant ?? 'traditional')) && (!recipe.waffleVariants || waffleVariant === (openSavedEntry.settings?.waffleVariant ?? 'buttermilk')) && (!recipe.berlinerVariants || berlinerVariant === (openSavedEntry.settings?.berlinerVariant ?? 'traditional'))) {
     openSavedEntry.checks = [...checks];
     persistSavedRecipes();
   }
-  const completed = done && !wasChecked && recipe.steps.every((_, step) => !activeRecipeStep(recipe, step) || checks.has(step));
+  const completed = done && !wasChecked && currentPhaseRecipe(recipe).steps.every((_, step) => !activeRecipeStep(recipe, step) || checks.has(step));
   playActionSound(done ? (completed ? 'complete' : 'recipeStepCheck') : 'undo');
 }
 function startFrom(duration) {
@@ -7456,11 +7667,6 @@ function createBakePlanner() {
   const plans = readStoredArray(key) || [];
   const clock = new Intl.DateTimeFormat('de-DE', {hour:'2-digit', minute:'2-digit'});
   const calendar = new Intl.DateTimeFormat('de-DE', {weekday:'long', day:'numeric', month:'long'});
-  const shortcuts = {
-    'Muffins': [['Teig verrühren','3min'],['Förmchen füllen',''],['Backen','20min','180 °C Ober-/Unterhitze · Kerntemperatur 93–96 °C']],
-    'Berliner Ofen - 2h30m': [['Teig vorbereiten und kneten',''],['Stockgare','60min','22 °C'],['Teiglinge formen',''],['Stückgare','45min','22 °C'],['Backen','15min','180 °C Ober- und Unterhitze · Kerntemperatur 90–93 °C'],['Füllen und verzieren','']],
-    'Berliner Pfannkuchen (3h45m)': [['Vorteig ansetzen',''],['Vorteig gehen lassen','60min','22 °C'],['Hauptteig kneten',''],['Stockgare','60min','22 °C'],['Teiglinge formen',''],['Stückgare','30min'],['Frittieren','', '160 °C · bis zu 2 Minuten pro Seite und Runde · Kerntemperatur 88–93 °C']]
-  };
   let storageMessage = '';
   function token(entry) {
     const {name,settings}=storedRecipeEntry(entry);
@@ -7517,11 +7723,9 @@ function createBakePlanner() {
   }
 
   function phases(recipe, entry, plan) {
-    const raw = recipe.steps.length
-      ? recipeSteps(recipe, entry.settings?.bigaTemp ?? 22, entry.settings?.weight, entry.settings?.cakePan, entry.settings?.calzoneMethod, entry.settings?.briocheVariant)
-      : shortcuts[savedRecipePresentation(recipe,entry.settings).name] || [];
+    const raw = recipeSteps(recipe, entry.settings?.bigaTemp ?? 22, entry.settings?.weight, entry.settings?.cakePan, entry.settings?.calzoneMethod, entry.settings?.briocheVariant, entry.settings?.waffleVariant, entry.settings?.berlinerVariant);
     const result = raw.map(([name, text, note = ''], index) => ({
-      id: String(index), name, note, range: parseDuration(text), oven: /^(Backen|Grillen)$/.test(name)
+      id: String(index), name, note, range: /^(Pfannkuchen ausbacken|Crêpes ausbacken|Waffeln ausbacken|Frittieren)$/.test(name) && /pro (?:Stück|Backrunde|Seite)/i.test(note) ? null : parseDuration(text), oven: /^(Backen|Grillen)$/.test(name)
     })).filter(phase => activeRecipeStep(recipe, Number(phase.id), plan.cold ?? (entry.settings?.rollStockgareCold !== false)));
     const expanded = [];
     result.forEach((phase, index) => {
