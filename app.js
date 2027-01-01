@@ -5729,7 +5729,7 @@ data.push({
     },
     "maggi": {
       "label": "Maggi Fix",
-      "time": "ca. 50 min",
+      "time": "ca. 1 h 35 min",
       "ing": [
         [
           "Gemischtes Hackfleisch (g)",
@@ -5739,18 +5739,18 @@ data.push({
         ],
         [
           "Zwiebeln (g)",
-          100,
-          "vorläufige Menge",
+          160,
+          "ca. 2 mittelgroße Zwiebeln",
           "Für die Hackfleischsauce"
         ],
         [
-          "Fleisch- oder Rispentomaten (Stück)",
-          3,
-          "",
+          "Fleischtomaten (g)",
+          600,
+          "ca. 3 Stück à 200 g",
           "Für die Hackfleischsauce"
         ],
         [
-          "Olivenöl (ml)",
+          "Rapsöl (ml)",
           15,
           "zum Anbraten",
           "Für die Hackfleischsauce"
@@ -5758,72 +5758,85 @@ data.push({
         [
           "Maggi Fix für Lasagne (Stück)",
           2,
-          "Beutel",
+          "Beutel à 30 g",
           "Für die Hackfleischsauce"
         ],
         [
           "Wasser (ml)",
           800,
-          "vorläufig; Packungsangabe beachten",
+          "400 ml je Beutel",
           "Für die Hackfleischsauce"
         ],
         [
-          "Lasagneplatten (g)",
-          250,
-          "vorläufige Menge; Packungsangabe beachten",
+          "Lasagneplatten (Stück)",
+          12,
+          "trocken, ohne Vorkochen",
           "Zum Schichten"
         ],
         [
           "Geriebener Mozzarella (g)",
           200,
-          "",
-          "Zum Überbacken"
+          "für die inneren Schichten",
+          "Zum Schichten"
         ],
         [
           "Geriebener Gouda (g)",
           200,
-          "",
+          "für die oberste Schicht",
           "Zum Überbacken"
+        ],
+        [
+          "Margarine oder Butter (g)",
+          10,
+          "z. B. Rama Culinesse, zum Einfetten",
+          "Für die Form"
         ]
       ],
       "small": [
         200,
-        40,
-        1,
+        65,
+        240,
         6,
         1,
         400,
-        100,
+        6,
         80,
-        80
+        80,
+        5
       ],
       "steps": [
         [
-          "Hackfleischsauce vorbereiten",
-          "15min",
-          "Hack, Zwiebeln, Tomaten, Maggi Fix"
+          "Zwiebeln und Hackfleisch anbraten",
+          "15–20min",
+          "Zwiebeln goldbraun · Hack krümelig braten"
+        ],
+        [
+          "Fix-Sauce zubereiten",
+          "10–15min",
+          "Parallel zum Anbraten · Rührblitz oder Schneebesen · Zerkleinerer"
         ],
         [
           "Lasagne schichten",
-          "10min",
-          "Sauce · Lasagneplatten · Käse"
+          "15min",
+          "Hackfleischsauce · Nudelplatten · Crème fraîche · Mozzarella · Gouda"
         ],
         [
           "Backen",
-          "30–40min",
-          "200 °C Ober-/Unterhitze · mittlere Schiene"
+          "50–60min",
+          "200 °C Ober-/Unterhitze · mittlere Schiene · Messerprobe"
         ],
         [
           "Ruhen lassen",
-          "10min",
+          "10–15min",
           "Vor dem Anschneiden"
         ]
       ],
       "notes": [
-        "Vorläufige Rezeptfassung nach Johns Einkaufsliste. Zwiebeln würfeln, Tomaten klein schneiden. Hackfleisch und Zwiebeln in etwas Öl anbraten, Tomaten dazugeben. Wasser angießen, Maggi Fix einrühren und kurz aufkochen. Die Flüssigkeitsmenge richtet sich auch nach der Packungsangabe und der Saftigkeit der Tomaten.",
-        "Eine dünne Schicht Sauce in die Ofenform geben. Abwechselnd Sauce und Lasagneplatten einschichten. Jede Platte vollständig mit Sauce bedecken, damit sie weich wird. Die geriebenen Käsesorten mischen und zum Abschluss gleichmäßig darüber verteilen. Platz zum Rand lassen.",
-        "Bei 200 °C Ober-/Unterhitze auf der mittleren Schiene circa 30–40 Minuten backen. Ein Messer in der Mitte sollte ohne Widerstand durch die weichen Nudelplatten gleiten. Die Füllung muss heiß sein und der Käse goldbraun.",
-        "10 Minuten ruhen lassen. Die genauen Mengen und der Schichtaufbau werden noch nach Johns eigenem Rezept angepasst."
+        "1. Zwiebeln schälen und in gleichmäßige kleine Würfel schneiden. In einer Pfanne Rapsöl bei mittlerer Hitze erwärmen und die Zwiebeln anbraten, bis sie goldbraun sind.\n\n2. Das gemischte Hackfleisch zu den Zwiebeln geben. Mit einem Pfannenwender zerteilen und bei mittlerer bis hoher Hitze krümelig und goldbraun braten. Die Flüssigkeit soll verdampfen. Dabei das Fleisch vollständig durchgaren.",
+        "1. Während das Hackfleisch brät, das Wasser in einen separaten Topf geben. Das Maggi-Fix-Pulver mit einem Schneebesen oder Rührblitz klümpchenfrei im Wasser auflösen und unter Rühren auf dem Herd erwärmen.\n\n2. Die Fleischtomaten waschen, den Strunk entfernen und grob teilen. Portionsweise im elektrischen Zerkleinerer (z. B. WMF KÜCHENminis) sehr fein zerkleinern, bis eine saftige, fast pürierte Tomatenmasse entsteht.\n\n3. Die Tomatenmasse in die Gewürzsauce geben, gut verrühren und aufkochen. Die komplett gebratene Zwiebel-Hackfleisch-Mischung hinzufügen und nochmals kurz erhitzen. Die Sauce darf noch recht flüssig sein: Die trockenen Lasagneplatten benötigen sie zum Garen.",
+        "",
+        "Die gefüllte Form auf einem Rost oder Backblech auf der mittleren Schiene im vorgeheizten Backofen bei 200 °C Ober-/Unterhitze etwa 50–60 Minuten backen. Ab 40 Minuten regelmäßig kontrollieren. Wird der Gouda zu früh dunkel, die Form bei Bedarf locker mit Alufolie abdecken, ohne den Käse zu berühren.\n\nZur Garprobe ein dünnes Messer von oben mittig bis fast zum Boden stechen. Es soll mühelos durch sämtliche Nudelschichten gleiten. Die Sauce muss in der Mitte durchgehend heiß sein; die Gouda-Kruste soll goldbraun sein. Bei noch festen Nudelplatten etwas länger backen.",
+        "Die Glasform auf einem trockenen, hitzebeständigen Untersetzer abstellen. Die Lasagne 10–15 Minuten ruhen lassen, damit sich die Schichten setzen. Rechteckige Portionen schneiden und mit einem flachen Pfannenwender herausheben."
       ]
     }
   }
@@ -5953,7 +5966,7 @@ const lasagneSauces={
   none:{label:'Ohne'}
 };
 let lasagneSauce='bechamel',lasagneHomemade=true;
-function defaultLasagneSauce(variant){return variant==='keto'?'cheese':variant==='maggi'?'none':'bechamel';}
+function defaultLasagneSauce(variant){return variant==='keto'?'cheese':variant==='maggi'?'creme':'bechamel';}
 function validLasagneSauces(variant){return variant==='keto'?['cheese','creme']:variant==='maggi'?['creme','bechamel','none']:['bechamel','creme'];}
 function lasagneSauceSettings(settings={}) {
   settings=settings||{};
@@ -5964,8 +5977,8 @@ function lasagneSauceSettings(settings={}) {
 function liveLasagneSettings(){return {lasagneVariant,lasagneForm,lasagneSauce,lasagneHomemade};}
 function lasagneSauceAmount(settings={}) {
  const {type}=lasagneSauceSettings(settings),variant=settings.lasagneVariant||'traditional',form=selectedLasagneForm(settings.lasagneForm);
- const large=type==='bechamel'?(variant==='maggi'?600:900):type==='creme'?(variant==='maggi'?200:variant==='keto'?400:500):0;
- return form==='small'?(variant==='maggi'&&type==='creme'?100:Math.round(large*lasagneForms.small.volume/lasagneForms.large.volume)):large;
+ const large=type==='bechamel'?(variant==='maggi'?300:900):type==='creme'?(variant==='maggi'?280:variant==='keto'?400:500):0;
+ return form==='small'?(variant==='maggi'&&type==='creme'?115:Math.round(large*lasagneForms.small.volume/lasagneForms.large.volume)):large;
 }
 function lasagneSauceControls() {
  const s=liveLasagneSettings(),{type,homemade}=lasagneSauceSettings(s),base=lasagneSauces[type].base,amount=lasagneSauceAmount(s);
@@ -5999,24 +6012,49 @@ function lasagneSizedPreparation(preparation,settings) {
  return {...preparation,steps:preparation.steps.map((x,i)=>i===index?[x[0],duration,x[2]]:x),notes};
 }
 
+function maggiLasagnePreparation(base,settings,type,homemade) {
+ const small=selectedLasagneForm(settings.lasagneForm)==='small',steps=base.steps.map(x=>x.slice()),notes=base.notes.slice();
+ const label=type==='none'?'':lasagneSauces[type].label,amount=lasagneSauceAmount(settings);
+ const cheese=small?80:200,half=cheese/2,inner=small?2:3;
+ const portion=Math.round(amount/inner/5)*5;
+ const saucePart=i=>type==='none'?'':` Etwa ${i===inner?amount-portion*(inner-1):portion} g ${label} auf den Platten mit einem Löffel verstreichen. Dann Hackfleischsauce darauf verteilen.`;
+ const without=type==='none'?' Die Platten direkt mit Hackfleischsauce vollständig bedecken.':'';
+ const intro='Den Backofen auf 200 °C Ober-/Unterhitze vorheizen. Die ausgewählte Glasauflaufform mit Margarine oder Butter dünn einfetten. Die Hackfleischsauce in ungefähr gleichmäßige Portionen für die Schichten einteilen; etwas Sauce für Boden und Abschluss zurückbehalten. Den Boden mit einer dünnen Schicht Hackfleischsauce bedecken.';
+ const layer1=`Erste Lage: ${small?'Etwa zwei':'Etwa drei'} Lasagneplatten dicht nebeneinander einlegen; falls erforderlich, passend brechen.${saucePart(1)}${without} ${half} g geriebenen Mozzarella gleichmäßig darauf verteilen.`;
+ const layer2=`Zweite Lage: Erneut Lasagneplatten einlegen.${saucePart(2)}${without} Die restlichen ${half} g Mozzarella darauf verteilen.`;
+ const layer3=small?'':`Dritte Lage: Wieder Lasagneplatten einlegen.${saucePart(3)}${without} Diesmal keinen Mozzarella hinzufügen.`;
+ const top=`${small?'Dritte':'Vierte'} Lage (Abschluss): Die letzten Lasagneplatten einlegen. ${label?'Keine '+label+' mehr darauf geben. ':''}Mit der restlichen Hackfleischsauce vollständig bedecken, auch an den Ecken. Zuletzt die gesamten ${cheese} g geriebenen Gouda darüberstreuen. Etwa 0,5–1 cm zum Formrand frei lassen; falls etwas nicht hineinpasst, separat backen.`;
+ notes[2]=[intro,layer1,layer2,layer3,top].filter(Boolean).map((text,index)=>(index+1)+'. '+text).join('\n\n');
+ steps[2]=['Lasagne schichten','15min','Hackfleischsauce · Nudelplatten'+(label?' · '+label:'')+' · Mozzarella innen · Gouda oben'];
+ if(small){steps[3]=['Backen','35–50min','200 °C Ober-/Unterhitze · mittlere Schiene · Messerprobe'];notes[3]=notes[3].replace('50–60 Minuten','35–50 Minuten').replace('Ab 40 Minuten','Ab 30 Minuten');}
+ if(homemade&&type!=='none'){
+   const description=type==='creme'?'Crème fraîche am Vortag nach dem Grundrezept herstellen und kalt bereitstellen.':'Béchamelsauce nach dem Grundrezept zubereiten und etwas abkühlen lassen.';
+   steps.splice(0,0,[label+' vorbereiten',type==='creme'?'12–24h':'15min',type==='creme'?'Am Vortag · anschließend kühlen':'Grundrezept']);
+   notes.splice(0,0,description);
+ }
+ return {...base,steps,notes};
+}
+
 function lasagnePreparation(recipe,settings={}) {
  if(!recipe?.lasagneVariants)return null;
  const v=settings.lasagneVariant||'traditional',base=lasagneVariantData(recipe,v),{type,homemade}=lasagneSauceSettings(settings);
- if((v==='traditional'&&type==='bechamel'&&homemade)||(v==='keto'&&type==='cheese')||(v==='maggi'&&type==='none'))return lasagneSizedPreparation(base,settings);
+ if(v==='maggi')return maggiLasagnePreparation(base,settings,type,homemade);
+ if((v==='traditional'&&type==='bechamel'&&homemade)||(v==='keto'&&type==='cheese'))return lasagneSizedPreparation(base,settings);
  const label=lasagneSauces[type].label,steps=base.steps.map(x=>x.slice()),notes=base.notes.slice();
  const prep=type==='bechamel'?(homemade?'Béchamelsauce nach dem Grundrezept frisch zubereiten.':'Die fertige Béchamelsauce glatt rühren und bereitstellen.'):(homemade?'Crème fraîche nach dem Grundrezept am Vortag herstellen und kalt bereitstellen.':'Die fertige Crème fraîche glatt rühren und bereitstellen.');
  const prepStep=[label+' vorbereiten',type==='bechamel'&&homemade?'15min':'5min',type==='creme'&&homemade?'Grundrezept schon am Vortag vorbereiten':homemade?'Siehe Grundrezept':'Fertige Sauce bereitstellen'];
- if(v==='maggi'){
-   steps.splice(1,0,prepStep);notes.splice(1,0,prep);
-   steps[2]=['Lasagne schichten','10min','Hackfleischsauce · Platten · '+label+' · Käse'];
-   notes[2]='Etwas Hackfleischsauce in die Form geben. Lasagneplatten eng nebeneinander einlegen und mit Hackfleischsauce vollständig bedecken. Abwechselnd mit '+label+' schichten. Die oberste Lage mit der restlichen Sauce und dem geriebenen Mozzarella und Gouda abschließen. Etwas Abstand zum Rand lassen.';
- }else{
+ { 
    const i=2;steps[i]=prepStep;notes[i]=prep;
    if(v==='traditional'&&type==='creme'){
+     notes[0]=notes[0].replace(' Für die spätere Béchamel Milch, Mehl und Butter abwiegen.','');
+     notes[1]=notes[1].replace('Während der letzten 20–30 Minuten die Béchamelsauce vorbereiten. So laufen beide Arbeitsschritte zeitgleich.','Die Crème fraîche bereitstellen.');
+     notes[5]=notes[5].replace('saftiges Ragù und Béchamel','saftiges Ragù und Crème fraîche');
      notes[i]+=' Mit der Milch glatt rühren, bis sie sich dünn verteilen lässt.';
      steps[3]=['Lasagne schichten','15min','Ragù · Platten · Crème fraîche · Parmesan'];
      notes[3]='Die Form leicht einfetten. Ragù dünn auf dem Boden verteilen. Lasagneplatten dicht nebeneinander einlegen, vollständig mit Ragù bedecken und mit der angerührten Crème fraîche und Parmesan schichten. Wiederholen und mit Crème fraîche und Parmesan abschließen. Etwas Platz zum Rand lassen.';
    }else if(v==='keto'&&type==='creme'){
+     steps[3]=['Lasagne schichten','10–15min','Zucchiniplatten · Hackfleischsauce · Crème fraîche · Mozzarella'];
+     notes[5]=notes[5].replace('cremiger Käsesauce','Crème fraîche');
      notes[3]='Etwas Hackfleischsauce auf dem Boden verteilen. Vorgeröstete Zucchinischeiben, Hackfleischsauce und Crème fraîche abwechselnd schichten. Mit Crème fraîche und geriebenem Mozzarella abschließen. Platz zum Rand lassen.';
    }
  }
@@ -6043,6 +6081,10 @@ function lasagneIngredients(recipe, settings={}) {
     name,value:typeof value==='number'?(form==='small'&&variant.small?variant.small[index]:value*factor):value,note,group
   }));
   const v=settings.lasagneVariant||'traditional', {type,homemade}=lasagneSauceSettings(settings);
+  if(v==='maggi'&&form==='small'){
+    const onion=lines.find(x=>x.name==='Zwiebeln (g)'),tomato=lines.find(x=>x.name==='Fleischtomaten (g)');
+    if(onion)onion.note='ca. 1 kleine bis mittelgroße Zwiebel';if(tomato)tomato.note='ca. 1–2 Stück, je nach Größe';
+  }
   if((v==='traditional'&&type==='bechamel'&&homemade)||(v==='keto'&&type==='cheese')||(v==='maggi'&&type==='none'))return lines;
   const out=lines.filter(x=>x.group!=='Für die Béchamelsauce'&&x.group!=='Für die Käsesauce');
   const label=lasagneSauces[type].label,group='Für die '+label,amount=lasagneSauceAmount(settings),sauce=sauceBaseRecipes.find(r=>r.sauceRecipe===type);
@@ -7773,12 +7815,20 @@ function lasagneGuideMarkup(settings,index) {
   const {type,homemade}=lasagneSauceSettings(settings);
   // Do not show a homemade sauce technique or a different sauce than the selected one.
   if(index===2&&((variant==='traditional'&&(type!=='bechamel'||!homemade))||(variant==='keto'&&type!=='cheese')))return '';
-  if(index===3&&type==='creme')return '';
+  if(index===3&&type==='creme'){
+    const name='lasagne-'+(variant==='traditional'?'t':'k')+'4-creme-fraiche.webp';
+    return `<img class="recipe-note-photo" src="assets/${name}" alt="Lasagne mit Hackfleischsauce und Crème fraîche schichten" width="1600" height="900" loading="lazy" decoding="async">`;
+  }
   const name='lasagne-'+(variant==='traditional'?'t':'k')+(index+1)+'.webp';
   return `<img class="recipe-note-photo" src="assets/${name}" alt="${esc(alts[index])}" width="1600" height="900" loading="lazy" decoding="async">`;
 }
 function recipeNotesMarkup(recipe) {
-  if(recipe.lasagneVariants) {const settings=liveLasagneSettings(),v=lasagnePreparation(recipe,settings);return v.notes.map((note,i)=>`<h3>${lasagneVariant==='maggi'?'':(i+1)+'. '}${esc(v.steps[i][0])}</h3>${note.split(/\n\n+/).map(p=>`<p class="note">${esc(p)}</p>`).join('')}${lasagneGuideMarkup(settings,i)}`).join('');}
+  if(recipe.lasagneVariants) {const settings=liveLasagneSettings(),v=lasagnePreparation(recipe,settings);return v.notes.map((note,i)=>`<h3>${(i+1)+'. '}${esc(v.steps[i][0])}</h3>${note.split(/\n\n+/).map(p=>`<p class="note">${esc(p)}</p>`).join('')}${lasagneGuideMarkup(settings,i)}`).join('');}
+  if(recipe.sauceRecipe) {
+    const creme=recipe.sauceRecipe==='creme',pics=['creme-fraiche-1-anruehren.webp','creme-fraiche-2-fermentieren.webp','creme-fraiche-3-kuehlen.webp'];
+    const alts=['Sahne und Buttermilch mit lebenden Kulturen gründlich vermischen','Locker abgedeckt fermentieren und die angedickte Konsistenz prüfen','Verschlossen durchkühlen lassen und dickcremige Crème fraîche entnehmen'];
+    return recipe.notes.map((note,i)=>`<h3>${i+1}. ${esc(recipe.steps[i][0])}</h3><p class="note">${esc(note)}</p>${creme?`<img class="recipe-note-photo" src="assets/${pics[i]}" alt="${esc(alts[i])}" width="1600" height="900" loading="lazy">`:i===2?'<img class="recipe-note-photo" src="assets/lasagne-t3.webp" alt="Béchamelsauce in vier bebilderten Schritten herstellen" width="1600" height="900" loading="lazy">':''}`).join('');
+  }
   if (recipe.ganache) return ganachePreparation(recipe);
   if (isMuffin(recipe)) {
     const fill=muffinPan==='paper'?'Papierförmchen in ein Muffinblech stellen. Pro Förmchen etwa 60 g Teig einfüllen.':muffinPan==='coox'?'Die Coox-Mulden ausklappen. Pro Mulde etwa 75 g Teig einfüllen.':`Pro Förmchen etwa ${fmt(weight)} g Teig einfüllen.`;
