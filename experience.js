@@ -519,7 +519,7 @@ function shortFacts(d){
 
 // The title and recipe name stay separate, as in the catalog.
 const headlines={
-  'lasagne-entwurf':'Schicht für Schicht. Drei Varianten.',
+  'lasagne-entwurf':'Schicht für Schicht. Drei Varianten.', 'bechamelsauce-entwurf':'Mild und cremig.', 'creme-fraiche-entwurf':'Sämig und fein säuerlich.',
   'pizza-neapolitanisch':'Ein Stück Neapel.', 'pizza-schnell':'Heute noch Pizza.', 'pizza-biga':'Mit Vorteig.', 'pan-pizza':'Aus der Pfanne.',
   'sauerteigbrot-12-20':'Zeit für Kruste.', 'sauerteigbrot-15':'Kräftige Kruste. Luftige Krume.', 'brot':'Frisch aus dem Ofen.', 'vollkornbrot':'Halbe Sache. Volles Korn.',
   grillbrote:'Direkt vom Rost.', paninis:'Ganz klein. Ganz frisch.', 'broetchen-2':'Heute noch warm.', 'broetchen-9-16':'Zwei Wege zum Frühstück.',

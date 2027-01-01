@@ -5828,6 +5828,192 @@ data.push({
     }
   }
 });
+
+const sauceBaseRecipes=[
+  {
+    "name": "Béchamelsauce",
+    "cat": "Küche",
+    "n": 1,
+    "g": 900,
+    "baseMass": 900,
+    "originalSelection": 900,
+    "sauceRecipe": "bechamel",
+    "pic": "assets/bechamelsauce-entwurf.svg",
+    "alt": "Béchamelsauce – Rezeptfoto folgt",
+    "hint": "Grundrezept · ungefähre Ausbeute. Die Sauce dickt beim Köcheln ein.",
+    "ing": [
+      [
+        "Milch (ml)",
+        800,
+        "",
+        ""
+      ],
+      [
+        "Butter (g)",
+        60,
+        "",
+        ""
+      ],
+      [
+        "Weizenmehl (g)",
+        60,
+        "",
+        ""
+      ],
+      [
+        "Salz (g)",
+        4,
+        "nach Geschmack",
+        ""
+      ],
+      [
+        "Muskatnuss (g)",
+        null,
+        "nach Geschmack",
+        ""
+      ]
+    ],
+    "steps": [
+      [
+        "Mehlschwitze",
+        "3–4min",
+        "Butter schmelzen und Mehl hell anschwitzen"
+      ],
+      [
+        "Milch einrühren",
+        "5min",
+        "Nach und nach · Schneebesen"
+      ],
+      [
+        "Köcheln",
+        "8–10min",
+        "Unter Rühren andicken und abschmecken"
+      ]
+    ],
+    "notes": [
+      "Die Butter bei mittlerer Hitze in einem Topf schmelzen. Das Mehl mit einem Schneebesen einarbeiten und kurz hell anschwitzen. Nicht bräunen.",
+      "Die Milch nach und nach unter ständigem Rühren dazugeben, bis die Mischung glatt ist. Kurz aufkochen lassen.",
+      "Auf niedriger Hitze unter Rühren etwa 8–10 Minuten köcheln. Mit Salz und Muskat abschmecken. Ziel: eine glatte, cremige und noch streichfähige Sauce."
+    ]
+  },
+  {
+    "name": "Crème fraîche",
+    "cat": "Küche",
+    "n": 1,
+    "g": 250,
+    "baseMass": 250,
+    "originalSelection": 250,
+    "sauceRecipe": "creme",
+    "pic": "assets/creme-fraiche-entwurf.svg",
+    "alt": "Crème fraîche – Rezeptfoto folgt",
+    "hint": "Grundrezept · mit lebenden Milchsäurekulturen. Rechtzeitig am Vortag beginnen.",
+    "ing": [
+      [
+        "Schlagsahne (ml)",
+        230,
+        "frisch, pasteurisiert, mindestens 30 % Fett",
+        ""
+      ],
+      [
+        "Buttermilch (ml)",
+        20,
+        "mit lebenden Milchsäurekulturen; keine mit Zitrone angesäuerte Milch",
+        ""
+      ]
+    ],
+    "steps": [
+      [
+        "Kulturen einrühren",
+        "5min",
+        "Sauberes Glas · Sahne und Buttermilch"
+      ],
+      [
+        "Fermentieren",
+        "12–24h",
+        "Etwa 23–24 °C · nach 12 Stunden prüfen"
+      ],
+      [
+        "Kühlen",
+        "12h",
+        "Im Kühlschrank nachreifen lassen"
+      ]
+    ],
+    "notes": [
+      "Frische pasteurisierte Sahne und Buttermilch mit lebenden Kulturen in einem sehr sauberen Glas gründlich vermischen. Keine Rohmilch verwenden. Glas sauber abdecken.",
+      "Bei etwa 23–24 °C 12–24 Stunden stehen lassen, bis die Mischung leicht säuerlich und deutlich angedickt ist. Bei Verwendung einer speziellen Starterkultur deren Anleitung befolgen. Wenn die Mischung nach 24 Stunden nicht sichtbar angedickt und gesäuert ist, entsorgen; bei ungewöhnlichem Geruch, Schimmel oder Unsicherheit ebenfalls nicht verwenden.",
+      "Sobald die Crème fraîche angedickt ist, sofort verschlossen in den Kühlschrank stellen und dort vollständig durchkühlen lassen. Nur mit sauberem Löffel entnehmen und zeitnah verbrauchen."
+    ]
+  }
+];
+data.push(...sauceBaseRecipes);
+const lasagneSauces={
+  bechamel:{label:'Béchamelsauce',base:'Béchamelsauce'},
+  creme:{label:'Crème fraîche',base:'Crème fraîche'},
+  cheese:{label:'Käsesauce'},
+  none:{label:'Ohne'}
+};
+let lasagneSauce='bechamel',lasagneHomemade=true;
+function defaultLasagneSauce(variant){return variant==='keto'?'cheese':variant==='maggi'?'none':'bechamel';}
+function validLasagneSauces(variant){return variant==='keto'?['cheese','creme']:variant==='maggi'?['creme','bechamel','none']:['bechamel','creme'];}
+function lasagneSauceSettings(settings={}) {
+  settings=settings||{};
+  const variant=settings.lasagneVariant||'traditional';
+  const type=validLasagneSauces(variant).includes(settings.lasagneSauce)?settings.lasagneSauce:defaultLasagneSauce(variant);
+  return {type,homemade:type==='cheese'||(type!=='none'&&(typeof settings.lasagneHomemade==='boolean'?settings.lasagneHomemade:type==='bechamel'))};
+}
+function liveLasagneSettings(){return {lasagneVariant,lasagneForm,lasagneSauce,lasagneHomemade};}
+function lasagneSauceAmount(settings={}) {
+ const {type}=lasagneSauceSettings(settings),variant=settings.lasagneVariant||'traditional',form=selectedLasagneForm(settings.lasagneForm);
+ const large=type==='bechamel'?(variant==='maggi'?600:900):type==='creme'?(variant==='maggi'?200:variant==='keto'?400:500):0;
+ return form==='small'?(variant==='maggi'&&type==='creme'?100:Math.round(large*lasagneForms.small.volume/lasagneForms.large.volume)):large;
+}
+function lasagneSauceControls() {
+ const s=liveLasagneSettings(),{type,homemade}=lasagneSauceSettings(s),base=lasagneSauces[type].base,amount=lasagneSauceAmount(s);
+ return `<fieldset class="stockgare-controls"><legend>Sauce</legend><div class="cake-presets pizza-presets" aria-label="Sauce auswählen">${validLasagneSauces(lasagneVariant).map(v=>`<button type="button" class="${type===v?'active':''}" aria-pressed="${type===v}" onclick="setLasagneSauce('${v}',null)"><strong>${esc(lasagneSauces[v].label)}</strong></button>`).join('')}</div></fieldset>
+ ${base?`<fieldset class="stockgare-controls"><legend>Selbst gemacht?</legend><div class="cake-presets pizza-presets" aria-label="Sauce selbst machen">${[true,false].map(v=>`<button type="button" class="${homemade===v?'active':''}" aria-pressed="${homemade===v}" onclick="setLasagneSauce(lasagneSauce,${v})"><strong>${v?'Ja':'Nein'}</strong></button>`).join('')}</div></fieldset>
+ <p class="note muted">Benötigte Menge: ca. ${fmt(amount)} g ${esc(base)}${type==='creme'&&homemade?' · Am Vortag vorbereiten':''}</p>
+ ${homemade?`<button type="button" class="pill outline" onclick="openLasagneSauceRecipe()">Zum Grundrezept ${esc(base)} ${ico('Weiter')}</button>`:''}`:''}
+ ${lasagneVariant==='keto'?'<p class="note muted">Mehlhaltige Béchamelsauce ist für die Keto-Variante nicht vorgesehen</p>':''}`;
+}
+function openLasagneSauceRecipe() {
+ const s=liveLasagneSettings(),{type}=lasagneSauceSettings(s),name=lasagneSauces[type].base;
+ const i=data.findIndex(r=>r.name===name&&r.sauceRecipe);
+ if(i>=0)openRecipe(i,{...defaultRecipeSettings(data[i]),weight:lasagneSauceAmount(s)});
+}
+function setLasagneSauce(type,homemade) {
+ if(!data[idx]?.lasagneVariants||!validLasagneSauces(lasagneVariant).includes(type))return;
+ const selected=lasagneSauceSettings({lasagneVariant,lasagneSauce:type,lasagneHomemade:homemade===null?(type==='bechamel'||type==='cheese'):homemade});
+ if(lasagneSauce===selected.type&&lasagneHomemade===selected.homemade)return;
+ lasagneSauce=selected.type;lasagneHomemade=selected.homemade;
+ checks=new Set();
+ const scroll=window.scrollY,started=app.querySelector('#work')?.dataset.started;
+ render(); if(started)app.querySelector('#work').dataset.started=started;
+ window.scrollTo({top:scroll,behavior:'instant'});writeRecipeHistory();
+}
+function lasagnePreparation(recipe,settings={}) {
+ if(!recipe?.lasagneVariants)return null;
+ const v=settings.lasagneVariant||'traditional',base=lasagneVariantData(recipe,v),{type,homemade}=lasagneSauceSettings(settings);
+ if((v==='traditional'&&type==='bechamel'&&homemade)||(v==='keto'&&type==='cheese')||(v==='maggi'&&type==='none'))return base;
+ const label=lasagneSauces[type].label,steps=base.steps.map(x=>x.slice()),notes=base.notes.slice();
+ const prep=type==='bechamel'?(homemade?'Béchamelsauce nach dem Grundrezept frisch zubereiten.':'Die fertige Béchamelsauce glatt rühren und bereitstellen.'):(homemade?'Crème fraîche nach dem Grundrezept am Vortag herstellen und kalt bereitstellen.':'Die fertige Crème fraîche glatt rühren und bereitstellen.');
+ const prepStep=[label+' vorbereiten',type==='bechamel'&&homemade?'15min':'5min',type==='creme'&&homemade?'Grundrezept schon am Vortag vorbereiten':homemade?'Siehe Grundrezept':'Fertige Sauce bereitstellen'];
+ if(v==='maggi'){
+   steps.splice(1,0,prepStep);notes.splice(1,0,prep);
+   steps[2]=['Lasagne schichten','10min','Hackfleischsauce · Platten · '+label+' · Käse'];
+   notes[2]='Etwas Hackfleischsauce in die Form geben. Lasagneplatten eng nebeneinander einlegen und mit Hackfleischsauce vollständig bedecken. Abwechselnd mit '+label+' schichten. Die oberste Lage mit der restlichen Sauce und dem geriebenen Mozzarella und Gouda abschließen. Etwas Abstand zum Rand lassen.';
+ }else{
+   const i=2;steps[i]=prepStep;notes[i]=prep;
+   if(v==='traditional'&&type==='creme'){
+     notes[i]+=' Mit der Milch glatt rühren, bis sie sich dünn verteilen lässt.';
+     steps[3]=['Lasagne schichten','15min','Ragù · Platten · Crème fraîche · Parmesan'];
+     notes[3]='Die Form leicht einfetten. Ragù dünn auf dem Boden verteilen. Lasagneplatten dicht nebeneinander einlegen, vollständig mit Ragù bedecken und mit der angerührten Crème fraîche und Parmesan schichten. Wiederholen und mit Crème fraîche und Parmesan abschließen. Etwas Platz zum Rand lassen.';
+   }else if(v==='keto'&&type==='creme'){
+     notes[3]='Etwas Hackfleischsauce auf dem Boden verteilen. Vorgeröstete Zucchinischeiben, Hackfleischsauce und Crème fraîche abwechselnd schichten. Mit Crème fraîche und geriebenem Mozzarella abschließen. Platz zum Rand lassen.';
+   }
+ }
+ return {...base,steps,notes};
+}
+
 function lasagneVariantData(recipe, variant='traditional') {
   return recipe?.lasagneVariants?.[variant] || recipe?.lasagneVariants?.traditional;
 }
@@ -5836,21 +6022,30 @@ function lasagneIngredients(recipe, settings={}) {
   const variant=lasagneVariantData(recipe,settings.lasagneVariant);
   const form=selectedLasagneForm(settings.lasagneForm);
   const factor=lasagneForms[form].volume/lasagneForms.large.volume;
-  return variant.ing.map(([name,value,note,group],index)=>({
+  const lines=variant.ing.map(([name,value,note,group],index)=>({
     name,value:typeof value==='number'?(form==='small'&&variant.small?variant.small[index]:value*factor):value,note,group
   }));
+  const v=settings.lasagneVariant||'traditional', {type,homemade}=lasagneSauceSettings(settings);
+  if((v==='traditional'&&type==='bechamel'&&homemade)||(v==='keto'&&type==='cheese')||(v==='maggi'&&type==='none'))return lines;
+  const out=lines.filter(x=>x.group!=='Für die Béchamelsauce'&&x.group!=='Für die Käsesauce');
+  const label=lasagneSauces[type].label,group='Für die '+label,amount=lasagneSauceAmount(settings),sauce=sauceBaseRecipes.find(r=>r.sauceRecipe===type);
+  const extra=homemade?sauce.ing.map(([name,value,note])=>({name,value:typeof value==='number'?value*amount/sauce.baseMass:value,note,group})):[{name:label+' (g)',value:amount,note:'',group}];
+  if(v==='traditional'&&type==='creme')extra.push({name:'Milch (ml)',value:150*factor,note:'zum Glattrühren',group});
+  const at=out.findIndex(x=>x.group.startsWith('Zum '));
+  out.splice(at<0?out.length:at,0,...extra);return out;
 }
 function lasagneControls(recipe) {
   return `<fieldset class="stockgare-controls"><legend>Variante</legend><div class="cake-presets pizza-presets" aria-label="Lasagne-Variante">${Object.entries(recipe.lasagneVariants).map(([v,d])=>`<button type="button" class="${lasagneVariant===v?'active':''}" aria-pressed="${lasagneVariant===v}" onclick="setLasagneChoice('${v}',lasagneForm)"><strong>${esc(d.label)}</strong></button>`).join('')}</div></fieldset>
   <fieldset class="stockgare-controls"><legend>Auflaufform · IKEA MIXTUR</legend><div class="cake-presets pizza-presets" aria-label="Auflaufform">${Object.entries(lasagneForms).map(([v,d])=>`<button type="button" class="${lasagneForm===v?'active':''}" aria-pressed="${lasagneForm===v}" onclick="setLasagneChoice(lasagneVariant,'${v}')"><strong>${esc(d.label)} · ${esc(d.dimensions)}</strong><small>${d.volume.toLocaleString('de-DE')} l · ${esc(d.portions)}</small></button>`).join('')}</div></fieldset>
   <p class="note muted">Mengen passend zur gewählten Form. Die kleine MIXTUR fasst 1,5 l, die große 3,7 l. Füllhöhe mit etwas Abstand zum Rand.</p>
-  ${lasagneVariant==='maggi'?'<p class="note muted">Vorläufiges Rezept nach Johns Einkaufsliste</p>':''}`;
+  ${lasagneSauceControls()}${lasagneVariant==='maggi'?'<p class="note muted">Vorläufiges Rezept nach Johns Einkaufsliste</p>':''}`;
 }
 function setLasagneChoice(variant,form) {
   const recipe=data[idx];
   if (!recipe?.lasagneVariants?.[variant]||!lasagneForms[form]||(variant===lasagneVariant&&form===lasagneForm)) return;
+  if(variant!==lasagneVariant){lasagneSauce=defaultLasagneSauce(variant);lasagneHomemade=lasagneSauceSettings({lasagneVariant:variant}).homemade;}
   lasagneVariant=variant; lasagneForm=form; qty=lasagneForms[form].qty;
-  const matchingSaved=openSavedEntry && (openSavedEntry.settings?.lasagneVariant||'traditional')===variant && selectedLasagneForm(openSavedEntry.settings?.lasagneForm)===form;
+  const matchingSaved=openSavedEntry && (openSavedEntry.settings?.lasagneVariant||'traditional')===variant && selectedLasagneForm(openSavedEntry.settings?.lasagneForm)===form && lasagneSauceSettings(openSavedEntry.settings).type===lasagneSauce && lasagneSauceSettings(openSavedEntry.settings).homemade===lasagneHomemade;
   checks=new Set(matchingSaved&&Array.isArray(openSavedEntry.checks)?openSavedEntry.checks:[]);
   const scroll=window.scrollY, started=app.querySelector('#work')?.dataset.started;
   render();
@@ -5942,7 +6137,7 @@ function saveVariant(i, settings) {
 }
 
 function savedSummary(recipe, settings, format = value => value.toLocaleString('de-DE')) {
-  if (recipe.lasagneVariants) { const form=lasagneForms[selectedLasagneForm(settings?.lasagneForm)]; return lasagneVariantData(recipe,settings?.lasagneVariant).label+' · '+form.dimensions+' · ca. '+form.portions; }
+  if (recipe.lasagneVariants) { const form=lasagneForms[selectedLasagneForm(settings?.lasagneForm)]; const sauce=lasagneSauceSettings(settings||{}); return lasagneVariantData(recipe,settings?.lasagneVariant).label+' · '+form.dimensions+' · ca. '+form.portions+' · '+lasagneSauces[sauce.type].label; }
   if (!recipe.ing.length) return 'Nachschlagen';
   if (recipe.bakeTimes) {
     const {qty,weight,cakePan:pan = 'glass',chocolate = 'dark'} = settings || defaultRecipeSettings(recipe);
@@ -6069,7 +6264,7 @@ const recipeDisplayOrder = {
   'Brötchen': ['Brötchen (12h)', 'Rosinenbrötchen (2h)', 'Paninis (Mini-Brötchen 3h)', 'Brioche Burger Buns (3h)'],
   'Süßes': ['Waffeln mit Buttermilch', 'Pfannkuchen - Mama‘s Art', 'Crêpe - franz. Pfannkuchen', 'Muffins', 'Berliner Pfannkuchen (3h45m)', 'Ganache'],
   'Kuchen': ['Mandarinen-Käsekuchen', 'Käsekuchen - Mama‘s Art', 'Russischer Zupfkuchen', 'Erdbeerkuchen mit klarem Tortenguss', 'Bienenstich mit Vanillecreme', 'Saftiger Zitronenkuchen mit Zitronenguss', 'Saftiger Schokokuchen mit Glasur', 'Marmorkuchen mit Schokoglasur'],
-  'Küche': ['Lasagne', 'Antipasti (Vorspeise) Marinade', 'Paprika-Hackpfanne', 'Udon Nudeln (gebraten)', 'Tzatziki', 'Gurkensalat Mama’s Art', 'Basilikum-Pesto Genovese Style']
+  'Küche': ['Lasagne', 'Antipasti (Vorspeise) Marinade', 'Paprika-Hackpfanne', 'Udon Nudeln (gebraten)', 'Tzatziki', 'Béchamelsauce', 'Crème fraîche', 'Gurkensalat Mama’s Art', 'Basilikum-Pesto Genovese Style']
 };
 function recipeTilesInOrder() {
   const priority = d => {
@@ -6211,7 +6406,7 @@ function defaultRecipeSettings(recipe) {
     ...(recipe.briocheVariants ? {briocheVariant:'traditional'} : {}),
     ...(recipe.waffleVariants ? {waffleVariant:'buttermilk'} : {}),
     ...(recipe.berlinerVariants ? {berlinerVariant:'traditional',qty:10} : {}),
-    ...(recipe.lasagneVariants ? {lasagneVariant:'traditional',lasagneForm:'large',qty:6} : {}),
+    ...(recipe.lasagneVariants ? {lasagneVariant:'traditional',lasagneForm:'large',lasagneSauce:'bechamel',lasagneHomemade:true,qty:6} : {}),
     ...(isCrepe(recipe) ? {crepeDiameter:27} : {}),
     ...(isMuffin(recipe) ? {qty:12, weight:75, muffinPan:'coox', filling:'chocolate'} : {}),
     ...(hasRollStockgareChoice(recipe) ? {rollStockgareCold: true} : {}),
@@ -6229,7 +6424,7 @@ function currentRecipeSettings() {
     ...(data[idx].briocheVariants ? {briocheVariant} : {}),
     ...(data[idx].waffleVariants ? {waffleVariant} : {}),
     ...(data[idx].berlinerVariants ? {berlinerVariant} : {}),
-    ...(data[idx].lasagneVariants ? {lasagneVariant,lasagneForm} : {}),
+    ...(data[idx].lasagneVariants ? {lasagneVariant,lasagneForm,lasagneSauce,lasagneHomemade} : {}),
     ...(isCrepe(data[idx]) ? {crepeDiameter} : {}),
     ...(isMuffin(data[idx]) ? {muffinPan} : {}),
     ...(hasRollStockgareChoice(data[idx]) ? {rollStockgareCold} : {}),
@@ -6357,7 +6552,7 @@ function setRollStockgare(cold) {
 }
 
 function currentPhaseRecipe(recipe) {
-  const selected=lasagneVariantData(recipe,lasagneVariant) || berlinerVariantData(recipe,berlinerVariant) || waffleVariantData(recipe,waffleVariant) || briocheVariantData(recipe,briocheVariant) || recipe;
+  const selected=lasagnePreparation(recipe,liveLasagneSettings()) || berlinerVariantData(recipe,berlinerVariant) || waffleVariantData(recipe,waffleVariant) || briocheVariantData(recipe,briocheVariant) || recipe;
   return hasGanacheChoice(selected)?{...selected,steps:coatingPhases(selected,withGanache)}:selected;
 }
 function recipeProgress(recipe) {
@@ -6568,7 +6763,7 @@ function openRecipe(i, settings, savedEntry = null, recordHistory = true, fromFe
   briocheVariant = settings?.briocheVariant === 'vegan' ? 'vegan' : 'traditional';
   waffleVariant = settings?.waffleVariant === 'banana' ? 'banana' : 'buttermilk';
   berlinerVariant = settings?.berlinerVariant === 'oven' ? 'oven' : 'traditional';
-  if(data[i].lasagneVariants) {lasagneVariant=data[i].lasagneVariants[settings?.lasagneVariant]?settings.lasagneVariant:'traditional';lasagneForm=selectedLasagneForm(settings?.lasagneForm);qty=lasagneForms[lasagneForm].qty;}
+  if(data[i].lasagneVariants) {lasagneVariant=data[i].lasagneVariants[settings?.lasagneVariant]?settings.lasagneVariant:'traditional';lasagneForm=selectedLasagneForm(settings?.lasagneForm);qty=lasagneForms[lasagneForm].qty;const sauce=lasagneSauceSettings({...settings,lasagneVariant});lasagneSauce=sauce.type;lasagneHomemade=sauce.homemade;}
   crepeDiameter = settings ? savedCrepeDiameter(settings) : 27;
   if (isMuffin(data[i])) { weight = savedMuffinWeight(settings); muffinPan = muffinPanForWeight(weight); filling = settings?.filling==='sweets'?'sweets':'chocolate'; }
   const savedChecks = Array.isArray(savedEntry?.checks) ? savedEntry.checks : [];
@@ -7552,7 +7747,7 @@ function bienenstichCreamMarkup(recipe) {
     ${photo(3)}`;
 }
 function recipeNotesMarkup(recipe) {
-  if(recipe.lasagneVariants) {const v=lasagneVariantData(recipe,lasagneVariant);return v.notes.map((note,i)=>`<h3>${esc(v.steps[i][0])}</h3><p class="note">${esc(note)}</p>`).join('');}
+  if(recipe.lasagneVariants) {const v=lasagnePreparation(recipe,liveLasagneSettings());return v.notes.map((note,i)=>`<h3>${esc(v.steps[i][0])}</h3><p class="note">${esc(note)}</p>`).join('');}
   if (recipe.ganache) return ganachePreparation(recipe);
   if (isMuffin(recipe)) {
     const fill=muffinPan==='paper'?'Papierförmchen in ein Muffinblech stellen. Pro Förmchen etwa 60 g Teig einfüllen.':muffinPan==='coox'?'Die Coox-Mulden ausklappen. Pro Mulde etwa 75 g Teig einfüllen.':`Pro Förmchen etwa ${fmt(weight)} g Teig einfüllen.`;
@@ -7677,7 +7872,7 @@ app.addEventListener('click', event => {
 
 function recipeStepMarkup(recipe) {
   const phaseRecipe=currentPhaseRecipe(recipe);
-  return recipeSteps(recipe,bigaTemp,weight,cakePan,calzoneMethod,briocheVariant,waffleVariant,berlinerVariant,withGanache,lasagneVariant).map(([name,duration,note],i) => {
+  return recipeSteps(recipe,bigaTemp,weight,cakePan,calzoneMethod,briocheVariant,waffleVariant,berlinerVariant,withGanache,lasagneVariant,lasagneSauce,lasagneHomemade).map(([name,duration,note],i) => {
     if (!activeRecipeStep(recipe, i)) return '';
     return phaseMarkup(name,duration,note,i,mixerStepMarkup(phaseRecipe.name ? phaseRecipe : recipe,name));
   }).join('');
@@ -7691,7 +7886,7 @@ function render(){
   ${workStart(d,readOnly)}
   ${d.ing.length?`<section class="panel options" tabindex="-1" id="options">
     <h2 class="sr">Mengen und Optionen</h2>
-    ${d.briocheVariants?briocheControls():''}${d.lasagneVariants?lasagneControls(d):d.bakeTimes?cakeControls(d):d.calzone?calzoneControls():hasPortionPresets(d)?portionControls(d):isLoafBread(d)?breadControls(d):isCrepe(d)?crepeControls():isMuffin(d)?muffinControls():d.cat==='Pizza'?pizzaControls(d):`<div class="controls">${d.ganache?`<label>Wunschmenge (ml)<input type="number" min="1" value="${weight}" onchange="weight=Math.max(1,+this.value||1);amounts()"></label><label>Schokoladensorte<select class="yeast-select" onchange="chocolate=this.value;amounts()">${[["dark","Zartbitterschokolade"],["milk","Vollmilchschokolade"],["white","Weiße Schokolade"]].map(([v,n])=>`<option value="${v}" ${v===chocolate?"selected":""}>${n}</option>`).join("")}</select></label><div id="ganacheRatio">${ganacheBar()}</div>`:d.pesto?`${quantityPicker(true)}<label>Wunschgewicht pro Portion (g)<input id="pestoWeight" type="number" inputmode="numeric" min="1" step="1" value="${weight}" onchange="updatePresetWeight(this.value, '#pestoWeight');amounts()"></label>`:(d.salad||d.udon)?`${quantityPicker(true)}${d.salad?`<label>Dressing-Variante<select class="yeast-select" onchange="saladDressing=this.value;amounts()"><option value="original" ${saladDressing==="original"?"selected":""}>Mama’s Art (Original)</option><option value="modern" ${saladDressing==="modern"?"selected":""}>Moderne Art (Balsamico - Condimento Bianco)</option></select></label>`:""}`:d.baseMass?`<label>Wunschmenge (g)<select class="yeast-select" onchange="weight=+this.value;amounts()">${(d.maxMass?Array.from({length:Math.floor(d.maxMass/100)},(_,i)=>(i+1)*100):Array.from({length:30},(_,i)=>(i+1)*100)).map(v=>`<option value="${v}" ${v===weight?"selected":""}>${v.toLocaleString("de-DE")} g</option>`).join("")}</select></label>`:`${quantityPicker()}${data[idx].berlinerVariants?berlinerControls():''}${d.g?`<label>Wunschgewicht (g)<input type="number" min="1" value="${weight}" onchange="weight=Math.max(1,+this.value||1);amounts()"></label>`:''}`}</div>`}${isPanini(d)?'<p class="note muted">Für ein Dönerbrötchen kannst du 220 g eingeben.</p>':d.hint&&d.cat!=='Pizza'?`<p class="note muted">${esc(d.hint)}</p>`:""}${d.pesto?pestoControls():''}${hasRollStockgareChoice(d)?rollStockgareControls():''}${d.hyd!==undefined?hydrationPanel(d):""}${hasOilChoice(d)?`<label>Mit ${esc(d.oilCfg[3])}?<select class="yeast-select" onchange="oilChoice=this.value;amounts()">${["Original Rezept","Ja","Nein"].map(v=>`<option ${v===oilChoice?"selected":""}>${v}</option>`).join("")}</select></label>`:""}${d.ing.some(i=>/^Frische Hefe/i.test(i[0]))?`<label>Hefeart<select class="yeast-select" onchange="yeast=this.value;amounts()"><option value="fresh" ${yeast==='fresh'?'selected':''}>Frische Hefe</option><option value="dry" ${yeast==='dry'?'selected':''}>Trockenhefe</option></select></label>`:''}${d.waffleVariants?waffleControls():''}${isMuffin(d)?`<label>Füllung<select class="yeast-select" data-muffin-filling onchange="changeRecipeFilling(this.value)">${['chocolate','sweets'].map(value=>`<option value="${value}" ${(filling==='sweets'?'sweets':'chocolate')===value?'selected':''}>${muffinFilling(value)}</option>`).join('')}</select></label>`:''}${ganacheCoatingControls(d)}${d.filling?`<label>Füllung<select class="yeast-select" onchange="changeRecipeFilling(this.value)">${Object.entries(recipeFillings).map(([value,{label}])=>`<option value="${value}" ${recipeFilling(filling)===recipeFillings[value]?'selected':''}>${label}</option>`).join('')}</select></label>`:""}</section>`:''}
+    ${d.briocheVariants?briocheControls():''}${d.lasagneVariants?lasagneControls(d):d.sauceRecipe?`<div class="controls"><label>Wunschmenge (g)<input type="number" min="1" inputmode="numeric" value="${weight}" onchange="weight=Math.max(1,+this.value||1);amounts()"></label></div>`:d.bakeTimes?cakeControls(d):d.calzone?calzoneControls():hasPortionPresets(d)?portionControls(d):isLoafBread(d)?breadControls(d):isCrepe(d)?crepeControls():isMuffin(d)?muffinControls():d.cat==='Pizza'?pizzaControls(d):`<div class="controls">${d.ganache?`<label>Wunschmenge (ml)<input type="number" min="1" value="${weight}" onchange="weight=Math.max(1,+this.value||1);amounts()"></label><label>Schokoladensorte<select class="yeast-select" onchange="chocolate=this.value;amounts()">${[["dark","Zartbitterschokolade"],["milk","Vollmilchschokolade"],["white","Weiße Schokolade"]].map(([v,n])=>`<option value="${v}" ${v===chocolate?"selected":""}>${n}</option>`).join("")}</select></label><div id="ganacheRatio">${ganacheBar()}</div>`:d.pesto?`${quantityPicker(true)}<label>Wunschgewicht pro Portion (g)<input id="pestoWeight" type="number" inputmode="numeric" min="1" step="1" value="${weight}" onchange="updatePresetWeight(this.value, '#pestoWeight');amounts()"></label>`:(d.salad||d.udon)?`${quantityPicker(true)}${d.salad?`<label>Dressing-Variante<select class="yeast-select" onchange="saladDressing=this.value;amounts()"><option value="original" ${saladDressing==="original"?"selected":""}>Mama’s Art (Original)</option><option value="modern" ${saladDressing==="modern"?"selected":""}>Moderne Art (Balsamico - Condimento Bianco)</option></select></label>`:""}`:d.baseMass?`<label>Wunschmenge (g)<select class="yeast-select" onchange="weight=+this.value;amounts()">${(d.maxMass?Array.from({length:Math.floor(d.maxMass/100)},(_,i)=>(i+1)*100):Array.from({length:30},(_,i)=>(i+1)*100)).map(v=>`<option value="${v}" ${v===weight?"selected":""}>${v.toLocaleString("de-DE")} g</option>`).join("")}</select></label>`:`${quantityPicker()}${data[idx].berlinerVariants?berlinerControls():''}${d.g?`<label>Wunschgewicht (g)<input type="number" min="1" value="${weight}" onchange="weight=Math.max(1,+this.value||1);amounts()"></label>`:''}`}</div>`}${isPanini(d)?'<p class="note muted">Für ein Dönerbrötchen kannst du 220 g eingeben.</p>':d.hint&&d.cat!=='Pizza'?`<p class="note muted">${esc(d.hint)}</p>`:""}${d.pesto?pestoControls():''}${hasRollStockgareChoice(d)?rollStockgareControls():''}${d.hyd!==undefined?hydrationPanel(d):""}${hasOilChoice(d)?`<label>Mit ${esc(d.oilCfg[3])}?<select class="yeast-select" onchange="oilChoice=this.value;amounts()">${["Original Rezept","Ja","Nein"].map(v=>`<option ${v===oilChoice?"selected":""}>${v}</option>`).join("")}</select></label>`:""}${d.ing.some(i=>/^Frische Hefe/i.test(i[0]))?`<label>Hefeart<select class="yeast-select" onchange="yeast=this.value;amounts()"><option value="fresh" ${yeast==='fresh'?'selected':''}>Frische Hefe</option><option value="dry" ${yeast==='dry'?'selected':''}>Trockenhefe</option></select></label>`:''}${d.waffleVariants?waffleControls():''}${isMuffin(d)?`<label>Füllung<select class="yeast-select" data-muffin-filling onchange="changeRecipeFilling(this.value)">${['chocolate','sweets'].map(value=>`<option value="${value}" ${(filling==='sweets'?'sweets':'chocolate')===value?'selected':''}>${muffinFilling(value)}</option>`).join('')}</select></label>`:''}${ganacheCoatingControls(d)}${d.filling?`<label>Füllung<select class="yeast-select" onchange="changeRecipeFilling(this.value)">${Object.entries(recipeFillings).map(([value,{label}])=>`<option value="${value}" ${recipeFilling(filling)===recipeFillings[value]?'selected':''}>${label}</option>`).join('')}</select></label>`:""}</section>`:''}
   
     ${d.ing.length?`<section id="supply" tabindex="-1" class="panel">
       <div class="title-line"><h2>Zutaten.</h2><output id="gathered"></output></div><div id="ingredients"></div>
@@ -8185,8 +8380,8 @@ function renderShoppingList() {
 
 function bigaMinutes(temperature=bigaTemp){let f=(32-temperature)/10;return [960*f,15,15*f,240*f]}
 
-function recipeSteps(d,temperature=bigaTemp,weight=d.bakeTimes ? cakeFormWeight(d,d.loaf ? 'M' : 26) : undefined,pan='glass',method='fried',bunVariant='traditional',waffleChoice='buttermilk',berlinerChoice='traditional',coating=defaultGanacheChoice(d),lasagneChoice='traditional'){
-  if(d.lasagneVariants) return lasagneVariantData(d,lasagneChoice).steps;
+function recipeSteps(d,temperature=bigaTemp,weight=d.bakeTimes ? cakeFormWeight(d,d.loaf ? 'M' : 26) : undefined,pan='glass',method='fried',bunVariant='traditional',waffleChoice='buttermilk',berlinerChoice='traditional',coating=defaultGanacheChoice(d),lasagneChoice='traditional',lasagneSauceChoice,lasagneHomemadeChoice){
+  if(d.lasagneVariants) return lasagnePreparation(d,{lasagneVariant:lasagneChoice,lasagneSauce:lasagneSauceChoice,lasagneHomemade:lasagneHomemadeChoice}).steps;
   d=berlinerVariantData(d,berlinerChoice) || waffleVariantData(d,waffleChoice) || d;
   if(hasGanacheChoice(d)) d={...d,steps:coatingPhases(d,coating)};
   if (d.briocheVariants) return briocheVariantData(d,bunVariant).steps;
@@ -8209,7 +8404,7 @@ function bigaPanel(){let m=bigaMinutes(),end=new Date(bigaTarget),start=new Date
   else checks.delete(i);
   const recipe = data[idx];
   document.querySelector('#progress').value = recipeProgress(recipe);
-  if (openSavedEntry && (!hasRollStockgareChoice(recipe) || rollStockgareCold === (openSavedEntry.settings?.rollStockgareCold !== false)) && (!data[idx].calzone || calzoneMethod === (openSavedEntry.settings?.calzoneMethod ?? 'fried')) && (!recipe.briocheVariants || briocheVariant === (openSavedEntry.settings?.briocheVariant ?? 'traditional')) && (!recipe.waffleVariants || waffleVariant === (openSavedEntry.settings?.waffleVariant ?? 'buttermilk')) && (!recipe.berlinerVariants || berlinerVariant === (openSavedEntry.settings?.berlinerVariant ?? 'traditional')) && (!recipe.lasagneVariants || (lasagneVariant===(openSavedEntry.settings?.lasagneVariant||'traditional') && lasagneForm===selectedLasagneForm(openSavedEntry.settings?.lasagneForm))) && (!hasGanacheChoice(recipe) || withGanache===ganacheSelected(recipe,openSavedEntry.settings))) {
+  if (openSavedEntry && (!hasRollStockgareChoice(recipe) || rollStockgareCold === (openSavedEntry.settings?.rollStockgareCold !== false)) && (!data[idx].calzone || calzoneMethod === (openSavedEntry.settings?.calzoneMethod ?? 'fried')) && (!recipe.briocheVariants || briocheVariant === (openSavedEntry.settings?.briocheVariant ?? 'traditional')) && (!recipe.waffleVariants || waffleVariant === (openSavedEntry.settings?.waffleVariant ?? 'buttermilk')) && (!recipe.berlinerVariants || berlinerVariant === (openSavedEntry.settings?.berlinerVariant ?? 'traditional')) && (!recipe.lasagneVariants || (lasagneVariant===(openSavedEntry.settings?.lasagneVariant||'traditional') && lasagneForm===selectedLasagneForm(openSavedEntry.settings?.lasagneForm) && lasagneSauceSettings(openSavedEntry.settings).type===lasagneSauce && lasagneSauceSettings(openSavedEntry.settings).homemade===lasagneHomemade)) && (!hasGanacheChoice(recipe) || withGanache===ganacheSelected(recipe,openSavedEntry.settings))) {
     openSavedEntry.checks = [...checks];
     persistSavedRecipes();
   }
@@ -8715,7 +8910,7 @@ function createBakePlanner() {
   }
 
   function phases(recipe, entry, plan) {
-    const raw = recipeSteps(recipe, entry.settings?.bigaTemp ?? 22, entry.settings?.weight, entry.settings?.cakePan, entry.settings?.calzoneMethod, entry.settings?.briocheVariant, entry.settings?.waffleVariant, entry.settings?.berlinerVariant, ganacheSelected(recipe,entry.settings), entry.settings?.lasagneVariant);
+    const raw = recipeSteps(recipe, entry.settings?.bigaTemp ?? 22, entry.settings?.weight, entry.settings?.cakePan, entry.settings?.calzoneMethod, entry.settings?.briocheVariant, entry.settings?.waffleVariant, entry.settings?.berlinerVariant, ganacheSelected(recipe,entry.settings), entry.settings?.lasagneVariant,entry.settings?.lasagneSauce,entry.settings?.lasagneHomemade);
     const result = raw.map(([name, text, note = ''], index) => ({
       id: String(index), name, note, range: /^(Pfannkuchen ausbacken|Crêpes ausbacken|Waffeln backen|Frittieren)$/.test(name) && /pro (?:Stück|Backrunde|Seite)/i.test(note) ? null : parseDuration(text), oven: /^(Backen|Grillen)$/.test(name)
     })).filter(phase => activeRecipeStep(recipe, Number(phase.id), plan.cold ?? (entry.settings?.rollStockgareCold !== false)));
