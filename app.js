@@ -6097,7 +6097,7 @@ function lasagneControls(recipe) {
   return `<fieldset class="stockgare-controls"><legend>Variante</legend><div class="cake-presets pizza-presets" aria-label="Lasagne-Variante">${Object.entries(recipe.lasagneVariants).map(([v,d])=>`<button type="button" class="${lasagneVariant===v?'active':''}" aria-pressed="${lasagneVariant===v}" onclick="setLasagneChoice('${v}',lasagneForm)"><strong>${esc(d.label)}</strong></button>`).join('')}</div></fieldset>
   <fieldset class="stockgare-controls"><legend>Auflaufform · IKEA MIXTUR</legend><div class="cake-presets pizza-presets" aria-label="Auflaufform">${Object.entries(lasagneForms).map(([v,d])=>`<button type="button" class="${lasagneForm===v?'active':''}" aria-pressed="${lasagneForm===v}" onclick="setLasagneChoice(lasagneVariant,'${v}')"><strong>${esc(d.label)} · ${esc(d.dimensions)}</strong><small>${d.volume.toLocaleString('de-DE')} l · ${esc(d.portions)}</small></button>`).join('')}</div></fieldset>
   <p class="note muted">Mengen passend zur gewählten Form. Die kleine MIXTUR fasst 1,5 l, die große 3,7 l. Füllhöhe mit etwas Abstand zum Rand.</p>
-  ${lasagneSauceControls()}${lasagneVariant==='maggi'?'<p class="note muted">Vorläufiges Rezept nach Johns Einkaufsliste</p>':''}`;
+  ${lasagneSauceControls()}`;
 }
 function setLasagneChoice(variant,form) {
   const recipe=data[idx];
