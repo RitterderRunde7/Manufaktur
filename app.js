@@ -5372,28 +5372,28 @@ data.push({
   "steps": [
     [
       "Ragù ansetzen",
-      "20min",
-      "Pancetta, Gemüse und Rinderhack anbraten"
+      "20–25min",
+      "Pancetta auslassen · Gemüse anschwitzen · Rinderhack bräunen · Wein"
     ],
     [
       "Ragù köcheln",
       "120min",
-      "Bei niedriger Hitze · sämig einkochen"
+      "Bei niedriger Hitze · Brühe nach Bedarf · gegen Ende Milch"
     ],
     [
       "Béchamel kochen",
       "15min",
-      "Mehlschwitze, Milch und Muskat"
+      "Parallel zum Ragù · Butter, Mehl, Milch · Schneebesen"
     ],
     [
       "Lasagne schichten",
       "15min",
-      "Ragù · Platten · Béchamel · Parmesan"
+      "Ragù · Platten · Béchamel · Parmesan · Rand frei lassen"
     ],
     [
       "Backen",
       "35–45min",
-      "180 °C Ober-/Unterhitze · mittlere Schiene"
+      "180 °C Ober-/Unterhitze · mittlere Schiene · Messerprobe"
     ],
     [
       "Ruhen lassen",
@@ -5402,12 +5402,12 @@ data.push({
     ]
   ],
   "notes": [
-    "Pancetta fein würfeln. Zwiebeln, Karotten und Sellerie fein hacken. Pancetta mit Olivenöl auslassen, Gemüse darin bei mittlerer Hitze weich dünsten. Rinderhack dazugeben und bei höherer Hitze krümelig anbraten. Mit Wein ablöschen und einkochen lassen.",
-    "Tomatenmark kurz mitrösten. Passierte Tomaten und etwas Brühe einrühren. Das Ragù etwa zwei Stunden leise köcheln lassen; bei Bedarf schluckweise Brühe zugeben. Gegen Ende Milch einrühren und mit Salz und Pfeffer abschmecken. Das Ragù soll dickflüssig, aber zum Schichten noch gut streichfähig sein.",
-    "Butter in einem Topf schmelzen und Mehl darin unter Rühren kurz anschwitzen, ohne es zu bräunen. Milch nach und nach mit einem Schneebesen einarbeiten. Aufkochen und bei kleiner Hitze unter Rühren etwa 8–10 Minuten köcheln lassen. Mit Salz und Muskat abschmecken.",
-    "Die Ofenform leicht mit Butter einfetten. Eine dünne Schicht Ragù und Béchamel auf dem Boden verteilen. Lasagneplatten dicht nebeneinander einlegen; gegebenenfalls passend brechen. Abwechselnd Ragù, Béchamel, Parmesan und Lasagneplatten schichten. Bei ungekochten Platten alle Ränder gut mit Sauce bedecken. Die oberste Plattenschicht mit Béchamel und Parmesan abschließen. Etwas Platz zum Rand lassen.",
-    "Bei 180 °C Ober-/Unterhitze auf der mittleren Schiene etwa 35–45 Minuten backen (je nach Platten und Form). Mit einem Messer in der Mitte prüfen: Die Platten sollen weich sein, die Füllung durchgehend heiß und der Parmesan goldbraun. Falls die Oberfläche zu dunkel wird, locker abdecken.",
-    "Die Lasagne vor dem Anschneiden 10–15 Minuten ruhen lassen, damit die Schichten etwas fester werden."
+    "1. Pancetta in kleine Würfel schneiden. Zwiebel, Karotten und Staudensellerie putzen und möglichst fein würfeln (etwa 3–5 mm). Parmesan frisch reiben und beiseitestellen. Für die spätere Béchamel Milch, Mehl und Butter abwiegen.\n\n2. Eine große, schwere Pfanne oder einen Topf bei mittlerer Hitze erwärmen. Pancetta mit dem Olivenöl hineingeben und langsam auslassen, bis Fett austritt. Das Gemüse hinzufügen und 8–10 Minuten sanft weich dünsten. Es soll nicht dunkel werden.\n\n3. Die Hitze erhöhen, Rinderhack nach und nach zugeben und mit einem Holzlöffel zerteilen. Kräftig anbraten, bis das Fleisch gebräunt ist und überschüssiges Wasser verdampft ist. Bei einer kleinen Pfanne lieber in zwei Durchgängen braten.\n\n4. Mit dem Wein ablöschen, den Bratensatz vom Boden lösen und den Wein fast vollständig einkochen lassen. Das Fleisch soll nicht in einer wässrigen Flüssigkeit schwimmen.",
+    "1. Die Hitze reduzieren. Tomatenmark einarbeiten und etwa 1 Minute unter Rühren mitrösten. Passierte Tomaten und zunächst einen Teil der Brühe dazugeben. Aufkochen lassen, dann auf kleine Hitze zurückschalten.\n\n2. Das Ragù etwa 2 Stunden leise köcheln lassen. Den Deckel einen Spalt offen lassen. Etwa alle 15–20 Minuten umrühren, besonders am Topfboden. Wenn es zu trocken wird, etwas von der restlichen Brühe nachgießen. Nicht alles auf einmal zugießen.\n\n3. Gegen Ende die Milch einrühren und die Sauce ohne Deckel weiter einkochen lassen. Mit Salz und Pfeffer abschmecken. Das Ragù ist fertig, wenn es dunkelrot-braun, sämig und fleischreich ist: Beim Durchziehen eines Kochlöffels bleibt kurz eine sichtbare Spur zurück. Es soll sich noch gut verstreichen lassen, aber keine freie Flüssigkeit am Boden haben.\n\nWährend der letzten 20–30 Minuten die Béchamelsauce vorbereiten. So laufen beide Arbeitsschritte zeitgleich.",
+    "1. Butter bei mittlerer bis niedriger Hitze in einem separaten Topf schmelzen. Das Mehl auf einmal hinzufügen und mit einem Schneebesen etwa 2–3 Minuten rühren. Ziel ist eine helle, glatte Mehlschwitze, nicht eine braune Masse.\n\n2. Milch zunächst in kleinen Portionen zugießen. Jede Portion vollständig glatt rühren, bevor die nächste folgt. Wenn die Mischung glatt und flüssiger ist, die restliche Milch nach und nach eingießen.\n\n3. Unter Rühren kurz aufkochen und bei kleiner Hitze 8–10 Minuten sanft köcheln. Den Schneebesen auch am Topfboden und am Rand entlangführen, damit nichts anbrennt. Mit Salz und frisch geriebenem Muskat abschmecken.\n\n4. Die fertige Béchamel ist hell, cremig und klümpchenfrei. Sie soll einen Löffel dünn überziehen und trotzdem gut fließen. Ist sie zu dick, etwas Milch unterrühren; ist sie zu flüssig, kurz weiterköcheln. Nicht völlig auskühlen lassen, da sie beim Abkühlen fester wird.",
+    "1. Den Backofen auf 180 °C Ober-/Unterhitze vorheizen. Die gewählte Glasauflaufform leicht mit Butter einfetten. Das Ragù und die Béchamel griffbereit stellen. Bei trockenen Lasagneplatten, die laut Packung ohne Vorkochen verwendet werden, direkt schichten. Platten, die vorgekocht werden müssen, nach Packungsangabe vorbereiten und kurz abtropfen lassen.\n\n2. Den Boden mit einer dünnen Mischung aus Ragù und Béchamel bedecken, damit keine Nudelplatte auf trockenem Glas liegt. Die erste Lage Lasagneplatten dicht nebeneinander einlegen. Bei Bedarf Platten zurechtbrechen, um die Ecken auszufüllen; nur geringfügig überlappen lassen.\n\n3. Auf den Platten eine gleichmäßige Schicht Ragù und anschließend etwas Béchamel verteilen. Mit fein geriebenem Parmesan bestreuen. Die nächste Lage Platten einlegen und den Vorgang wiederholen. Je nach Form und Plattendicke entstehen mehrere dünne Lagen; typischerweise etwa 4–5 bei trockenen Platten. Nicht zu dick einzelne Saucenschichten auftragen.\n\n4. Für den Abschluss etwas Ragù und Béchamel zurückbehalten. Die letzte Lage Nudelplatten vollständig mit beiden Saucen bedecken und mit dem restlichen Parmesan bestreuen. Besonders die Ecken und Ränder der Nudeln müssen feucht bedeckt sein. Rundum etwa 0,5–1 cm Platz zum oberen Formrand lassen. Passt nicht alles hinein, den Rest lieber separat in einer kleinen ofenfesten Form backen.",
+    "1. Die gefüllte Glasform auf ein Backblech oder den Rost auf der mittleren Schiene stellen. Bei 180 °C Ober-/Unterhitze etwa 35–45 Minuten backen, wenn trockene Lasagneplatten verwendet werden. Bei frischen oder vorgekochten Platten bereits nach 25–30 Minuten kontrollieren. Die Packungsangabe ist dabei ebenfalls wichtig.\n\n2. Ist die Oberfläche früh goldbraun, die Form bei Bedarf locker mit Alufolie abdecken. Die Folie soll den Käse nicht berühren. Gegen Ende abnehmen, damit die Kruste Farbe bekommt.\n\n3. Zur Garprobe ein dünnes Messer von oben in die Mitte bis fast zum Boden stechen. Es muss sich ohne harten Widerstand durch alle Nudelschichten führen lassen. Die Füllung soll auch in der Mitte durchgehend heiß sein, an den Rändern darf Sauce leicht blubbern. Goldbrauner Parmesan alleine ist noch kein Zeichen, dass trockene Nudelplatten gar sind. Bei harten Platten noch einige Minuten backen und erneut prüfen.",
+    "Die Glasform vorsichtig aus dem Ofen holen und auf einen trockenen, hitzebeständigen Untersetzer stellen, nicht auf eine kalte oder nasse Fläche. Die Lasagne 10–15 Minuten ruhen lassen. Dadurch setzt sich die Sauce und die Lagen bleiben beim Schneiden stabiler.\n\nMit einem Messer rechteckige Portionen schneiden und mit einem flachen Pfannenwender aus der Form heben. Die Schnittfläche soll mehrere klar erkennbare Nudellagen, saftiges Ragù und Béchamel zeigen. Bei Bedarf am Tisch noch etwas frisch geriebenen Parmesan darübergeben."
   ],
   "pic": "assets/lasagne-entwurf.svg",
   "alt": "Lasagne – Rezeptfoto folgt",
@@ -5415,7 +5415,7 @@ data.push({
   "lasagneVariants": {
     "traditional": {
       "label": "Traditionell",
-      "time": "ca. 3 h",
+      "time": "ca. 3 h 30 min",
       "ing": [
         [
           "Rinderhackfleisch (g)",
@@ -5547,28 +5547,28 @@ data.push({
       "steps": [
         [
           "Ragù ansetzen",
-          "20min",
-          "Pancetta, Gemüse und Rinderhack anbraten"
+          "20–25min",
+          "Pancetta auslassen · Gemüse anschwitzen · Rinderhack bräunen · Wein"
         ],
         [
           "Ragù köcheln",
           "120min",
-          "Bei niedriger Hitze · sämig einkochen"
+          "Bei niedriger Hitze · Brühe nach Bedarf · gegen Ende Milch"
         ],
         [
           "Béchamel kochen",
           "15min",
-          "Mehlschwitze, Milch und Muskat"
+          "Parallel zum Ragù · Butter, Mehl, Milch · Schneebesen"
         ],
         [
           "Lasagne schichten",
           "15min",
-          "Ragù · Platten · Béchamel · Parmesan"
+          "Ragù · Platten · Béchamel · Parmesan · Rand frei lassen"
         ],
         [
           "Backen",
           "35–45min",
-          "180 °C Ober-/Unterhitze · mittlere Schiene"
+          "180 °C Ober-/Unterhitze · mittlere Schiene · Messerprobe"
         ],
         [
           "Ruhen lassen",
@@ -5577,17 +5577,17 @@ data.push({
         ]
       ],
       "notes": [
-        "Pancetta fein würfeln. Zwiebeln, Karotten und Sellerie fein hacken. Pancetta mit Olivenöl auslassen, Gemüse darin bei mittlerer Hitze weich dünsten. Rinderhack dazugeben und bei höherer Hitze krümelig anbraten. Mit Wein ablöschen und einkochen lassen.",
-        "Tomatenmark kurz mitrösten. Passierte Tomaten und etwas Brühe einrühren. Das Ragù etwa zwei Stunden leise köcheln lassen; bei Bedarf schluckweise Brühe zugeben. Gegen Ende Milch einrühren und mit Salz und Pfeffer abschmecken. Das Ragù soll dickflüssig, aber zum Schichten noch gut streichfähig sein.",
-        "Butter in einem Topf schmelzen und Mehl darin unter Rühren kurz anschwitzen, ohne es zu bräunen. Milch nach und nach mit einem Schneebesen einarbeiten. Aufkochen und bei kleiner Hitze unter Rühren etwa 8–10 Minuten köcheln lassen. Mit Salz und Muskat abschmecken.",
-        "Die Ofenform leicht mit Butter einfetten. Eine dünne Schicht Ragù und Béchamel auf dem Boden verteilen. Lasagneplatten dicht nebeneinander einlegen; gegebenenfalls passend brechen. Abwechselnd Ragù, Béchamel, Parmesan und Lasagneplatten schichten. Bei ungekochten Platten alle Ränder gut mit Sauce bedecken. Die oberste Plattenschicht mit Béchamel und Parmesan abschließen. Etwas Platz zum Rand lassen.",
-        "Bei 180 °C Ober-/Unterhitze auf der mittleren Schiene etwa 35–45 Minuten backen (je nach Platten und Form). Mit einem Messer in der Mitte prüfen: Die Platten sollen weich sein, die Füllung durchgehend heiß und der Parmesan goldbraun. Falls die Oberfläche zu dunkel wird, locker abdecken.",
-        "Die Lasagne vor dem Anschneiden 10–15 Minuten ruhen lassen, damit die Schichten etwas fester werden."
+        "1. Pancetta in kleine Würfel schneiden. Zwiebel, Karotten und Staudensellerie putzen und möglichst fein würfeln (etwa 3–5 mm). Parmesan frisch reiben und beiseitestellen. Für die spätere Béchamel Milch, Mehl und Butter abwiegen.\n\n2. Eine große, schwere Pfanne oder einen Topf bei mittlerer Hitze erwärmen. Pancetta mit dem Olivenöl hineingeben und langsam auslassen, bis Fett austritt. Das Gemüse hinzufügen und 8–10 Minuten sanft weich dünsten. Es soll nicht dunkel werden.\n\n3. Die Hitze erhöhen, Rinderhack nach und nach zugeben und mit einem Holzlöffel zerteilen. Kräftig anbraten, bis das Fleisch gebräunt ist und überschüssiges Wasser verdampft ist. Bei einer kleinen Pfanne lieber in zwei Durchgängen braten.\n\n4. Mit dem Wein ablöschen, den Bratensatz vom Boden lösen und den Wein fast vollständig einkochen lassen. Das Fleisch soll nicht in einer wässrigen Flüssigkeit schwimmen.",
+        "1. Die Hitze reduzieren. Tomatenmark einarbeiten und etwa 1 Minute unter Rühren mitrösten. Passierte Tomaten und zunächst einen Teil der Brühe dazugeben. Aufkochen lassen, dann auf kleine Hitze zurückschalten.\n\n2. Das Ragù etwa 2 Stunden leise köcheln lassen. Den Deckel einen Spalt offen lassen. Etwa alle 15–20 Minuten umrühren, besonders am Topfboden. Wenn es zu trocken wird, etwas von der restlichen Brühe nachgießen. Nicht alles auf einmal zugießen.\n\n3. Gegen Ende die Milch einrühren und die Sauce ohne Deckel weiter einkochen lassen. Mit Salz und Pfeffer abschmecken. Das Ragù ist fertig, wenn es dunkelrot-braun, sämig und fleischreich ist: Beim Durchziehen eines Kochlöffels bleibt kurz eine sichtbare Spur zurück. Es soll sich noch gut verstreichen lassen, aber keine freie Flüssigkeit am Boden haben.\n\nWährend der letzten 20–30 Minuten die Béchamelsauce vorbereiten. So laufen beide Arbeitsschritte zeitgleich.",
+        "1. Butter bei mittlerer bis niedriger Hitze in einem separaten Topf schmelzen. Das Mehl auf einmal hinzufügen und mit einem Schneebesen etwa 2–3 Minuten rühren. Ziel ist eine helle, glatte Mehlschwitze, nicht eine braune Masse.\n\n2. Milch zunächst in kleinen Portionen zugießen. Jede Portion vollständig glatt rühren, bevor die nächste folgt. Wenn die Mischung glatt und flüssiger ist, die restliche Milch nach und nach eingießen.\n\n3. Unter Rühren kurz aufkochen und bei kleiner Hitze 8–10 Minuten sanft köcheln. Den Schneebesen auch am Topfboden und am Rand entlangführen, damit nichts anbrennt. Mit Salz und frisch geriebenem Muskat abschmecken.\n\n4. Die fertige Béchamel ist hell, cremig und klümpchenfrei. Sie soll einen Löffel dünn überziehen und trotzdem gut fließen. Ist sie zu dick, etwas Milch unterrühren; ist sie zu flüssig, kurz weiterköcheln. Nicht völlig auskühlen lassen, da sie beim Abkühlen fester wird.",
+        "1. Den Backofen auf 180 °C Ober-/Unterhitze vorheizen. Die gewählte Glasauflaufform leicht mit Butter einfetten. Das Ragù und die Béchamel griffbereit stellen. Bei trockenen Lasagneplatten, die laut Packung ohne Vorkochen verwendet werden, direkt schichten. Platten, die vorgekocht werden müssen, nach Packungsangabe vorbereiten und kurz abtropfen lassen.\n\n2. Den Boden mit einer dünnen Mischung aus Ragù und Béchamel bedecken, damit keine Nudelplatte auf trockenem Glas liegt. Die erste Lage Lasagneplatten dicht nebeneinander einlegen. Bei Bedarf Platten zurechtbrechen, um die Ecken auszufüllen; nur geringfügig überlappen lassen.\n\n3. Auf den Platten eine gleichmäßige Schicht Ragù und anschließend etwas Béchamel verteilen. Mit fein geriebenem Parmesan bestreuen. Die nächste Lage Platten einlegen und den Vorgang wiederholen. Je nach Form und Plattendicke entstehen mehrere dünne Lagen; typischerweise etwa 4–5 bei trockenen Platten. Nicht zu dick einzelne Saucenschichten auftragen.\n\n4. Für den Abschluss etwas Ragù und Béchamel zurückbehalten. Die letzte Lage Nudelplatten vollständig mit beiden Saucen bedecken und mit dem restlichen Parmesan bestreuen. Besonders die Ecken und Ränder der Nudeln müssen feucht bedeckt sein. Rundum etwa 0,5–1 cm Platz zum oberen Formrand lassen. Passt nicht alles hinein, den Rest lieber separat in einer kleinen ofenfesten Form backen.",
+        "1. Die gefüllte Glasform auf ein Backblech oder den Rost auf der mittleren Schiene stellen. Bei 180 °C Ober-/Unterhitze etwa 35–45 Minuten backen, wenn trockene Lasagneplatten verwendet werden. Bei frischen oder vorgekochten Platten bereits nach 25–30 Minuten kontrollieren. Die Packungsangabe ist dabei ebenfalls wichtig.\n\n2. Ist die Oberfläche früh goldbraun, die Form bei Bedarf locker mit Alufolie abdecken. Die Folie soll den Käse nicht berühren. Gegen Ende abnehmen, damit die Kruste Farbe bekommt.\n\n3. Zur Garprobe ein dünnes Messer von oben in die Mitte bis fast zum Boden stechen. Es muss sich ohne harten Widerstand durch alle Nudelschichten führen lassen. Die Füllung soll auch in der Mitte durchgehend heiß sein, an den Rändern darf Sauce leicht blubbern. Goldbrauner Parmesan alleine ist noch kein Zeichen, dass trockene Nudelplatten gar sind. Bei harten Platten noch einige Minuten backen und erneut prüfen.",
+        "Die Glasform vorsichtig aus dem Ofen holen und auf einen trockenen, hitzebeständigen Untersetzer stellen, nicht auf eine kalte oder nasse Fläche. Die Lasagne 10–15 Minuten ruhen lassen. Dadurch setzt sich die Sauce und die Lagen bleiben beim Schneiden stabiler.\n\nMit einem Messer rechteckige Portionen schneiden und mit einem flachen Pfannenwender aus der Form heben. Die Schnittfläche soll mehrere klar erkennbare Nudellagen, saftiges Ragù und Béchamel zeigen. Bei Bedarf am Tisch noch etwas frisch geriebenen Parmesan darübergeben."
       ]
     },
     "keto": {
       "label": "Keto",
-      "time": "ca. 1 h 20 min",
+      "time": "ca. 1 h 25 min",
       "ing": [
         [
           "Zucchini (g)",
@@ -5689,28 +5689,28 @@ data.push({
       "steps": [
         [
           "Zucchiniplatten vorbereiten",
-          "30min",
-          "4–5 mm · salzen, abtupfen, bei 210 °C vorrösten"
+          "30–40min",
+          "4–5 mm · 10 min salzen · abtupfen · 210 °C vorrösten"
         ],
         [
           "Hackfleischsauce kochen",
-          "20min",
-          "Sämig einkochen"
+          "20–25min",
+          "Parallel zum Rösten · kräftig anbraten · sämig einkochen"
         ],
         [
           "Käsesauce herstellen",
-          "5min",
-          "Sahne · Frischkäse · Parmesan"
+          "5–10min",
+          "Sahne · Frischkäse · Parmesan · sanft schmelzen"
         ],
         [
           "Lasagne schichten",
-          "10min",
-          "Zucchiniplatten statt Nudeln"
+          "10–15min",
+          "Zucchiniplatten · Hackfleischsauce · Käsesauce · Mozzarella"
         ],
         [
           "Backen",
           "25–35min",
-          "190 °C Ober-/Unterhitze · mittlere Schiene"
+          "190 °C Ober-/Unterhitze · mittlere Schiene · Messerprobe"
         ],
         [
           "Ruhen lassen",
@@ -5719,12 +5719,12 @@ data.push({
         ]
       ],
       "notes": [
-        "Die Zucchini längs in etwa 4–5 mm dicke Scheiben schneiden. Leicht salzen, etwa 10 Minuten Wasser ziehen lassen und sorgfältig abtupfen. Mit wenig Olivenöl bepinseln und in einer Lage auf Backbleche legen. Bei 210 °C Ober-/Unterhitze etwa 12–18 Minuten vorrösten, bis die Scheiben biegsam sind und Feuchtigkeit verloren haben. Alternativ portionsweise in einer heißen Pfanne beidseitig kurz anbraten. Danach nochmals abtupfen. Die Scheiben ersetzen die Lasagneplatten.",
-        "Zwiebeln und Knoblauch fein hacken. Hackfleisch in Olivenöl krümelig anbraten, Zwiebeln und Knoblauch mitdünsten. Tomatenmark kurz anrösten, passierte Tomaten und Oregano zugeben. Offen einkochen, bis die Sauce dick ist und kaum freie Flüssigkeit enthält. Würzen.",
-        "Die Sahne erwärmen, Frischkäse und Parmesan unter Rühren darin schmelzen. Bei niedriger Hitze kurz eindicken lassen, nicht sprudelnd kochen. Diese Käsesauce ersetzt die mehlhaltige Béchamel.",
-        "Etwas Hackfleischsauce auf dem Boden verteilen. Zucchinischeiben möglichst lückenlos nebeneinander schichten, dann Hackfleisch- und Käsesauce daraufgeben. Wiederholen und mit Käsesauce sowie geriebenem Mozzarella abschließen. Platz zum Rand lassen.",
-        "Bei 190 °C Ober-/Unterhitze auf der mittleren Schiene ungefähr 25–35 Minuten backen, bis die Oberfläche goldbraun, die Zucchini weich und die Mitte durchgehend heiß ist.",
-        "Vor dem Portionieren mindestens 15 Minuten ruhen lassen. Dadurch sind die Schichten stabiler. Die Variante enthält keine klassischen Nudelplatten oder Mehl in der Käsesauce; die tatsächlichen Kohlenhydrate hängen von den Produkten und der Portionsgröße ab."
+        "1. Zucchini waschen, die Enden entfernen und mit der Mandoline oder einem langen scharfen Messer längs in etwa 4–5 mm dicke Scheiben schneiden. Die langen Platten ersetzen die Nudeln; keine runden Zucchinischeiben schneiden. Bei einer Mandoline einen Fingerschutz verwenden.\n\n2. Die Scheiben nebeneinander auf Küchenpapier oder ein Gitter legen, beidseitig sehr leicht salzen und 10 Minuten Wasser ziehen lassen. Anschließend sorgfältig mit Küchenpapier abtupfen.\n\n3. Den Backofen auf 210 °C Ober-/Unterhitze vorheizen. Ein oder mehrere Bleche mit Backpapier auslegen. Zucchiniplatten in nur einer Lage darauf verteilen, ohne sie zu überlappen. Mit wenig Olivenöl bepinseln und etwa 12–18 Minuten rösten. Je nach Dicke kann es etwas länger dauern. Bei mehreren Durchgängen die Bleche nacheinander rösten oder geeignetes Umluftprogramm nutzen.\n\n4. Die fertigen Platten sollen weich, biegsam und an wenigen Stellen leicht gebräunt sein. Es soll möglichst wenig Feuchtigkeit austreten. Auf Küchenpapier legen und nochmals abtupfen. Alternativ portionsweise in einer heißen Pfanne beidseitig kurz braten und abtropfen lassen. Entscheidend ist, dass keine nassen Scheiben in die Lasagne gelangen.",
+        "1. Zwiebel und Knoblauch fein hacken. Eine breite Pfanne auf mittlerer bis hoher Hitze erwärmen, Öl hineingeben, Rinderhack hinzufügen und krümelig braun braten. Es soll gebraten werden, nicht im eigenen Saft kochen.\n\n2. Sobald das Fleisch gebräunt ist, die Hitze etwas reduzieren und Zwiebeln sowie Knoblauch dazugeben. Einige Minuten mitdünsten, ohne den Knoblauch dunkel werden zu lassen. Tomatenmark einrühren und kurz mitrösten.\n\n3. Passierte Tomaten und Oregano zugeben. Die Sauce offen bei mittlerer bis niedriger Hitze etwa 10–15 Minuten einkochen lassen, gelegentlich umrühren. Mit Salz und Pfeffer vorsichtig abschmecken; der Käse und die gesalzenen Zucchini bringen ebenfalls Salz mit.\n\nDie fertige Hackfleischsauce muss sämig sein und darf keine freie Flüssigkeit absondern. Da Zucchini anders als Nudeln kaum Sauce aufsaugen, sollen beide Bestandteile vor dem Schichten möglichst wenig überschüssiges Wasser enthalten.",
+        "1. Die Sahne in einem kleinen Topf bei niedriger bis mittlerer Hitze erwärmen, nicht sprudelnd kochen. Frischkäse portionsweise einrühren, sodass er gleichmäßig schmilzt.\n\n2. Den frisch geriebenen Parmesan hinzufügen und unter sanftem Rühren vollständig schmelzen lassen. Nicht stark aufkochen. Bei niedriger Hitze bis zur gewünschten Konsistenz leicht einkochen.\n\nDie Käsesauce soll glatt, cremig und ausreichend dick zum Verstreichen sein. Sie ersetzt die klassische mehlhaltige Béchamel. Es werden weder Mehl noch Stärke zum Andicken benötigt. Den Mozzarella für die oberste Schicht beiseitestellen.",
+        "1. Den Backofen für die fertige Lasagne auf 190 °C Ober-/Unterhitze einstellen. Eine dünne Schicht Hackfleischsauce auf dem Boden der Glasform verteilen.\n\n2. Die vorgerösteten, abgetupften Zucchiniplatten dicht nebeneinander in die Form legen. Falls nötig, einzelne Scheiben auf die passende Länge zuschneiden. Überlappungen möglichst klein halten, damit die Lagen gleichmäßig bleiben.\n\n3. Eine Schicht Hackfleischsauce auf den Zucchiniplatten verteilen und mit Käsesauce bedecken. Anschließend wieder Zucchiniplatten einlegen. Wiederholen, bis mehrere gleichmäßige Lagen entstanden sind. Die Saucen nicht in einer dicken, wässrigen Lage auftragen.\n\n4. Die letzte Zucchinilage mit Käsesauce bestreichen und den geriebenen Mozzarella gleichmäßig darauf verteilen. Möglichst wasserarmen geriebenen Mozzarella nutzen, nicht eine tropfnasse Mozzarellakugel. Etwa 0,5–1 cm Platz zum oberen Formrand lassen. Bei überschüssiger Füllung den Rest separat backen.",
+        "Die Form auf der mittleren Schiene bei 190 °C Ober-/Unterhitze ungefähr 25–35 Minuten backen. Da Hackfleisch und Zucchini bereits vorgegart sind, geht es vor allem darum, die Schichten gemeinsam zu erhitzen und den Käse zu überbacken.\n\nDie Oberfläche soll gleichmäßig goldbraun sein. Steche ein dünnes Messer von oben in die Mitte bis fast zum Boden: Die Zucchiniplatten müssen weich sein und dürfen nicht hart oder roh wirken; die Füllung soll in der Mitte durchgehend heiß sein. Falls der Käse zu dunkel wird, locker abdecken und gegen Ende wieder freilegen.",
+        "Die Glasform auf einen trockenen, hitzebeständigen Untersetzer stellen. Die Keto-Lasagne mindestens 15 Minuten, bei sehr weichen Schichten auch etwas länger, ruhen lassen.\n\nMit einem Messer in Portionen teilen und mit einem flachen Pfannenwender herausheben. Ziel sind saftige, aber möglichst stabile Schichten aus Zucchiniplatten, Hackfleischsauce und cremiger Käsesauce; es soll sich keine größere Wasserlache am Boden bilden.\n\nSollte sie trotzdem zu viel Wasser enthalten, beim nächsten Mal die Zucchini etwas länger vorrösten und sorgfältiger abtupfen sowie die Hackfleischsauce stärker einkochen. Das Rezept verzichtet auf normale Nudelplatten und mehlhaltige Sauce; der Kohlenhydratgehalt hängt von den verwendeten Produkten und der Portion ab."
       ]
     },
     "maggi": {
@@ -5990,10 +5990,19 @@ function setLasagneSauce(type,homemade) {
  render(); if(started)app.querySelector('#work').dataset.started=started;
  window.scrollTo({top:scroll,behavior:'instant'});writeRecipeHistory();
 }
+
+function lasagneSizedPreparation(preparation,settings) {
+ if(settings.lasagneVariant==='maggi'||settings.lasagneForm!=='small')return preparation;
+ const keto=settings.lasagneVariant==='keto',duration=keto?'20–30min':'30–40min',notes=preparation.notes.slice();
+ const index=preparation.steps.findIndex(x=>x[0]==='Backen');
+ if(index>=0)notes[index]=notes[index].replace(keto?'25–35 Minuten':'35–45 Minuten',keto?'20–30 Minuten':'30–40 Minuten');
+ return {...preparation,steps:preparation.steps.map((x,i)=>i===index?[x[0],duration,x[2]]:x),notes};
+}
+
 function lasagnePreparation(recipe,settings={}) {
  if(!recipe?.lasagneVariants)return null;
  const v=settings.lasagneVariant||'traditional',base=lasagneVariantData(recipe,v),{type,homemade}=lasagneSauceSettings(settings);
- if((v==='traditional'&&type==='bechamel'&&homemade)||(v==='keto'&&type==='cheese')||(v==='maggi'&&type==='none'))return base;
+ if((v==='traditional'&&type==='bechamel'&&homemade)||(v==='keto'&&type==='cheese')||(v==='maggi'&&type==='none'))return lasagneSizedPreparation(base,settings);
  const label=lasagneSauces[type].label,steps=base.steps.map(x=>x.slice()),notes=base.notes.slice();
  const prep=type==='bechamel'?(homemade?'Béchamelsauce nach dem Grundrezept frisch zubereiten.':'Die fertige Béchamelsauce glatt rühren und bereitstellen.'):(homemade?'Crème fraîche nach dem Grundrezept am Vortag herstellen und kalt bereitstellen.':'Die fertige Crème fraîche glatt rühren und bereitstellen.');
  const prepStep=[label+' vorbereiten',type==='bechamel'&&homemade?'15min':'5min',type==='creme'&&homemade?'Grundrezept schon am Vortag vorbereiten':homemade?'Siehe Grundrezept':'Fertige Sauce bereitstellen'];
@@ -6011,7 +6020,7 @@ function lasagnePreparation(recipe,settings={}) {
      notes[3]='Etwas Hackfleischsauce auf dem Boden verteilen. Vorgeröstete Zucchinischeiben, Hackfleischsauce und Crème fraîche abwechselnd schichten. Mit Crème fraîche und geriebenem Mozzarella abschließen. Platz zum Rand lassen.';
    }
  }
- return {...base,steps,notes};
+ return lasagneSizedPreparation({...base,steps,notes},settings);
 }
 
 function lasagneVariantData(recipe, variant='traditional') {
@@ -7747,7 +7756,7 @@ function bienenstichCreamMarkup(recipe) {
     ${photo(3)}`;
 }
 function recipeNotesMarkup(recipe) {
-  if(recipe.lasagneVariants) {const v=lasagnePreparation(recipe,liveLasagneSettings());return v.notes.map((note,i)=>`<h3>${esc(v.steps[i][0])}</h3><p class="note">${esc(note)}</p>`).join('');}
+  if(recipe.lasagneVariants) {const v=lasagnePreparation(recipe,liveLasagneSettings());return v.notes.map((note,i)=>`<h3>${lasagneVariant==='maggi'?'':(i+1)+'. '}${esc(v.steps[i][0])}</h3>${note.split(/\n\n+/).map(p=>`<p class="note">${esc(p)}</p>`).join('')}`).join('');}
   if (recipe.ganache) return ganachePreparation(recipe);
   if (isMuffin(recipe)) {
     const fill=muffinPan==='paper'?'Papierförmchen in ein Muffinblech stellen. Pro Förmchen etwa 60 g Teig einfüllen.':muffinPan==='coox'?'Die Coox-Mulden ausklappen. Pro Mulde etwa 75 g Teig einfüllen.':`Pro Förmchen etwa ${fmt(weight)} g Teig einfüllen.`;
@@ -7872,7 +7881,7 @@ app.addEventListener('click', event => {
 
 function recipeStepMarkup(recipe) {
   const phaseRecipe=currentPhaseRecipe(recipe);
-  return recipeSteps(recipe,bigaTemp,weight,cakePan,calzoneMethod,briocheVariant,waffleVariant,berlinerVariant,withGanache,lasagneVariant,lasagneSauce,lasagneHomemade).map(([name,duration,note],i) => {
+  return recipeSteps(recipe,bigaTemp,weight,cakePan,calzoneMethod,briocheVariant,waffleVariant,berlinerVariant,withGanache,lasagneVariant,lasagneSauce,lasagneHomemade,lasagneForm).map(([name,duration,note],i) => {
     if (!activeRecipeStep(recipe, i)) return '';
     return phaseMarkup(name,duration,note,i,mixerStepMarkup(phaseRecipe.name ? phaseRecipe : recipe,name));
   }).join('');
@@ -8380,8 +8389,8 @@ function renderShoppingList() {
 
 function bigaMinutes(temperature=bigaTemp){let f=(32-temperature)/10;return [960*f,15,15*f,240*f]}
 
-function recipeSteps(d,temperature=bigaTemp,weight=d.bakeTimes ? cakeFormWeight(d,d.loaf ? 'M' : 26) : undefined,pan='glass',method='fried',bunVariant='traditional',waffleChoice='buttermilk',berlinerChoice='traditional',coating=defaultGanacheChoice(d),lasagneChoice='traditional',lasagneSauceChoice,lasagneHomemadeChoice){
-  if(d.lasagneVariants) return lasagnePreparation(d,{lasagneVariant:lasagneChoice,lasagneSauce:lasagneSauceChoice,lasagneHomemade:lasagneHomemadeChoice}).steps;
+function recipeSteps(d,temperature=bigaTemp,weight=d.bakeTimes ? cakeFormWeight(d,d.loaf ? 'M' : 26) : undefined,pan='glass',method='fried',bunVariant='traditional',waffleChoice='buttermilk',berlinerChoice='traditional',coating=defaultGanacheChoice(d),lasagneChoice='traditional',lasagneSauceChoice,lasagneHomemadeChoice,lasagneFormChoice){
+  if(d.lasagneVariants) return lasagnePreparation(d,{lasagneVariant:lasagneChoice,lasagneSauce:lasagneSauceChoice,lasagneHomemade:lasagneHomemadeChoice,lasagneForm:lasagneFormChoice}).steps;
   d=berlinerVariantData(d,berlinerChoice) || waffleVariantData(d,waffleChoice) || d;
   if(hasGanacheChoice(d)) d={...d,steps:coatingPhases(d,coating)};
   if (d.briocheVariants) return briocheVariantData(d,bunVariant).steps;
@@ -8910,7 +8919,7 @@ function createBakePlanner() {
   }
 
   function phases(recipe, entry, plan) {
-    const raw = recipeSteps(recipe, entry.settings?.bigaTemp ?? 22, entry.settings?.weight, entry.settings?.cakePan, entry.settings?.calzoneMethod, entry.settings?.briocheVariant, entry.settings?.waffleVariant, entry.settings?.berlinerVariant, ganacheSelected(recipe,entry.settings), entry.settings?.lasagneVariant,entry.settings?.lasagneSauce,entry.settings?.lasagneHomemade);
+    const raw = recipeSteps(recipe, entry.settings?.bigaTemp ?? 22, entry.settings?.weight, entry.settings?.cakePan, entry.settings?.calzoneMethod, entry.settings?.briocheVariant, entry.settings?.waffleVariant, entry.settings?.berlinerVariant, ganacheSelected(recipe,entry.settings), entry.settings?.lasagneVariant,entry.settings?.lasagneSauce,entry.settings?.lasagneHomemade,entry.settings?.lasagneForm);
     const result = raw.map(([name, text, note = ''], index) => ({
       id: String(index), name, note, range: /^(Pfannkuchen ausbacken|Crêpes ausbacken|Waffeln backen|Frittieren)$/.test(name) && /pro (?:Stück|Backrunde|Seite)/i.test(note) ? null : parseDuration(text), oven: /^(Backen|Grillen)$/.test(name)
     })).filter(phase => activeRecipeStep(recipe, Number(phase.id), plan.cold ?? (entry.settings?.rollStockgareCold !== false)));
