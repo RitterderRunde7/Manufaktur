@@ -5229,6 +5229,636 @@ function waffleVariantData(recipe, variant = 'buttermilk') {
   return recipe.waffleVariants?.[variant === 'banana' ? 'banana' : 'buttermilk'];
 }
 
+
+// Lasagne: volume-based MIXTUR presets; all original recipe data stays unchanged.
+const lasagneForms={
+  large:{label:'Groß',dimensions:'35 × 25 cm',volume:3.7,portions:'6 Portionen',qty:6},
+  small:{label:'Klein',dimensions:'27 × 18 cm',volume:1.5,portions:'2–3 Portionen',qty:3}
+};
+let lasagneVariant='traditional', lasagneForm='large';
+data.push({
+  "name": "Lasagne",
+  "cat": "Küche",
+  "n": 6,
+  "g": null,
+  "ing": [
+    [
+      "Rinderhackfleisch (g)",
+      600,
+      "grob gewolft",
+      "Für das Ragù"
+    ],
+    [
+      "Pancetta (g)",
+      225,
+      "ungeräuchert, fein gewürfelt",
+      "Für das Ragù"
+    ],
+    [
+      "Zwiebeln (g)",
+      90,
+      "",
+      "Für das Ragù"
+    ],
+    [
+      "Karotten (g)",
+      90,
+      "",
+      "Für das Ragù"
+    ],
+    [
+      "Staudensellerie (g)",
+      90,
+      "",
+      "Für das Ragù"
+    ],
+    [
+      "Olivenöl (ml)",
+      30,
+      "",
+      "Für das Ragù"
+    ],
+    [
+      "Wein (ml)",
+      180,
+      "rot oder weiß, trocken",
+      "Für das Ragù"
+    ],
+    [
+      "Passierte Tomaten (g)",
+      300,
+      "",
+      "Für das Ragù"
+    ],
+    [
+      "Tomatenmark (g)",
+      25,
+      "zweifach konzentriert",
+      "Für das Ragù"
+    ],
+    [
+      "Fleischbrühe (ml)",
+      200,
+      "bei Bedarf portionsweise",
+      "Für das Ragù"
+    ],
+    [
+      "Milch (ml)",
+      150,
+      "",
+      "Für das Ragù"
+    ],
+    [
+      "Salz (g)",
+      5,
+      "nach Geschmack",
+      "Für das Ragù"
+    ],
+    [
+      "Pfeffer (g)",
+      1,
+      "nach Geschmack",
+      "Für das Ragù"
+    ],
+    [
+      "Butter (g)",
+      60,
+      "",
+      "Für die Béchamelsauce"
+    ],
+    [
+      "Weizenmehl (g)",
+      60,
+      "",
+      "Für die Béchamelsauce"
+    ],
+    [
+      "Milch (ml)",
+      800,
+      "",
+      "Für die Béchamelsauce"
+    ],
+    [
+      "Salz (g)",
+      4,
+      "nach Geschmack",
+      "Für die Béchamelsauce"
+    ],
+    [
+      "Muskatnuss (g)",
+      null,
+      "frisch gerieben, nach Geschmack",
+      "Für die Béchamelsauce"
+    ],
+    [
+      "Lasagneplatten (g)",
+      300,
+      "Eier- oder Spinatplatten; Packungsangabe beachten",
+      "Zum Schichten"
+    ],
+    [
+      "Parmigiano Reggiano (g)",
+      150,
+      "frisch gerieben",
+      "Zum Schichten"
+    ],
+    [
+      "Butter (g)",
+      10,
+      "für die Form",
+      "Zum Schichten"
+    ]
+  ],
+  "steps": [
+    [
+      "Ragù ansetzen",
+      "20min",
+      "Pancetta, Gemüse und Rinderhack anbraten"
+    ],
+    [
+      "Ragù köcheln",
+      "120min",
+      "Bei niedriger Hitze · sämig einkochen"
+    ],
+    [
+      "Béchamel kochen",
+      "15min",
+      "Mehlschwitze, Milch und Muskat"
+    ],
+    [
+      "Lasagne schichten",
+      "15min",
+      "Ragù · Platten · Béchamel · Parmesan"
+    ],
+    [
+      "Backen",
+      "35–45min",
+      "180 °C Ober-/Unterhitze · mittlere Schiene"
+    ],
+    [
+      "Ruhen lassen",
+      "10–15min",
+      "Vor dem Anschneiden"
+    ]
+  ],
+  "notes": [
+    "Pancetta fein würfeln. Zwiebeln, Karotten und Sellerie fein hacken. Pancetta mit Olivenöl auslassen, Gemüse darin bei mittlerer Hitze weich dünsten. Rinderhack dazugeben und bei höherer Hitze krümelig anbraten. Mit Wein ablöschen und einkochen lassen.",
+    "Tomatenmark kurz mitrösten. Passierte Tomaten und etwas Brühe einrühren. Das Ragù etwa zwei Stunden leise köcheln lassen; bei Bedarf schluckweise Brühe zugeben. Gegen Ende Milch einrühren und mit Salz und Pfeffer abschmecken. Das Ragù soll dickflüssig, aber zum Schichten noch gut streichfähig sein.",
+    "Butter in einem Topf schmelzen und Mehl darin unter Rühren kurz anschwitzen, ohne es zu bräunen. Milch nach und nach mit einem Schneebesen einarbeiten. Aufkochen und bei kleiner Hitze unter Rühren etwa 8–10 Minuten köcheln lassen. Mit Salz und Muskat abschmecken.",
+    "Die Ofenform leicht mit Butter einfetten. Eine dünne Schicht Ragù und Béchamel auf dem Boden verteilen. Lasagneplatten dicht nebeneinander einlegen; gegebenenfalls passend brechen. Abwechselnd Ragù, Béchamel, Parmesan und Lasagneplatten schichten. Bei ungekochten Platten alle Ränder gut mit Sauce bedecken. Die oberste Plattenschicht mit Béchamel und Parmesan abschließen. Etwas Platz zum Rand lassen.",
+    "Bei 180 °C Ober-/Unterhitze auf der mittleren Schiene etwa 35–45 Minuten backen (je nach Platten und Form). Mit einem Messer in der Mitte prüfen: Die Platten sollen weich sein, die Füllung durchgehend heiß und der Parmesan goldbraun. Falls die Oberfläche zu dunkel wird, locker abdecken.",
+    "Die Lasagne vor dem Anschneiden 10–15 Minuten ruhen lassen, damit die Schichten etwas fester werden."
+  ],
+  "pic": "assets/lasagne-entwurf.svg",
+  "alt": "Lasagne – Rezeptfoto folgt",
+  "hint": "",
+  "lasagneVariants": {
+    "traditional": {
+      "label": "Traditionell",
+      "time": "ca. 3 h",
+      "ing": [
+        [
+          "Rinderhackfleisch (g)",
+          600,
+          "grob gewolft",
+          "Für das Ragù"
+        ],
+        [
+          "Pancetta (g)",
+          225,
+          "ungeräuchert, fein gewürfelt",
+          "Für das Ragù"
+        ],
+        [
+          "Zwiebeln (g)",
+          90,
+          "",
+          "Für das Ragù"
+        ],
+        [
+          "Karotten (g)",
+          90,
+          "",
+          "Für das Ragù"
+        ],
+        [
+          "Staudensellerie (g)",
+          90,
+          "",
+          "Für das Ragù"
+        ],
+        [
+          "Olivenöl (ml)",
+          30,
+          "",
+          "Für das Ragù"
+        ],
+        [
+          "Wein (ml)",
+          180,
+          "rot oder weiß, trocken",
+          "Für das Ragù"
+        ],
+        [
+          "Passierte Tomaten (g)",
+          300,
+          "",
+          "Für das Ragù"
+        ],
+        [
+          "Tomatenmark (g)",
+          25,
+          "zweifach konzentriert",
+          "Für das Ragù"
+        ],
+        [
+          "Fleischbrühe (ml)",
+          200,
+          "bei Bedarf portionsweise",
+          "Für das Ragù"
+        ],
+        [
+          "Milch (ml)",
+          150,
+          "",
+          "Für das Ragù"
+        ],
+        [
+          "Salz (g)",
+          5,
+          "nach Geschmack",
+          "Für das Ragù"
+        ],
+        [
+          "Pfeffer (g)",
+          1,
+          "nach Geschmack",
+          "Für das Ragù"
+        ],
+        [
+          "Butter (g)",
+          60,
+          "",
+          "Für die Béchamelsauce"
+        ],
+        [
+          "Weizenmehl (g)",
+          60,
+          "",
+          "Für die Béchamelsauce"
+        ],
+        [
+          "Milch (ml)",
+          800,
+          "",
+          "Für die Béchamelsauce"
+        ],
+        [
+          "Salz (g)",
+          4,
+          "nach Geschmack",
+          "Für die Béchamelsauce"
+        ],
+        [
+          "Muskatnuss (g)",
+          null,
+          "frisch gerieben, nach Geschmack",
+          "Für die Béchamelsauce"
+        ],
+        [
+          "Lasagneplatten (g)",
+          300,
+          "Eier- oder Spinatplatten; Packungsangabe beachten",
+          "Zum Schichten"
+        ],
+        [
+          "Parmigiano Reggiano (g)",
+          150,
+          "frisch gerieben",
+          "Zum Schichten"
+        ],
+        [
+          "Butter (g)",
+          10,
+          "für die Form",
+          "Zum Schichten"
+        ]
+      ],
+      "steps": [
+        [
+          "Ragù ansetzen",
+          "20min",
+          "Pancetta, Gemüse und Rinderhack anbraten"
+        ],
+        [
+          "Ragù köcheln",
+          "120min",
+          "Bei niedriger Hitze · sämig einkochen"
+        ],
+        [
+          "Béchamel kochen",
+          "15min",
+          "Mehlschwitze, Milch und Muskat"
+        ],
+        [
+          "Lasagne schichten",
+          "15min",
+          "Ragù · Platten · Béchamel · Parmesan"
+        ],
+        [
+          "Backen",
+          "35–45min",
+          "180 °C Ober-/Unterhitze · mittlere Schiene"
+        ],
+        [
+          "Ruhen lassen",
+          "10–15min",
+          "Vor dem Anschneiden"
+        ]
+      ],
+      "notes": [
+        "Pancetta fein würfeln. Zwiebeln, Karotten und Sellerie fein hacken. Pancetta mit Olivenöl auslassen, Gemüse darin bei mittlerer Hitze weich dünsten. Rinderhack dazugeben und bei höherer Hitze krümelig anbraten. Mit Wein ablöschen und einkochen lassen.",
+        "Tomatenmark kurz mitrösten. Passierte Tomaten und etwas Brühe einrühren. Das Ragù etwa zwei Stunden leise köcheln lassen; bei Bedarf schluckweise Brühe zugeben. Gegen Ende Milch einrühren und mit Salz und Pfeffer abschmecken. Das Ragù soll dickflüssig, aber zum Schichten noch gut streichfähig sein.",
+        "Butter in einem Topf schmelzen und Mehl darin unter Rühren kurz anschwitzen, ohne es zu bräunen. Milch nach und nach mit einem Schneebesen einarbeiten. Aufkochen und bei kleiner Hitze unter Rühren etwa 8–10 Minuten köcheln lassen. Mit Salz und Muskat abschmecken.",
+        "Die Ofenform leicht mit Butter einfetten. Eine dünne Schicht Ragù und Béchamel auf dem Boden verteilen. Lasagneplatten dicht nebeneinander einlegen; gegebenenfalls passend brechen. Abwechselnd Ragù, Béchamel, Parmesan und Lasagneplatten schichten. Bei ungekochten Platten alle Ränder gut mit Sauce bedecken. Die oberste Plattenschicht mit Béchamel und Parmesan abschließen. Etwas Platz zum Rand lassen.",
+        "Bei 180 °C Ober-/Unterhitze auf der mittleren Schiene etwa 35–45 Minuten backen (je nach Platten und Form). Mit einem Messer in der Mitte prüfen: Die Platten sollen weich sein, die Füllung durchgehend heiß und der Parmesan goldbraun. Falls die Oberfläche zu dunkel wird, locker abdecken.",
+        "Die Lasagne vor dem Anschneiden 10–15 Minuten ruhen lassen, damit die Schichten etwas fester werden."
+      ]
+    },
+    "keto": {
+      "label": "Keto",
+      "time": "ca. 1 h 20 min",
+      "ing": [
+        [
+          "Zucchini (g)",
+          1200,
+          "längs in 4–5 mm dicke Scheiben schneiden",
+          "Für die Zucchiniplatten"
+        ],
+        [
+          "Olivenöl (ml)",
+          20,
+          "zum Rösten",
+          "Für die Zucchiniplatten"
+        ],
+        [
+          "Salz (g)",
+          5,
+          "zum Entwässern",
+          "Für die Zucchiniplatten"
+        ],
+        [
+          "Rinderhackfleisch (g)",
+          650,
+          "",
+          "Für die Hackfleischsauce"
+        ],
+        [
+          "Zwiebeln (g)",
+          60,
+          "",
+          "Für die Hackfleischsauce"
+        ],
+        [
+          "Knoblauch (g)",
+          8,
+          "",
+          "Für die Hackfleischsauce"
+        ],
+        [
+          "Olivenöl (ml)",
+          15,
+          "",
+          "Für die Hackfleischsauce"
+        ],
+        [
+          "Passierte Tomaten (g)",
+          300,
+          "ohne Zuckerzusatz",
+          "Für die Hackfleischsauce"
+        ],
+        [
+          "Tomatenmark (g)",
+          25,
+          "",
+          "Für die Hackfleischsauce"
+        ],
+        [
+          "Oregano (g)",
+          2,
+          "getrocknet",
+          "Für die Hackfleischsauce"
+        ],
+        [
+          "Salz (g)",
+          3,
+          "nach Geschmack",
+          "Für die Hackfleischsauce"
+        ],
+        [
+          "Pfeffer (g)",
+          1,
+          "nach Geschmack",
+          "Für die Hackfleischsauce"
+        ],
+        [
+          "Schlagsahne (ml)",
+          300,
+          "",
+          "Für die Käsesauce"
+        ],
+        [
+          "Frischkäse (g)",
+          180,
+          "Natur, Doppelrahmstufe",
+          "Für die Käsesauce"
+        ],
+        [
+          "Parmigiano Reggiano (g)",
+          80,
+          "frisch gerieben",
+          "Für die Käsesauce"
+        ],
+        [
+          "Mozzarella (g)",
+          200,
+          "gerieben, möglichst wasserarm",
+          "Zum Überbacken"
+        ]
+      ],
+      "steps": [
+        [
+          "Zucchiniplatten vorbereiten",
+          "30min",
+          "4–5 mm · salzen, abtupfen, bei 210 °C vorrösten"
+        ],
+        [
+          "Hackfleischsauce kochen",
+          "20min",
+          "Sämig einkochen"
+        ],
+        [
+          "Käsesauce herstellen",
+          "5min",
+          "Sahne · Frischkäse · Parmesan"
+        ],
+        [
+          "Lasagne schichten",
+          "10min",
+          "Zucchiniplatten statt Nudeln"
+        ],
+        [
+          "Backen",
+          "25–35min",
+          "190 °C Ober-/Unterhitze · mittlere Schiene"
+        ],
+        [
+          "Ruhen lassen",
+          "15min",
+          "Vor dem Anschneiden"
+        ]
+      ],
+      "notes": [
+        "Die Zucchini längs in etwa 4–5 mm dicke Scheiben schneiden. Leicht salzen, etwa 10 Minuten Wasser ziehen lassen und sorgfältig abtupfen. Mit wenig Olivenöl bepinseln und in einer Lage auf Backbleche legen. Bei 210 °C Ober-/Unterhitze etwa 12–18 Minuten vorrösten, bis die Scheiben biegsam sind und Feuchtigkeit verloren haben. Alternativ portionsweise in einer heißen Pfanne beidseitig kurz anbraten. Danach nochmals abtupfen. Die Scheiben ersetzen die Lasagneplatten.",
+        "Zwiebeln und Knoblauch fein hacken. Hackfleisch in Olivenöl krümelig anbraten, Zwiebeln und Knoblauch mitdünsten. Tomatenmark kurz anrösten, passierte Tomaten und Oregano zugeben. Offen einkochen, bis die Sauce dick ist und kaum freie Flüssigkeit enthält. Würzen.",
+        "Die Sahne erwärmen, Frischkäse und Parmesan unter Rühren darin schmelzen. Bei niedriger Hitze kurz eindicken lassen, nicht sprudelnd kochen. Diese Käsesauce ersetzt die mehlhaltige Béchamel.",
+        "Etwas Hackfleischsauce auf dem Boden verteilen. Zucchinischeiben möglichst lückenlos nebeneinander schichten, dann Hackfleisch- und Käsesauce daraufgeben. Wiederholen und mit Käsesauce sowie geriebenem Mozzarella abschließen. Platz zum Rand lassen.",
+        "Bei 190 °C Ober-/Unterhitze auf der mittleren Schiene ungefähr 25–35 Minuten backen, bis die Oberfläche goldbraun, die Zucchini weich und die Mitte durchgehend heiß ist.",
+        "Vor dem Portionieren mindestens 15 Minuten ruhen lassen. Dadurch sind die Schichten stabiler. Die Variante enthält keine klassischen Nudelplatten oder Mehl in der Käsesauce; die tatsächlichen Kohlenhydrate hängen von den Produkten und der Portionsgröße ab."
+      ]
+    },
+    "maggi": {
+      "label": "Maggi Fix",
+      "time": "ca. 50 min",
+      "ing": [
+        [
+          "Gemischtes Hackfleisch (g)",
+          500,
+          "",
+          "Für die Hackfleischsauce"
+        ],
+        [
+          "Zwiebeln (g)",
+          100,
+          "vorläufige Menge",
+          "Für die Hackfleischsauce"
+        ],
+        [
+          "Fleisch- oder Rispentomaten (Stück)",
+          3,
+          "",
+          "Für die Hackfleischsauce"
+        ],
+        [
+          "Olivenöl (ml)",
+          15,
+          "zum Anbraten",
+          "Für die Hackfleischsauce"
+        ],
+        [
+          "Maggi Fix für Lasagne (Stück)",
+          2,
+          "Beutel",
+          "Für die Hackfleischsauce"
+        ],
+        [
+          "Wasser (ml)",
+          800,
+          "vorläufig; Packungsangabe beachten",
+          "Für die Hackfleischsauce"
+        ],
+        [
+          "Lasagneplatten (g)",
+          250,
+          "vorläufige Menge; Packungsangabe beachten",
+          "Zum Schichten"
+        ],
+        [
+          "Geriebener Mozzarella (g)",
+          200,
+          "",
+          "Zum Überbacken"
+        ],
+        [
+          "Geriebener Gouda (g)",
+          200,
+          "",
+          "Zum Überbacken"
+        ]
+      ],
+      "small": [
+        200,
+        40,
+        1,
+        6,
+        1,
+        400,
+        100,
+        80,
+        80
+      ],
+      "steps": [
+        [
+          "Hackfleischsauce vorbereiten",
+          "15min",
+          "Hack, Zwiebeln, Tomaten, Maggi Fix"
+        ],
+        [
+          "Lasagne schichten",
+          "10min",
+          "Sauce · Lasagneplatten · Käse"
+        ],
+        [
+          "Backen",
+          "30–40min",
+          "200 °C Ober-/Unterhitze · mittlere Schiene"
+        ],
+        [
+          "Ruhen lassen",
+          "10min",
+          "Vor dem Anschneiden"
+        ]
+      ],
+      "notes": [
+        "Vorläufige Rezeptfassung nach Johns Einkaufsliste. Zwiebeln würfeln, Tomaten klein schneiden. Hackfleisch und Zwiebeln in etwas Öl anbraten, Tomaten dazugeben. Wasser angießen, Maggi Fix einrühren und kurz aufkochen. Die Flüssigkeitsmenge richtet sich auch nach der Packungsangabe und der Saftigkeit der Tomaten.",
+        "Eine dünne Schicht Sauce in die Ofenform geben. Abwechselnd Sauce und Lasagneplatten einschichten. Jede Platte vollständig mit Sauce bedecken, damit sie weich wird. Die geriebenen Käsesorten mischen und zum Abschluss gleichmäßig darüber verteilen. Platz zum Rand lassen.",
+        "Bei 200 °C Ober-/Unterhitze auf der mittleren Schiene circa 30–40 Minuten backen. Ein Messer in der Mitte sollte ohne Widerstand durch die weichen Nudelplatten gleiten. Die Füllung muss heiß sein und der Käse goldbraun.",
+        "10 Minuten ruhen lassen. Die genauen Mengen und der Schichtaufbau werden noch nach Johns eigenem Rezept angepasst."
+      ]
+    }
+  }
+});
+function lasagneVariantData(recipe, variant='traditional') {
+  return recipe?.lasagneVariants?.[variant] || recipe?.lasagneVariants?.traditional;
+}
+function selectedLasagneForm(form) { return form==='small'?'small':'large'; }
+function lasagneIngredients(recipe, settings={}) {
+  const variant=lasagneVariantData(recipe,settings.lasagneVariant);
+  const form=selectedLasagneForm(settings.lasagneForm);
+  const factor=lasagneForms[form].volume/lasagneForms.large.volume;
+  return variant.ing.map(([name,value,note,group],index)=>({
+    name,value:typeof value==='number'?(form==='small'&&variant.small?variant.small[index]:value*factor):value,note,group
+  }));
+}
+function lasagneControls(recipe) {
+  return `<fieldset class="stockgare-controls"><legend>Variante</legend><div class="cake-presets pizza-presets" aria-label="Lasagne-Variante">${Object.entries(recipe.lasagneVariants).map(([v,d])=>`<button type="button" class="${lasagneVariant===v?'active':''}" aria-pressed="${lasagneVariant===v}" onclick="setLasagneChoice('${v}',lasagneForm)"><strong>${esc(d.label)}</strong></button>`).join('')}</div></fieldset>
+  <fieldset class="stockgare-controls"><legend>Auflaufform · IKEA MIXTUR</legend><div class="cake-presets pizza-presets" aria-label="Auflaufform">${Object.entries(lasagneForms).map(([v,d])=>`<button type="button" class="${lasagneForm===v?'active':''}" aria-pressed="${lasagneForm===v}" onclick="setLasagneChoice(lasagneVariant,'${v}')"><strong>${esc(d.label)} · ${esc(d.dimensions)}</strong><small>${d.volume.toLocaleString('de-DE')} l · ${esc(d.portions)}</small></button>`).join('')}</div></fieldset>
+  <p class="note muted">Mengen passend zur gewählten Form. Die kleine MIXTUR fasst 1,5 l, die große 3,7 l. Füllhöhe mit etwas Abstand zum Rand.</p>
+  ${lasagneVariant==='maggi'?'<p class="note muted">Vorläufiges Rezept nach Johns Einkaufsliste</p>':''}`;
+}
+function setLasagneChoice(variant,form) {
+  const recipe=data[idx];
+  if (!recipe?.lasagneVariants?.[variant]||!lasagneForms[form]||(variant===lasagneVariant&&form===lasagneForm)) return;
+  lasagneVariant=variant; lasagneForm=form; qty=lasagneForms[form].qty;
+  const matchingSaved=openSavedEntry && (openSavedEntry.settings?.lasagneVariant||'traditional')===variant && selectedLasagneForm(openSavedEntry.settings?.lasagneForm)===form;
+  checks=new Set(matchingSaved&&Array.isArray(openSavedEntry.checks)?openSavedEntry.checks:[]);
+  const scroll=window.scrollY, started=app.querySelector('#work')?.dataset.started;
+  render();
+  if(started) app.querySelector('#work').dataset.started=started;
+  window.scrollTo({top:scroll,behavior:'instant'});
+  writeRecipeHistory();
+}
+
 function storedRecipeEntry(entry) {
   if (!entry || typeof entry !== 'object') return entry;
   if (entry.name === 'Caputo Pizzamehlsorten') return {...entry, name:'Mehlsorten'};
@@ -5312,6 +5942,7 @@ function saveVariant(i, settings) {
 }
 
 function savedSummary(recipe, settings, format = value => value.toLocaleString('de-DE')) {
+  if (recipe.lasagneVariants) { const form=lasagneForms[selectedLasagneForm(settings?.lasagneForm)]; return lasagneVariantData(recipe,settings?.lasagneVariant).label+' · '+form.dimensions+' · ca. '+form.portions; }
   if (!recipe.ing.length) return 'Nachschlagen';
   if (recipe.bakeTimes) {
     const {qty,weight,cakePan:pan = 'glass',chocolate = 'dark'} = settings || defaultRecipeSettings(recipe);
@@ -5438,7 +6069,7 @@ const recipeDisplayOrder = {
   'Brötchen': ['Brötchen (12h)', 'Rosinenbrötchen (2h)', 'Paninis (Mini-Brötchen 3h)', 'Brioche Burger Buns (3h)'],
   'Süßes': ['Waffeln mit Buttermilch', 'Pfannkuchen - Mama‘s Art', 'Crêpe - franz. Pfannkuchen', 'Muffins', 'Berliner Pfannkuchen (3h45m)', 'Ganache'],
   'Kuchen': ['Mandarinen-Käsekuchen', 'Käsekuchen - Mama‘s Art', 'Russischer Zupfkuchen', 'Erdbeerkuchen mit klarem Tortenguss', 'Bienenstich mit Vanillecreme', 'Saftiger Zitronenkuchen mit Zitronenguss', 'Saftiger Schokokuchen mit Glasur', 'Marmorkuchen mit Schokoglasur'],
-  'Küche': ['Antipasti (Vorspeise) Marinade', 'Paprika-Hackpfanne', 'Udon Nudeln (gebraten)', 'Tzatziki', 'Gurkensalat Mama’s Art', 'Basilikum-Pesto Genovese Style']
+  'Küche': ['Lasagne', 'Antipasti (Vorspeise) Marinade', 'Paprika-Hackpfanne', 'Udon Nudeln (gebraten)', 'Tzatziki', 'Gurkensalat Mama’s Art', 'Basilikum-Pesto Genovese Style']
 };
 function recipeTilesInOrder() {
   const priority = d => {
@@ -5580,6 +6211,7 @@ function defaultRecipeSettings(recipe) {
     ...(recipe.briocheVariants ? {briocheVariant:'traditional'} : {}),
     ...(recipe.waffleVariants ? {waffleVariant:'buttermilk'} : {}),
     ...(recipe.berlinerVariants ? {berlinerVariant:'traditional',qty:10} : {}),
+    ...(recipe.lasagneVariants ? {lasagneVariant:'traditional',lasagneForm:'large',qty:6} : {}),
     ...(isCrepe(recipe) ? {crepeDiameter:27} : {}),
     ...(isMuffin(recipe) ? {qty:12, weight:75, muffinPan:'coox', filling:'chocolate'} : {}),
     ...(hasRollStockgareChoice(recipe) ? {rollStockgareCold: true} : {}),
@@ -5597,6 +6229,7 @@ function currentRecipeSettings() {
     ...(data[idx].briocheVariants ? {briocheVariant} : {}),
     ...(data[idx].waffleVariants ? {waffleVariant} : {}),
     ...(data[idx].berlinerVariants ? {berlinerVariant} : {}),
+    ...(data[idx].lasagneVariants ? {lasagneVariant,lasagneForm} : {}),
     ...(isCrepe(data[idx]) ? {crepeDiameter} : {}),
     ...(isMuffin(data[idx]) ? {muffinPan} : {}),
     ...(hasRollStockgareChoice(data[idx]) ? {rollStockgareCold} : {}),
@@ -5724,7 +6357,7 @@ function setRollStockgare(cold) {
 }
 
 function currentPhaseRecipe(recipe) {
-  const selected=berlinerVariantData(recipe,berlinerVariant) || waffleVariantData(recipe,waffleVariant) || briocheVariantData(recipe,briocheVariant) || recipe;
+  const selected=lasagneVariantData(recipe,lasagneVariant) || berlinerVariantData(recipe,berlinerVariant) || waffleVariantData(recipe,waffleVariant) || briocheVariantData(recipe,briocheVariant) || recipe;
   return hasGanacheChoice(selected)?{...selected,steps:coatingPhases(selected,withGanache)}:selected;
 }
 function recipeProgress(recipe) {
@@ -5935,6 +6568,7 @@ function openRecipe(i, settings, savedEntry = null, recordHistory = true, fromFe
   briocheVariant = settings?.briocheVariant === 'vegan' ? 'vegan' : 'traditional';
   waffleVariant = settings?.waffleVariant === 'banana' ? 'banana' : 'buttermilk';
   berlinerVariant = settings?.berlinerVariant === 'oven' ? 'oven' : 'traditional';
+  if(data[i].lasagneVariants) {lasagneVariant=data[i].lasagneVariants[settings?.lasagneVariant]?settings.lasagneVariant:'traditional';lasagneForm=selectedLasagneForm(settings?.lasagneForm);qty=lasagneForms[lasagneForm].qty;}
   crepeDiameter = settings ? savedCrepeDiameter(settings) : 27;
   if (isMuffin(data[i])) { weight = savedMuffinWeight(settings); muffinPan = muffinPanForWeight(weight); filling = settings?.filling==='sweets'?'sweets':'chocolate'; }
   const savedChecks = Array.isArray(savedEntry?.checks) ? savedEntry.checks : [];
@@ -6918,6 +7552,7 @@ function bienenstichCreamMarkup(recipe) {
     ${photo(3)}`;
 }
 function recipeNotesMarkup(recipe) {
+  if(recipe.lasagneVariants) {const v=lasagneVariantData(recipe,lasagneVariant);return v.notes.map((note,i)=>`<h3>${esc(v.steps[i][0])}</h3><p class="note">${esc(note)}</p>`).join('');}
   if (recipe.ganache) return ganachePreparation(recipe);
   if (isMuffin(recipe)) {
     const fill=muffinPan==='paper'?'Papierförmchen in ein Muffinblech stellen. Pro Förmchen etwa 60 g Teig einfüllen.':muffinPan==='coox'?'Die Coox-Mulden ausklappen. Pro Mulde etwa 75 g Teig einfüllen.':`Pro Förmchen etwa ${fmt(weight)} g Teig einfüllen.`;
@@ -7042,7 +7677,7 @@ app.addEventListener('click', event => {
 
 function recipeStepMarkup(recipe) {
   const phaseRecipe=currentPhaseRecipe(recipe);
-  return recipeSteps(recipe,bigaTemp,weight,cakePan,calzoneMethod,briocheVariant,waffleVariant,berlinerVariant,withGanache).map(([name,duration,note],i) => {
+  return recipeSteps(recipe,bigaTemp,weight,cakePan,calzoneMethod,briocheVariant,waffleVariant,berlinerVariant,withGanache,lasagneVariant).map(([name,duration,note],i) => {
     if (!activeRecipeStep(recipe, i)) return '';
     return phaseMarkup(name,duration,note,i,mixerStepMarkup(phaseRecipe.name ? phaseRecipe : recipe,name));
   }).join('');
@@ -7056,7 +7691,7 @@ function render(){
   ${workStart(d,readOnly)}
   ${d.ing.length?`<section class="panel options" tabindex="-1" id="options">
     <h2 class="sr">Mengen und Optionen</h2>
-    ${d.briocheVariants?briocheControls():''}${d.bakeTimes?cakeControls(d):d.calzone?calzoneControls():hasPortionPresets(d)?portionControls(d):isLoafBread(d)?breadControls(d):isCrepe(d)?crepeControls():isMuffin(d)?muffinControls():d.cat==='Pizza'?pizzaControls(d):`<div class="controls">${d.ganache?`<label>Wunschmenge (ml)<input type="number" min="1" value="${weight}" onchange="weight=Math.max(1,+this.value||1);amounts()"></label><label>Schokoladensorte<select class="yeast-select" onchange="chocolate=this.value;amounts()">${[["dark","Zartbitterschokolade"],["milk","Vollmilchschokolade"],["white","Weiße Schokolade"]].map(([v,n])=>`<option value="${v}" ${v===chocolate?"selected":""}>${n}</option>`).join("")}</select></label><div id="ganacheRatio">${ganacheBar()}</div>`:d.pesto?`${quantityPicker(true)}<label>Wunschgewicht pro Portion (g)<input id="pestoWeight" type="number" inputmode="numeric" min="1" step="1" value="${weight}" onchange="updatePresetWeight(this.value, '#pestoWeight');amounts()"></label>`:(d.salad||d.udon)?`${quantityPicker(true)}${d.salad?`<label>Dressing-Variante<select class="yeast-select" onchange="saladDressing=this.value;amounts()"><option value="original" ${saladDressing==="original"?"selected":""}>Mama’s Art (Original)</option><option value="modern" ${saladDressing==="modern"?"selected":""}>Moderne Art (Balsamico - Condimento Bianco)</option></select></label>`:""}`:d.baseMass?`<label>Wunschmenge (g)<select class="yeast-select" onchange="weight=+this.value;amounts()">${(d.maxMass?Array.from({length:Math.floor(d.maxMass/100)},(_,i)=>(i+1)*100):Array.from({length:30},(_,i)=>(i+1)*100)).map(v=>`<option value="${v}" ${v===weight?"selected":""}>${v.toLocaleString("de-DE")} g</option>`).join("")}</select></label>`:`${quantityPicker()}${data[idx].berlinerVariants?berlinerControls():''}${d.g?`<label>Wunschgewicht (g)<input type="number" min="1" value="${weight}" onchange="weight=Math.max(1,+this.value||1);amounts()"></label>`:''}`}</div>`}${isPanini(d)?'<p class="note muted">Für ein Dönerbrötchen kannst du 220 g eingeben.</p>':d.hint&&d.cat!=='Pizza'?`<p class="note muted">${esc(d.hint)}</p>`:""}${d.pesto?pestoControls():''}${hasRollStockgareChoice(d)?rollStockgareControls():''}${d.hyd!==undefined?hydrationPanel(d):""}${hasOilChoice(d)?`<label>Mit ${esc(d.oilCfg[3])}?<select class="yeast-select" onchange="oilChoice=this.value;amounts()">${["Original Rezept","Ja","Nein"].map(v=>`<option ${v===oilChoice?"selected":""}>${v}</option>`).join("")}</select></label>`:""}${d.ing.some(i=>/^Frische Hefe/i.test(i[0]))?`<label>Hefeart<select class="yeast-select" onchange="yeast=this.value;amounts()"><option value="fresh" ${yeast==='fresh'?'selected':''}>Frische Hefe</option><option value="dry" ${yeast==='dry'?'selected':''}>Trockenhefe</option></select></label>`:''}${d.waffleVariants?waffleControls():''}${isMuffin(d)?`<label>Füllung<select class="yeast-select" data-muffin-filling onchange="changeRecipeFilling(this.value)">${['chocolate','sweets'].map(value=>`<option value="${value}" ${(filling==='sweets'?'sweets':'chocolate')===value?'selected':''}>${muffinFilling(value)}</option>`).join('')}</select></label>`:''}${ganacheCoatingControls(d)}${d.filling?`<label>Füllung<select class="yeast-select" onchange="changeRecipeFilling(this.value)">${Object.entries(recipeFillings).map(([value,{label}])=>`<option value="${value}" ${recipeFilling(filling)===recipeFillings[value]?'selected':''}>${label}</option>`).join('')}</select></label>`:""}</section>`:''}
+    ${d.briocheVariants?briocheControls():''}${d.lasagneVariants?lasagneControls(d):d.bakeTimes?cakeControls(d):d.calzone?calzoneControls():hasPortionPresets(d)?portionControls(d):isLoafBread(d)?breadControls(d):isCrepe(d)?crepeControls():isMuffin(d)?muffinControls():d.cat==='Pizza'?pizzaControls(d):`<div class="controls">${d.ganache?`<label>Wunschmenge (ml)<input type="number" min="1" value="${weight}" onchange="weight=Math.max(1,+this.value||1);amounts()"></label><label>Schokoladensorte<select class="yeast-select" onchange="chocolate=this.value;amounts()">${[["dark","Zartbitterschokolade"],["milk","Vollmilchschokolade"],["white","Weiße Schokolade"]].map(([v,n])=>`<option value="${v}" ${v===chocolate?"selected":""}>${n}</option>`).join("")}</select></label><div id="ganacheRatio">${ganacheBar()}</div>`:d.pesto?`${quantityPicker(true)}<label>Wunschgewicht pro Portion (g)<input id="pestoWeight" type="number" inputmode="numeric" min="1" step="1" value="${weight}" onchange="updatePresetWeight(this.value, '#pestoWeight');amounts()"></label>`:(d.salad||d.udon)?`${quantityPicker(true)}${d.salad?`<label>Dressing-Variante<select class="yeast-select" onchange="saladDressing=this.value;amounts()"><option value="original" ${saladDressing==="original"?"selected":""}>Mama’s Art (Original)</option><option value="modern" ${saladDressing==="modern"?"selected":""}>Moderne Art (Balsamico - Condimento Bianco)</option></select></label>`:""}`:d.baseMass?`<label>Wunschmenge (g)<select class="yeast-select" onchange="weight=+this.value;amounts()">${(d.maxMass?Array.from({length:Math.floor(d.maxMass/100)},(_,i)=>(i+1)*100):Array.from({length:30},(_,i)=>(i+1)*100)).map(v=>`<option value="${v}" ${v===weight?"selected":""}>${v.toLocaleString("de-DE")} g</option>`).join("")}</select></label>`:`${quantityPicker()}${data[idx].berlinerVariants?berlinerControls():''}${d.g?`<label>Wunschgewicht (g)<input type="number" min="1" value="${weight}" onchange="weight=Math.max(1,+this.value||1);amounts()"></label>`:''}`}</div>`}${isPanini(d)?'<p class="note muted">Für ein Dönerbrötchen kannst du 220 g eingeben.</p>':d.hint&&d.cat!=='Pizza'?`<p class="note muted">${esc(d.hint)}</p>`:""}${d.pesto?pestoControls():''}${hasRollStockgareChoice(d)?rollStockgareControls():''}${d.hyd!==undefined?hydrationPanel(d):""}${hasOilChoice(d)?`<label>Mit ${esc(d.oilCfg[3])}?<select class="yeast-select" onchange="oilChoice=this.value;amounts()">${["Original Rezept","Ja","Nein"].map(v=>`<option ${v===oilChoice?"selected":""}>${v}</option>`).join("")}</select></label>`:""}${d.ing.some(i=>/^Frische Hefe/i.test(i[0]))?`<label>Hefeart<select class="yeast-select" onchange="yeast=this.value;amounts()"><option value="fresh" ${yeast==='fresh'?'selected':''}>Frische Hefe</option><option value="dry" ${yeast==='dry'?'selected':''}>Trockenhefe</option></select></label>`:''}${d.waffleVariants?waffleControls():''}${isMuffin(d)?`<label>Füllung<select class="yeast-select" data-muffin-filling onchange="changeRecipeFilling(this.value)">${['chocolate','sweets'].map(value=>`<option value="${value}" ${(filling==='sweets'?'sweets':'chocolate')===value?'selected':''}>${muffinFilling(value)}</option>`).join('')}</select></label>`:''}${ganacheCoatingControls(d)}${d.filling?`<label>Füllung<select class="yeast-select" onchange="changeRecipeFilling(this.value)">${Object.entries(recipeFillings).map(([value,{label}])=>`<option value="${value}" ${recipeFilling(filling)===recipeFillings[value]?'selected':''}>${label}</option>`).join('')}</select></label>`:""}</section>`:''}
   
     ${d.ing.length?`<section id="supply" tabindex="-1" class="panel">
       <div class="title-line"><h2>Zutaten.</h2><output id="gathered"></output></div><div id="ingredients"></div>
@@ -7111,6 +7746,7 @@ function ingredientFmt(name, value, recipe) {
 }
 
 function recipeFactor(recipe, settings) {
+  if(recipe.lasagneVariants) return 1;
   recipe=berlinerVariantData(recipe,settings.berlinerVariant)||recipe;
   const {qty, weight, paniniWeight} = settings;
   // John's kitchen test: 400 g flour yielded 14 crêpes at 30 cm.
@@ -7133,6 +7769,7 @@ function recipeFactor(recipe, settings) {
 }
 
 function scaledIngredients(recipe, settings, factor = recipeFactor(recipe, settings)) {
+  if(recipe.lasagneVariants) return lasagneIngredients(recipe,settings);
   const lines=adjusted(recipe, settings)
     .filter(([name, value]) => !(/^(Olivenöl|Rapsöl|Öl) \(in ml\)/.test(name) && value === 0))
     .map(([name, value, note, group]) => {
@@ -7548,7 +8185,8 @@ function renderShoppingList() {
 
 function bigaMinutes(temperature=bigaTemp){let f=(32-temperature)/10;return [960*f,15,15*f,240*f]}
 
-function recipeSteps(d,temperature=bigaTemp,weight=d.bakeTimes ? cakeFormWeight(d,d.loaf ? 'M' : 26) : undefined,pan='glass',method='fried',bunVariant='traditional',waffleChoice='buttermilk',berlinerChoice='traditional',coating=defaultGanacheChoice(d)){
+function recipeSteps(d,temperature=bigaTemp,weight=d.bakeTimes ? cakeFormWeight(d,d.loaf ? 'M' : 26) : undefined,pan='glass',method='fried',bunVariant='traditional',waffleChoice='buttermilk',berlinerChoice='traditional',coating=defaultGanacheChoice(d),lasagneChoice='traditional'){
+  if(d.lasagneVariants) return lasagneVariantData(d,lasagneChoice).steps;
   d=berlinerVariantData(d,berlinerChoice) || waffleVariantData(d,waffleChoice) || d;
   if(hasGanacheChoice(d)) d={...d,steps:coatingPhases(d,coating)};
   if (d.briocheVariants) return briocheVariantData(d,bunVariant).steps;
@@ -7571,7 +8209,7 @@ function bigaPanel(){let m=bigaMinutes(),end=new Date(bigaTarget),start=new Date
   else checks.delete(i);
   const recipe = data[idx];
   document.querySelector('#progress').value = recipeProgress(recipe);
-  if (openSavedEntry && (!hasRollStockgareChoice(recipe) || rollStockgareCold === (openSavedEntry.settings?.rollStockgareCold !== false)) && (!data[idx].calzone || calzoneMethod === (openSavedEntry.settings?.calzoneMethod ?? 'fried')) && (!recipe.briocheVariants || briocheVariant === (openSavedEntry.settings?.briocheVariant ?? 'traditional')) && (!recipe.waffleVariants || waffleVariant === (openSavedEntry.settings?.waffleVariant ?? 'buttermilk')) && (!recipe.berlinerVariants || berlinerVariant === (openSavedEntry.settings?.berlinerVariant ?? 'traditional')) && (!hasGanacheChoice(recipe) || withGanache===ganacheSelected(recipe,openSavedEntry.settings))) {
+  if (openSavedEntry && (!hasRollStockgareChoice(recipe) || rollStockgareCold === (openSavedEntry.settings?.rollStockgareCold !== false)) && (!data[idx].calzone || calzoneMethod === (openSavedEntry.settings?.calzoneMethod ?? 'fried')) && (!recipe.briocheVariants || briocheVariant === (openSavedEntry.settings?.briocheVariant ?? 'traditional')) && (!recipe.waffleVariants || waffleVariant === (openSavedEntry.settings?.waffleVariant ?? 'buttermilk')) && (!recipe.berlinerVariants || berlinerVariant === (openSavedEntry.settings?.berlinerVariant ?? 'traditional')) && (!recipe.lasagneVariants || (lasagneVariant===(openSavedEntry.settings?.lasagneVariant||'traditional') && lasagneForm===selectedLasagneForm(openSavedEntry.settings?.lasagneForm))) && (!hasGanacheChoice(recipe) || withGanache===ganacheSelected(recipe,openSavedEntry.settings))) {
     openSavedEntry.checks = [...checks];
     persistSavedRecipes();
   }
@@ -8077,7 +8715,7 @@ function createBakePlanner() {
   }
 
   function phases(recipe, entry, plan) {
-    const raw = recipeSteps(recipe, entry.settings?.bigaTemp ?? 22, entry.settings?.weight, entry.settings?.cakePan, entry.settings?.calzoneMethod, entry.settings?.briocheVariant, entry.settings?.waffleVariant, entry.settings?.berlinerVariant, ganacheSelected(recipe,entry.settings));
+    const raw = recipeSteps(recipe, entry.settings?.bigaTemp ?? 22, entry.settings?.weight, entry.settings?.cakePan, entry.settings?.calzoneMethod, entry.settings?.briocheVariant, entry.settings?.waffleVariant, entry.settings?.berlinerVariant, ganacheSelected(recipe,entry.settings), entry.settings?.lasagneVariant);
     const result = raw.map(([name, text, note = ''], index) => ({
       id: String(index), name, note, range: /^(Pfannkuchen ausbacken|Crêpes ausbacken|Waffeln backen|Frittieren)$/.test(name) && /pro (?:Stück|Backrunde|Seite)/i.test(note) ? null : parseDuration(text), oven: /^(Backen|Grillen)$/.test(name)
     })).filter(phase => activeRecipeStep(recipe, Number(phase.id), plan.cold ?? (entry.settings?.rollStockgareCold !== false)));

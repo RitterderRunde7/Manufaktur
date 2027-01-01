@@ -519,6 +519,7 @@ function shortFacts(d){
 
 // The title and recipe name stay separate, as in the catalog.
 const headlines={
+  'lasagne-entwurf':'Schicht für Schicht. Drei Varianten.',
   'pizza-neapolitanisch':'Ein Stück Neapel.', 'pizza-schnell':'Heute noch Pizza.', 'pizza-biga':'Mit Vorteig.', 'pan-pizza':'Aus der Pfanne.',
   'sauerteigbrot-12-20':'Zeit für Kruste.', 'sauerteigbrot-15':'Kräftige Kruste. Luftige Krume.', 'brot':'Frisch aus dem Ofen.', 'vollkornbrot':'Halbe Sache. Volles Korn.',
   grillbrote:'Direkt vom Rost.', paninis:'Ganz klein. Ganz frisch.', 'broetchen-2':'Heute noch warm.', 'broetchen-9-16':'Zwei Wege zum Frühstück.',
@@ -1165,12 +1166,12 @@ function updateLive(){
   });
   const lines=app.querySelectorAll('#ingredients .row');
   const ingredients=lines.length+' Zutaten';
-  const howLong=hasRollStockgareChoice(d)?(rollStockgareCold?'16 h':'9 h'):titleParts(berlinerVariantData(d,berlinerVariant)||d).time;
+  const howLong=d.lasagneVariants?lasagneVariantData(d,lasagneVariant).time:hasRollStockgareChoice(d)?(rollStockgareCold?'16 h':'9 h'):titleParts(berlinerVariantData(d,berlinerVariant)||d).time;
   const unit=hasPortionPresets(d)||d.salad||d.udon||d.pesto?(qty===1?'Portion':'Portionen'):d.cat==='Pizza'&&!d.calzone?(qty===1?'Pizza':'Pizzen'):isLoafBread(d)?(qty===1?'Brot':'Brote'):d.bakeTimes?'Kuchen':d.briocheVariants?(qty===1?'Bun':'Buns'):'Stück';
   const onlyWeight=d.ganache||(d.baseMass&&!d.tzatziki);
   const single=isPanini(d)?fmt(qty)+(qty>1?' Bleche':' Blech'):onlyWeight?fmt(weight)+(d.ganache?' ml':' g'):fmt(qty)+' '+unit;
   const mass=app.querySelector('.mass-button strong')?.textContent;
-  const total=single+(mass&&!onlyWeight?' à '+mass:'');
+  const total=d.lasagneVariants?'ca. '+lasagneForms[lasagneForm].portions:single+(mass&&!onlyWeight?' à '+mass:'');
   liveText('time',howLong||ingredients);
   liveText('qty',total);
   liveText('summary',savedSummary(d,currentRecipeSettings()));
