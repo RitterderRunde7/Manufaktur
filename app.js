@@ -5409,8 +5409,8 @@ data.push({
     "1. Die gefüllte Glasform auf ein Backblech oder den Rost auf der mittleren Schiene stellen. Bei 180 °C Ober-/Unterhitze etwa 35–45 Minuten backen, wenn trockene Lasagneplatten verwendet werden. Bei frischen oder vorgekochten Platten bereits nach 25–30 Minuten kontrollieren. Die Packungsangabe ist dabei ebenfalls wichtig.\n\n2. Ist die Oberfläche früh goldbraun, die Form bei Bedarf locker mit Alufolie abdecken. Die Folie soll den Käse nicht berühren. Gegen Ende abnehmen, damit die Kruste Farbe bekommt.\n\n3. Zur Garprobe ein dünnes Messer von oben in die Mitte bis fast zum Boden stechen. Es muss sich ohne harten Widerstand durch alle Nudelschichten führen lassen. Die Füllung soll auch in der Mitte durchgehend heiß sein, an den Rändern darf Sauce leicht blubbern. Goldbrauner Parmesan alleine ist noch kein Zeichen, dass trockene Nudelplatten gar sind. Bei harten Platten noch einige Minuten backen und erneut prüfen.",
     "Die Glasform vorsichtig aus dem Ofen holen und auf einen trockenen, hitzebeständigen Untersetzer stellen, nicht auf eine kalte oder nasse Fläche. Die Lasagne 10–15 Minuten ruhen lassen. Dadurch setzt sich die Sauce und die Lagen bleiben beim Schneiden stabiler.\n\nMit einem Messer rechteckige Portionen schneiden und mit einem flachen Pfannenwender aus der Form heben. Die Schnittfläche soll mehrere klar erkennbare Nudellagen, saftiges Ragù und Béchamel zeigen. Bei Bedarf am Tisch noch etwas frisch geriebenen Parmesan darübergeben."
   ],
-  "pic": "assets/lasagne-entwurf.svg",
-  "alt": "Lasagne – Rezeptfoto folgt",
+  "pic": "assets/lasagne-traditionell-john.jpeg",
+  "alt": "Traditionelle Lasagne mit goldbrauner Käsekruste in einer schwarzen Ofenform",
   "hint": "",
   "lasagneVariants": {
     "traditional": {
@@ -6023,6 +6023,14 @@ function lasagnePreparation(recipe,settings={}) {
  return lasagneSizedPreparation({...base,steps,notes},settings);
 }
 
+const lasagnePhotos={
+  traditional:{pic:'assets/lasagne-traditionell-john.jpeg',alt:'Traditionelle Lasagne mit goldbrauner Käsekruste in einer schwarzen Ofenform'},
+  keto:{pic:'assets/lasagne-keto-john.jpeg',alt:'Keto-Lasagne mit goldbraunem Käse in einer runden braunen Keramikform'},
+  maggi:{pic:'assets/lasagne-maggi-john.jpeg',alt:'Maggi-Lasagne mit goldbrauner Käsekruste in einer rechteckigen Glasauflaufform'}
+};
+function lasagnePhotoPresentation(recipe,variant='traditional'){
+  return recipe?.lasagneVariants?{...recipe,...(lasagnePhotos[variant]||lasagnePhotos.traditional)}:null;
+}
 function lasagneVariantData(recipe, variant='traditional') {
   return recipe?.lasagneVariants?.[variant] || recipe?.lasagneVariants?.traditional;
 }
@@ -6082,7 +6090,7 @@ function storedRecipeEntry(entry) {
 }
 
 function savedRecipePresentation(recipe, settings) {
-  return berlinerVariantData(recipe,settings?.berlinerVariant) || waffleVariantData(recipe,settings?.waffleVariant) || recipe;
+  return lasagnePhotoPresentation(recipe,settings?.lasagneVariant) || berlinerVariantData(recipe,settings?.berlinerVariant) || waffleVariantData(recipe,settings?.waffleVariant) || recipe;
 }
 
 const savedRecipesKey = 'johnSavedRecipes';
