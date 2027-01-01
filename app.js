@@ -7763,8 +7763,22 @@ function bienenstichCreamMarkup(recipe) {
     <p class="note"><strong>Schritt 9 · Fertige Vanillecreme</strong><br>Die Sahne vorsichtig unterheben, bis keine weißen Schlieren mehr sichtbar sind und eine gleichmäßige, luftige Vanillecreme entstanden ist. Nicht kräftig rühren.</p>
     ${photo(3)}`;
 }
+const lasagneGuideAlts={
+  traditional:['Pancetta auslassen, Gemüse anschwitzen, Rinderhack braten und mit Wein ablöschen','Ragù mit Tomaten und Brühe köcheln, Milch einrühren und die Konsistenz prüfen','Butter schmelzen, Mehl anschwitzen, Milch einrühren und Béchamelsauce glatt kochen','Lasagneplatten mit Ragù, Béchamelsauce und Parmesan in der Glasform schichten','Bei 180 °C auf der mittleren Schiene backen und die Nudelschichten mit einem Messer prüfen','10–15 Minuten ruhen lassen und rechteckige Portionen herausheben'],
+  keto:['Zucchini längs schneiden, salzen, abtupfen und bei 210 °C vorrösten','Hackfleisch anbraten, Gemüse und Tomaten zugeben und die Sauce dick einkochen','Sahne erwärmen, Frischkäse und Parmesan zu einer glatten Käsesauce schmelzen','Zucchiniplatten, Hackfleischsauce und Käsesauce schichten und mit Mozzarella abschließen','Bei 190 °C auf der mittleren Schiene backen und die Zucchiniplatten mit einem Messer prüfen','Mindestens 15 Minuten ruhen lassen und rechteckige Portionen herausheben']
+};
+function lasagneGuideMarkup(settings,index) {
+  const variant=settings.lasagneVariant||'traditional',alts=lasagneGuideAlts[variant];
+  if(!alts?.[index])return '';
+  const {type,homemade}=lasagneSauceSettings(settings);
+  // Do not show a homemade sauce technique or a different sauce than the selected one.
+  if(index===2&&((variant==='traditional'&&(type!=='bechamel'||!homemade))||(variant==='keto'&&type!=='cheese')))return '';
+  if(index===3&&type==='creme')return '';
+  const name='lasagne-'+(variant==='traditional'?'t':'k')+(index+1)+'.webp';
+  return `<img class="recipe-note-photo" src="assets/${name}" alt="${esc(alts[index])}" width="1600" height="900" loading="lazy" decoding="async">`;
+}
 function recipeNotesMarkup(recipe) {
-  if(recipe.lasagneVariants) {const v=lasagnePreparation(recipe,liveLasagneSettings());return v.notes.map((note,i)=>`<h3>${lasagneVariant==='maggi'?'':(i+1)+'. '}${esc(v.steps[i][0])}</h3>${note.split(/\n\n+/).map(p=>`<p class="note">${esc(p)}</p>`).join('')}`).join('');}
+  if(recipe.lasagneVariants) {const settings=liveLasagneSettings(),v=lasagnePreparation(recipe,settings);return v.notes.map((note,i)=>`<h3>${lasagneVariant==='maggi'?'':(i+1)+'. '}${esc(v.steps[i][0])}</h3>${note.split(/\n\n+/).map(p=>`<p class="note">${esc(p)}</p>`).join('')}${lasagneGuideMarkup(settings,i)}`).join('');}
   if (recipe.ganache) return ganachePreparation(recipe);
   if (isMuffin(recipe)) {
     const fill=muffinPan==='paper'?'Papierförmchen in ein Muffinblech stellen. Pro Förmchen etwa 60 g Teig einfüllen.':muffinPan==='coox'?'Die Coox-Mulden ausklappen. Pro Mulde etwa 75 g Teig einfüllen.':`Pro Förmchen etwa ${fmt(weight)} g Teig einfüllen.`;
