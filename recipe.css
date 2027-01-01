@@ -527,12 +527,14 @@ img[src="assets/sauerteig-verhaeltnis.webp"] {object-position:25% center}
 
 /* Recipe-specific kitchen machine attachments and photo annotation. */
 .mixer-tools {display:inline-flex;align-items:center;gap:4px;vertical-align:middle;white-space:nowrap;margin-inline:0 7px;color:var(--ink)}
-.mixer-tool {display:inline-grid;place-items:center;width:30px;height:30px;flex:none;cursor:help}
-.mixer-tool svg {width:100%;height:100%;display:block;overflow:visible}
+.mixer-tool {display:inline-grid;place-items:center;width:36px;height:36px;flex:none;padding:0;border:0;border-radius:8px;background:transparent;color:inherit;cursor:pointer;touch-action:manipulation;vertical-align:middle;line-height:1}
+.mixer-tool svg {width:100%;height:100%;display:block;overflow:visible;shape-rendering:geometricPrecision;pointer-events:none}
+.mixer-tool svg .slot {display:none}
+@media (hover:hover) {.mixer-tool:hover {background:var(--soft)}}
 .recipe-step-copy h3 .mixer-tools,.bake-event-step .mixer-tools {margin-inline:8px 0;vertical-align:middle}
-.bake-event-step .mixer-tool {width:25px;height:25px}
+.bake-event-step .mixer-tool {width:32px;height:32px}
 .recipe-photo-notice {position:absolute;z-index:2;bottom:15px;left:15px;max-width:calc(100% - 86px);background:rgba(255,255,255,.92);color:#242424;padding:6px 10px;border-radius:12px;font-size:12px;font-weight:600;line-height:1.28;text-align:left;pointer-events:none;box-shadow:0 2px 8px #0001}
-@media (max-width:480px){.recipe-photo-notice{bottom:12px;left:12px;font-size:11px}.mixer-tool{width:29px;height:29px}}
+@media (max-width:480px){.recipe-photo-notice{bottom:12px;left:12px;font-size:11px}.mixer-tool{width:32px;height:32px}}
 
 /* Accurate, theme-aware cutaway of a filled muffin liner. */
 #method .muffin-fill-guide {margin:8px auto 28px;width:min(100%,360px)}
