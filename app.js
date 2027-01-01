@@ -5851,8 +5851,8 @@ const sauceBaseRecipes=[
     "baseMass": 900,
     "originalSelection": 900,
     "sauceRecipe": "bechamel",
-    "pic": "assets/bechamelsauce-entwurf.svg",
-    "alt": "Béchamelsauce – Rezeptfoto folgt",
+    "pic": "assets/bechamelsauce-hero.webp",
+    "alt": "Cremige Béchamelsauce im Edelstahltopf",
     "hint": "Grundrezept · ungefähre Ausbeute. Die Sauce dickt beim Köcheln ein.",
     "ing": [
       [
@@ -5917,8 +5917,8 @@ const sauceBaseRecipes=[
     "baseMass": 250,
     "originalSelection": 250,
     "sauceRecipe": "creme",
-    "pic": "assets/creme-fraiche-entwurf.svg",
-    "alt": "Crème fraîche – Rezeptfoto folgt",
+    "pic": "assets/creme-fraiche-hero.webp",
+    "alt": "Selbstgemachte Crème fraîche im Glas",
     "hint": "Grundrezept · mit lebenden Milchsäurekulturen. Rechtzeitig am Vortag beginnen.",
     "ing": [
       [
