@@ -208,6 +208,7 @@ const HEIST_DAY_KEY='manufaktur:chef-heist-last-local-day';
 const HEIST_LOCK='manufaktur:chef-heist-daily-reservation';
 const reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)');
 let lastNativeTouchAt=-Infinity,armed=false,armedDay=null,launched=false,claiming=false,pendingFrame=0,dialogObserver=null;
+let goneDay=null;
 const supportsPointer='PointerEvent' in window;
 const supportsNativeTouch='ontouchstart' in window||(window.navigator?.maxTouchPoints||0)>0;
 const observed={touch:0,pointer:0,mouse:0};
@@ -281,14 +282,15 @@ function removeClickCounter(){
 }
 function recordTap(source){
   observed[source]=(observed[source]||0)+1;
-  if(armed||launched||reduced?.matches||!animationSupported||!eligibleToday())return;
-  // Restore the ordinary logo on the next local day, even without a reload.
-  if(header.classList.contains('chef-gone')){
-    header.classList.remove('chef-gone');
+  if(armed||launched||reduced?.matches||!animationSupported)return;
+  // A demo does not reserve the day. Keep its missing hat just like a
+  // production heist until reload or the next local calendar day.
+  if(header.classList.contains('chef-gone')&&goneDay!==localCalendarDay()){
+    header.classList.remove('chef-gone');goneDay=null;
     const mark=header.querySelector('.chef-mark');
     mark.style.opacity='';mark.style.transform='';mark.style.pointerEvents='';
   }
-  if(!countTowardHeist())return;
+  if(!eligibleToday()||!countTowardHeist())return;
   armed=true;armedDay=localCalendarDay();
   removeClickCounter();
   // If the header is off-screen/covered, play once as soon as it is visible.
@@ -365,7 +367,7 @@ function saveAnimationError(error){
   try{window.localStorage.setItem(HEIST_ERROR_KEY,JSON.stringify({day:localCalendarDay(),message:String(error?.message||error).slice(0,180)}));}catch{}
 }
 function launch(testOnly=false){
-  const mark=header.querySelector('.chef-mark'),wasGone=header.classList.contains('chef-gone');
+  const mark=header.querySelector('.chef-mark'),wasGone=header.classList.contains('chef-gone'),previousGoneDay=goneDay;
   let thief,elapsed=0,previous=null,frame=0,finished=false;
   function cleanUp(error){
     if(finished)return;finished=true;
@@ -375,8 +377,14 @@ function launch(testOnly=false){
     thief?.remove();
     window.removeEventListener('resize',resize);
     document.removeEventListener('visibilitychange',wake);
-    if((testOnly&&wasGone)||(!testOnly&&!error))header.classList.add('chef-gone');
-    else{header.classList.remove('chef-gone');mark.style.opacity='';mark.style.transform='';mark.style.pointerEvents='';}
+    if(!error||(testOnly&&wasGone)){
+      header.classList.add('chef-gone');
+      goneDay=error?previousGoneDay:localCalendarDay();
+      mark.style.opacity='0';mark.style.transform='';mark.style.pointerEvents='';
+    }else{
+      header.classList.remove('chef-gone');goneDay=null;
+      mark.style.opacity='';mark.style.transform='';mark.style.pointerEvents='';
+    }
     armed=false;armedDay=null;launched=false;
     if(animationSupported&&!reduced?.matches)attachClickCounter();
   }
@@ -515,7 +523,9 @@ function setupDiagnostic(){
     if(!animationSupported||launched){update();return;}
     document.getElementById('global-menu')?.close();
     window.scrollTo({top:0,behavior:'instant'});
-    if(armed){queueLaunch();return;}
+    // A manually requested demo must not claim a pending daily win.
+    // The stored win remains available for the next ordinary contact.
+    if(armed){stopWaiting();armed=false;armedDay=null;}
     removeClickCounter();launched=true;
     requestAnimationFrame(()=>requestAnimationFrame(()=>launch(true)));
   });
