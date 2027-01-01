@@ -475,7 +475,7 @@ function frontPage(){
         </div>
         <button class="artwork" tabindex="-1" aria-label="Foto – ${esc(name)} öffnen" onclick="openFeature(${index})">
           ${artwork(image,n===0)}
-        </button>${movieToggle(art)}
+        </button>
       </section>`;
     }).join('')}</div>`;
   connectMovies();

@@ -29,10 +29,8 @@ function artwork(art,priority=false){
   const pizza=art==='napoli',waffle=art==='start-herzwaffeln';
   const poster=waffle?'waffel-stibitzen-start':art;
   const version=pizza?'?v=6.10':waffle?'?v=6.14':'';
-  return `<span class="product"><img src="assets/${poster}.webp${version}" width="${pizza||waffle?930:1706}" height="${pizza||waffle?512:922}" alt="" fetchpriority="${priority?'high':'low'}">${art==='kruste'?
-    '<video muted loop playsinline preload="none" poster="assets/kruste.webp" aria-hidden="true" data-movie="assets/kruste.mp4"></video>':''}</span>`;
+  return `<span class="product"><img src="assets/${poster}.webp${version}" width="${pizza||waffle?930:1706}" height="${pizza||waffle?512:922}" alt="" fetchpriority="${priority?'high':'low'}"></span>`;
 }
-const movieToggle=art=>art==='kruste'?`<button class="film-toggle circle play" aria-label="Brotfilm abspielen">${ico('Play')}</button>`:'';
 
 // Play once per mounted homepage, including after returning from a recipe.
 function playPizzaIntro(){
@@ -258,26 +256,6 @@ function playWaffleIntro(){
 function connectMovies(){
   playPizzaIntro();
   playWaffleIntro();
-  app.querySelectorAll('.campaign video[data-movie]').forEach(video=>{
-    const button=video.closest('.campaign').querySelector('.film-toggle');
-    let hold=reducedPanelMotion.matches || navigator.connection?.saveData, visible=false;
-    const label=()=>{
-      button.innerHTML=ico(video.paused?'Play':'Pause');
-      button.setAttribute('aria-label',video.paused?'Brotfilm abspielen':'Brotfilm anhalten');
-    };
-    const sync=()=>{
-      if (!visible || hold || document.hidden) { video.pause();return; }
-      if (!video.src) {video.muted=true;video.src=video.dataset.movie;}
-      video.play().catch(label);
-    };
-    video.onplaying=()=>{video.classList.add('rolling');label()};
-    video.onpause=label;
-    video.onerror=()=>{button.hidden=true;video.hidden=true};
-    button.onclick=()=>{hold=!video.paused;visible=true;sync()};
-    observeInView(video,v=>{visible=v;sync()});
-    document.addEventListener('visibilitychange',sync);
-    pageCleanups.push(()=>{video.pause();document.removeEventListener('visibilitychange',sync)});
-  });
 }
 
 // Native scroll snapping works with a finger, keyboard, trackpad or the controls.
