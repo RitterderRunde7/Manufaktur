@@ -5768,9 +5768,9 @@ data.push({
           "Für die Hackfleischsauce"
         ],
         [
-          "Lasagneplatten (Stück)",
-          12,
-          "trocken, ohne Vorkochen",
+          "Lasagneplatten (g)",
+          360,
+          "trocken, ohne Vorkochen; inklusive Reserve",
           "Zum Schichten"
         ],
         [
@@ -5799,7 +5799,7 @@ data.push({
         6,
         1,
         400,
-        6,
+        150,
         80,
         80,
         5
@@ -6020,10 +6020,10 @@ function maggiLasagnePreparation(base,settings,type,homemade) {
  const saucePart=i=>type==='none'?'':` Etwa ${i===inner?amount-portion*(inner-1):portion} g ${label} auf den Platten mit einem Löffel verstreichen. Dann Hackfleischsauce darauf verteilen.`;
  const without=type==='none'?' Die Platten direkt mit Hackfleischsauce vollständig bedecken.':'';
  const intro='Den Backofen auf 200 °C Ober-/Unterhitze vorheizen. Die ausgewählte Glasauflaufform mit Margarine oder Butter dünn einfetten. Die Hackfleischsauce in ungefähr gleichmäßige Portionen für die Schichten einteilen; etwas Sauce für Boden und Abschluss zurückbehalten. Den Boden mit einer dünnen Schicht Hackfleischsauce bedecken.';
- const layer1=`Erste Lage: ${small?'Etwa zwei':'Etwa drei'} Lasagneplatten dicht nebeneinander einlegen; falls erforderlich, passend brechen.${saucePart(1)}${without} ${half} g geriebenen Mozzarella gleichmäßig darauf verteilen.`;
+ const layer1=`Erste Lage: Lasagneplatten dicht nebeneinander einlegen; falls erforderlich, passend brechen. Die Plattenmenge enthält bereits etwas Reserve. Nur so viele Platten verwenden, wie für die ausgewählte Form benötigt werden.${saucePart(1)}${without} ${half} g geriebenen Mozzarella gleichmäßig darauf verteilen.`;
  const layer2=`Zweite Lage: Erneut Lasagneplatten einlegen.${saucePart(2)}${without} Die restlichen ${half} g Mozzarella darauf verteilen.`;
  const layer3=small?'':`Dritte Lage: Wieder Lasagneplatten einlegen.${saucePart(3)}${without} Diesmal keinen Mozzarella hinzufügen.`;
- const top=`${small?'Dritte':'Vierte'} Lage (Abschluss): Die letzten Lasagneplatten einlegen. ${label?'Keine '+label+' mehr darauf geben. ':''}Mit der restlichen Hackfleischsauce vollständig bedecken, auch an den Ecken. Zuletzt die gesamten ${cheese} g geriebenen Gouda darüberstreuen. Etwa 0,5–1 cm zum Formrand frei lassen; falls etwas nicht hineinpasst, separat backen.`;
+ const top=`${small?'Dritte':'Vierte'} Lage (Abschluss): Eine abschließende Lage Lasagneplatten einlegen. ${label?'Keine '+label+' mehr darauf geben. ':''}Mit der restlichen Hackfleischsauce vollständig bedecken, auch an den Ecken. Zuletzt die gesamten ${cheese} g geriebenen Gouda darüberstreuen. Etwa 0,5–1 cm zum Formrand frei lassen; falls etwas nicht hineinpasst, separat backen.`;
  notes[2]=[intro,layer1,layer2,layer3,top].filter(Boolean).map((text,index)=>(index+1)+'. '+text).join('\n\n');
  steps[2]=['Lasagne schichten','15min','Hackfleischsauce · Nudelplatten'+(label?' · '+label:'')+' · Mozzarella innen · Gouda oben'];
  if(small){steps[3]=['Backen','35–50min','200 °C Ober-/Unterhitze · mittlere Schiene · Messerprobe'];notes[3]=notes[3].replace('50–60 Minuten','35–50 Minuten').replace('Ab 40 Minuten','Ab 30 Minuten');}
